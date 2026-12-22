@@ -1,0 +1,7 @@
+[
+ {"title":"GPT-Ada, 편집 가능한 3D 세계 생성 — CRITTERZ·Bite Size Town 사례","summary":"OpenAI가 Voyager 프로그램으로 선공개한 모델. 영화 클립에서 플레이어블 캐릭터를 만들고, 파괴 가능한 물체 약 600개를 생성한 사례를 공개했다.","source":"OpenAI","date":"2026-12-22","url":"https://openai.com/ko-KR/index/next-generation-game-development/"},
+ {"title":"프롬프트→게임 도구, 구글·유니티·로블록스 같은 주에 개방","summary":"12월 초 Google Pillowfort, Unity Spark(클로즈드 베타), Roblox Build(미국 출시)가 잇따라 열렸다.","source":"Make AI Games","date":"2026-12-18","url":"https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"},
+ {"title":"2026년 스팀 신작 약 41%가 AI 사용 공시","summary":"SteamDB 집계 기준 30,244개 중 12,276개. 개발자 40%가 업무에 생성형 AI를 쓰지만 55%는 업계에 부정적이라고 답했다(GDC 설문).","source":"Make AI Games","date":"2026-12-18","url":"https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"},
+ {"title":"AAA월드 벤치마크: 최고 모델도 원작 완성도 50% 미만","summary":"사람이 직접 플레이해 평가하는 AI 게임 개발 벤치마크. 자동화 평가와 실제 플레이 평가가 갈리는 지점이 드러났다.","source":"조선일보","date":"2026-12-03","url":"https://www.chosun.com/economy/tech_it/2026/12/03/DNAKJKEZXNF5PM4FBSKPM253LA/"},
+ {"title":"언리얼 5.9 프리뷰, MCP 서버·AI 툴셋 기본 탑재","summary":"언리얼 어시스턴트 패널에서 Claude Code·Codex가 에디터를 직접 다루는 구조가 기본으로 켜진다.","source":"유튜브 정리","date":"2026-12-09","url":"https://www.youtube.com/shorts/6sGd-SEfVAM"}
+]
