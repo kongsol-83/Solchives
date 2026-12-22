@@ -139,7 +139,7 @@
     const el=document.getElementById(elId);
     if(!entry){el.innerHTML='<div class="label">최신 항목</div><p>아직 항목이 없어요.</p>';return;}
     el.innerHTML='<div class="label">최신 항목 · '+esc(entry.added)+'</div>'
-      +'<img src="'+dir+'/assets/thumb-'+esc(entry.slug)+'.jpg" alt="" onerror="this.remove()">'
+      +'<img src="'+dir+'/assets/thumb-'+esc(entry.slug)+'.jpg?v=20261222" alt="" onerror="this.remove()">'
       +'<h4>'+esc(entry.title)+'</h4><p>'+esc(entry.core)+'</p>';
   }
 
@@ -167,7 +167,7 @@
       renderLatest('latest-idea','idea',latestOf(idea));
       document.getElementById('recent-list').innerHTML=all.slice(0,6).map(e=>
         '<button class="recent-item" data-dir="'+e.dir+'">'
-        +'<img src="'+e.dir+'/assets/thumb-'+esc(e.slug)+'.jpg" alt="" onerror="this.remove()">'
+        +'<img src="'+e.dir+'/assets/thumb-'+esc(e.slug)+'.jpg?v=20261222" alt="" onerror="this.remove()">'
         +'<div><h4>'+esc(e.title)+'</h4><span>'+e.kind+' · '+esc(e.added)+'</span></div></button>').join('');
       document.querySelectorAll('.recent-item').forEach(el=>el.addEventListener('click',()=>show(el.dataset.dir)));
     }catch(err){
