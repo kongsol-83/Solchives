@@ -144,12 +144,8 @@
   }
 
 
-  document.getElementById('refresh-btn').addEventListener('click',async()=>{
-    const btn=document.getElementById('refresh-btn');
-    try{await navigator.clipboard.writeText('아카이브 수동 갱신해줘');btn.textContent='✓';}
-    catch(e){btn.textContent='!';}
-    setTimeout(()=>btn.textContent='↻',2000);
-    alert('갱신 요청 문구를 복사했어요. Muse 채팅에 붙여넣으면 바로 갱신합니다.');
+  document.getElementById('refresh-btn').addEventListener('click',()=>{
+    window.open('https://github.com/kongsol-83/Solchives/issues/new?title=refresh-request&body=%EC%88%98%EB%8F%99+%EA%B0%B1%EC%8B%A0+%EC%9A%94%EC%B2%AD','_blank');
   });
   (async()=>{
     try{
