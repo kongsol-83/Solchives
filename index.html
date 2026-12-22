@@ -19,7 +19,7 @@
   nav button.active[data-tab="idea"]{background:var(--accent2);border-color:var(--accent2);color:#1c1206;font-weight:600}
   nav button.active[data-tab="home"]{background:#2a2f3a;border-color:#2a2f3a;color:var(--text);font-weight:600}
   main{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
-  .hero h2{font-size:32px;margin:0 0 10px;line-height:1.25}
+  .hero h2{font-size:clamp(22px,4.5vw,34px);margin:0 0 10px;line-height:1.2;white-space:nowrap}
   .hero p{color:var(--muted);margin:0 0 20px;font-size:15px;line-height:1.65;max-width:640px}
   .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
@@ -77,12 +77,12 @@
 </div></header>
 <main>
   <div class="hero">
-    <h2>게임 개발 지식과 아이디어를<br>키워드로 훑는 아카이브</h2>
-    <p>영상과 글에서 건진 메커니즘·구조·트레이드오프를 항목 단위로 정리해 쌓아 둡니다. 매일 저녁 새 항목이 자동으로 추가돼요.</p>
+    <h2>개발 지식 · 아이디어 아카이브</h2>
+    <p>메커니즘·구조·트레이드오프를 항목 단위로 정리한 아카이브. 매일 저녁 자동 갱신.</p>
     <div class="stats">
       <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
       <div class="stat"><b id="stat-idea">–</b><span>아이디어 항목</span></div>
-      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트</span></div>
+      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트 <button id="refresh-btn" title="수동 갱신 요청" style="background:none;border:1px solid var(--line);color:var(--muted);border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;vertical-align:middle;padding:0">↻</button></span></div>
     </div>
   </div>
   <section class="news">
@@ -143,6 +143,14 @@
       +'<h4>'+esc(entry.title)+'</h4><p>'+esc(entry.core)+'</p>';
   }
 
+
+  document.getElementById('refresh-btn').addEventListener('click',async()=>{
+    const btn=document.getElementById('refresh-btn');
+    try{await navigator.clipboard.writeText('아카이브 수동 갱신해줘');btn.textContent='✓';}
+    catch(e){btn.textContent='!';}
+    setTimeout(()=>btn.textContent='↻',2000);
+    alert('갱신 요청 문구를 복사했어요. Muse 채팅에 붙여넣으면 바로 갱신합니다.');
+  });
   (async()=>{
     try{
       const items=await (await fetch('news.json')).json();
