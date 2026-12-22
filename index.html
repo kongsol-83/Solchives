@@ -48,8 +48,11 @@
   .news{margin-bottom:36px}
   .news-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
   .news-head h3{font-size:18px;margin:0}
-  .news-nav{display:flex;gap:6px}
-  .news-nav button{background:var(--panel);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+  .news-wrap{position:relative}
+  .news-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(20,23,31,.72);color:var(--text);font-size:20px;cursor:pointer;opacity:.55;transition:opacity .15s}
+  .news-arrow:hover{opacity:1}
+  .news-arrow.prev{left:8px}
+  .news-arrow.next{right:8px}
   .news-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
   .news-card{flex:0 0 min(340px,85%);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit}
   .news-card:hover{border-color:#3a4152}
@@ -74,7 +77,7 @@
 </head>
 <body>
 <header><div class="bar">
-  <button class="logo" id="logo-home" type="button" aria-label="홈으로">Solchives<span>데일리 시그널 · 개발 지식 · 아이디어</span></button>
+  <button class="logo" id="logo-home" type="button" aria-label="홈으로">Solchives</button>
   <nav>
     <button data-tab="brief">데일리 시그널</button>
     <button data-tab="dev">개발 지식</button>
@@ -93,10 +96,12 @@
     </div>
   </div>
   <section class="news">
-    <div class="news-head"><h3>데일리 시그널 · 뉴스</h3>
-      <div class="news-nav"><button id="news-prev" aria-label="이전">‹</button><button id="news-next" aria-label="다음">›</button></div>
+    <div class="news-head"><h3>데일리 시그널 · 뉴스</h3></div>
+    <div class="news-wrap">
+      <button class="news-arrow prev" id="news-prev" aria-label="이전">‹</button>
+      <div class="news-track" id="news-track"></div>
+      <button class="news-arrow next" id="news-next" aria-label="다음">›</button>
     </div>
-    <div class="news-track" id="news-track"></div>
   </section>
   <div class="cards">
     <button class="card brief" data-open="brief">
@@ -209,5 +214,6 @@
     }
   })();
 </script>
+<footer style="border-top:1px solid #232833;color:#8b93a5;font-size:13px;padding:20px;text-align:center">© Sol Kong</footer>
 </body>
 </html>
