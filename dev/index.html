@@ -511,7 +511,7 @@
       }
       /* 영상은 재생 버튼, 글은 원본 링크. cls는 thumb 또는 modal-thumb */
       function thumbHtml(e, cls){
-        var img = '<img src="assets/thumb-' + esc(e.slug) + '.jpg" alt="' + esc(e.title) + ' 썸네일" width="1024" height="576" loading="eager" decoding="sync" />';
+        var img = '<img src="assets/thumb-' + esc(e.slug) + '.jpg?v=20261222" alt="' + esc(e.title) + ' 썸네일" width="1024" height="576" loading="eager" decoding="sync" />';
         var vid = e.video_url || e.source_url;
         if(youtubeId(vid) || isFacebookVideo(vid)){
           return '<div class="' + cls + '" data-slug="' + esc(e.slug) + '">'

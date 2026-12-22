@@ -362,7 +362,7 @@
          영상이 아니면 기존처럼 원본 링크로 연다 */
       function thumbHtml(e){
         var id = youtubeId(e.source_url);
-        var img = '<img src="assets/thumb-' + esc(e.slug) + '.jpg" alt="' + esc(e.title) + ' 썸네일" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" />';
+        var img = '<img src="assets/thumb-' + esc(e.slug) + '.jpg?v=20261222" alt="' + esc(e.title) + ' 썸네일" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" />';
         if(!id){
           return '<a class="thumb" href="' + esc(e.source_url) + '" target="_blank" rel="noopener" aria-label="원본 글 보기: ' + esc(e.title) + '">' + img + '</a>';
         }
