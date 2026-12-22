@@ -89,10 +89,7 @@
       /* 폭맞춤 그리드: 카드 폭은 지금 정도(420~560px)로 유지하고,
          화면이 넓어질수록 한 줄에 보이는 카드 개수만 자동으로 늘어난다.
          auto-fill이라 항목이 적어도 카드가 폭 전체로 늘어나지 않는다. */
-      .grid{
-        display:grid;gap:14px;align-items:stretch;justify-content:center;
-        grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),560px));
-      }
+      .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
       .card{
         display:flex;flex-direction:column;height:100%;
         background:var(--surface);border:1px solid var(--line);border-radius:18px;
