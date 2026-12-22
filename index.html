@@ -5,86 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solchives</title>
 <style>
-  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#6ea8fe;--accent2:#f0b35e}
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1c2029;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#6ea8fe;--accent2:#f0b35e}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  h1{font-size:20px;margin:0;letter-spacing:.02em}
-  h1 span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+  h1.logo{font-size:20px;margin:0}
+  h1.logo span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
   nav{display:flex;gap:8px;margin-left:auto}
-  nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;font-size:14px;cursor:pointer;transition:.15s}
-  nav button:hover{color:var(--text);border-color:#3a4152}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;font-size:14px;cursor:pointer}
+  nav button:hover{color:var(--text)}
   nav button.active[data-tab="dev"]{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:600}
   nav button.active[data-tab="idea"]{background:var(--accent2);border-color:var(--accent2);color:#1c1206;font-weight:600}
   nav button.active[data-tab="home"]{background:#2a2f3a;border-color:#2a2f3a;color:var(--text);font-weight:600}
-  main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;cursor:pointer;transition:.15s;text-align:left;color:inherit;width:100%;font:inherit}
+  main{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
+  .hero h2{font-size:32px;margin:0 0 10px;line-height:1.25}
+  .hero p{color:var(--muted);margin:0 0 20px;font-size:15px;line-height:1.65;max-width:640px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+  .stat b{font-size:20px;display:block}
+  .stat span{color:var(--muted);font-size:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:40px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;cursor:pointer;text-align:left;color:inherit;width:100%;font:inherit;transition:.15s}
   .card:hover{transform:translateY(-2px);border-color:#3a4152}
-  .card .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:12px}
-  .card.dev .tag{background:rgba(110,168,254,.15);color:var(--accent)}
-  .card.idea .tag{background:rgba(240,179,94,.15);color:var(--accent2)}
-  .card h2{margin:0 0 8px;font-size:20px}
-  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-  .card .go{margin-top:16px;font-size:14px;font-weight:600}
-  .card.dev .go{color:var(--accent)}
-  .card.idea .go{color:var(--accent2)}
+  .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+  .dev .tag{background:rgba(110,168,254,.15);color:var(--accent)}
+  .idea .tag{background:rgba(240,179,94,.15);color:var(--accent2)}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card>p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .latest{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .latest .label{font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+  .latest img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px;background:var(--panel2)}
+  .latest h4{margin:0 0 6px;font-size:16px;line-height:1.4}
+  .latest p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .go{margin-top:16px;font-size:14px;font-weight:600}
+  .dev .go{color:var(--accent)} .idea .go{color:var(--accent2)}
+  section.recent h3{font-size:18px;margin:0 0 14px}
+  .recent-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .recent-item{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+  .recent-item:hover{border-color:#3a4152}
+  .recent-item img{width:96px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:var(--panel2)}
+  .recent-item h4{margin:0 0 4px;font-size:14px;line-height:1.4}
+  .recent-item span{color:var(--muted);font-size:12px}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .bar{justify-content:space-between}
   iframe{width:100%;height:calc(100vh - 65px);border:0;display:none;background:#fff}
-  body.viewing main{display:none}
+  body.viewing main,body.viewing footer{display:none}
   body.viewing iframe{display:block}
   body.viewing .bar{max-width:none}
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <h1>Solchives<span>개발 지식 · 아이디어 아카이브</span></h1>
-    <nav>
-      <button data-tab="home" class="active">홈</button>
-      <button data-tab="dev">개발 지식</button>
-      <button data-tab="idea">아이디어</button>
-    </nav>
-  </div>
-</header>
+<header><div class="bar">
+  <h1 class="logo">Solchives<span>개발 지식 · 아이디어 아카이브</span></h1>
+  <nav>
+    <button data-tab="home" class="active">홈</button>
+    <button data-tab="dev">개발 지식</button>
+    <button data-tab="idea">아이디어</button>
+  </nav>
+</div></header>
 <main>
+  <div class="hero">
+    <h2>게임 개발 지식과 아이디어를<br>키워드로 훑는 아카이브</h2>
+    <p>영상과 글에서 건진 메커니즘·구조·트레이드오프를 항목 단위로 정리해 쌓아 둡니다. 매일 저녁 새 항목이 자동으로 추가돼요.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
+      <div class="stat"><b id="stat-idea">–</b><span>아이디어 항목</span></div>
+      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트</span></div>
+    </div>
+  </div>
   <div class="cards">
     <button class="card dev" data-open="dev">
       <span class="tag">DEV KNOWLEDGE</span>
-      <h2>개발 지식 아카이브</h2>
-      <p>게임 개발 지식 영상을 키워드로 정리한 아카이브. 무엇·원리·적용·주의 구조로 빠르게 훑어볼 수 있어요.</p>
-      <div class="go">열기 →</div>
+      <h3>개발 지식 아카이브</h3>
+      <p>무엇·원리·적용·주의 구조로 정리한 게임 개발 지식.</p>
+      <div class="latest" id="latest-dev"><div class="label">최신 항목</div><p>불러오는 중…</p></div>
+      <div class="go">전체 보기 →</div>
     </button>
     <button class="card idea" data-open="idea">
       <span class="tag">GAME IDEAS</span>
-      <h2>아이디어 아카이브</h2>
-      <p>게임 아이디어 영상의 핵심 메커니즘과 유사 작품, 차별화 포인트를 정리한 아카이브예요.</p>
-      <div class="go">열기 →</div>
+      <h3>아이디어 아카이브</h3>
+      <p>핵심 메커니즘·유사 작품·차별화 포인트로 정리한 게임 아이디어.</p>
+      <div class="latest" id="latest-idea"><div class="label">최신 항목</div><p>불러오는 중…</p></div>
+      <div class="go">전체 보기 →</div>
     </button>
   </div>
+  <section class="recent">
+    <h3>최근 추가된 항목</h3>
+    <div class="recent-list" id="recent-list"></div>
+  </section>
 </main>
+<footer><div class="bar"><span>Solchives</span><span>매일 저녁 자동 갱신</span></div></footer>
 <iframe id="frame" title="archive"></iframe>
 <script>
-  const frame = document.getElementById('frame');
-  const buttons = document.querySelectorAll('nav button');
+  const frame=document.getElementById('frame');
+  const buttons=document.querySelectorAll('nav button');
   function show(tab){
-    buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    if(tab === 'home'){
-      document.body.classList.remove('viewing');
-      frame.removeAttribute('src');
-      history.replaceState(null, '', location.pathname);
-    } else {
-      document.body.classList.add('viewing');
-      const src = tab + '/';
-      if(!frame.src.endsWith('/' + src)) frame.src = src;
-      history.replaceState(null, '', '#' + tab);
-    }
+    buttons.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    if(tab==='home'){document.body.classList.remove('viewing');frame.removeAttribute('src');history.replaceState(null,'',location.pathname);}
+    else{document.body.classList.add('viewing');const src=tab+'/';if(!frame.src.endsWith('/'+src))frame.src=src;history.replaceState(null,'','#'+tab);}
   }
-  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
-  document.querySelectorAll('[data-open]').forEach(c =>
-    c.addEventListener('click', () => show(c.dataset.open)));
-  const initial = location.hash.replace('#','');
-  if(initial === 'dev' || initial === 'idea') show(initial);
+  buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>show(c.dataset.open)));
+  const initial=location.hash.replace('#','');
+  if(initial==='dev'||initial==='idea')show(initial);
+
+  async function loadEntries(dir){
+    const res=await fetch(dir+'/index.html');
+    const text=await res.text();
+    const m=text.match(/ENTRIES\s*=\s*(\[[\s\S]*?\]);/);
+    return m?JSON.parse(m[1]):[];
+  }
+  function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function latestOf(list){return [...list].sort((a,b)=>(b.added||'').localeCompare(a.added||''))[0];}
+  function renderLatest(elId,dir,entry){
+    const el=document.getElementById(elId);
+    if(!entry){el.innerHTML='<div class="label">최신 항목</div><p>아직 항목이 없어요.</p>';return;}
+    el.innerHTML='<div class="label">최신 항목 · '+esc(entry.added)+'</div>'
+      +'<img src="'+dir+'/assets/thumb-'+esc(entry.slug)+'.jpg" alt="" onerror="this.remove()">'
+      +'<h4>'+esc(entry.title)+'</h4><p>'+esc(entry.core)+'</p>';
+  }
+  (async()=>{
+    try{
+      const [dev,idea]=await Promise.all([loadEntries('dev'),loadEntries('idea')]);
+      document.getElementById('stat-dev').textContent=dev.length;
+      document.getElementById('stat-idea').textContent=idea.length;
+      const all=[...dev.map(e=>({...e,dir:'dev',kind:'개발 지식'})),...idea.map(e=>({...e,dir:'idea',kind:'아이디어'}))]
+        .sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+      if(all.length)document.getElementById('stat-date').textContent=all[0].added;
+      renderLatest('latest-dev','dev',latestOf(dev));
+      renderLatest('latest-idea','idea',latestOf(idea));
+      document.getElementById('recent-list').innerHTML=all.slice(0,6).map(e=>
+        '<button class="recent-item" data-dir="'+e.dir+'">'
+        +'<img src="'+e.dir+'/assets/thumb-'+esc(e.slug)+'.jpg" alt="" onerror="this.remove()">'
+        +'<div><h4>'+esc(e.title)+'</h4><span>'+e.kind+' · '+esc(e.added)+'</span></div></button>').join('');
+      document.querySelectorAll('.recent-item').forEach(el=>el.addEventListener('click',()=>show(el.dataset.dir)));
+    }catch(err){
+      document.getElementById('recent-list').innerHTML='<p style="color:var(--muted)">항목을 불러오지 못했어요.</p>';
+    }
+  })();
 </script>
 </body>
 </html>
