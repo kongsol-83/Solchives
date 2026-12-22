@@ -1,1 +1,90 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solchives</title><style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6}a{display:block;padding:16px;border:1px solid #ddd;border-radius:12px;margin:12px 0;text-decoration:none;color:inherit;font-size:18px}</style></head><body><h1>Solchives</h1><a href="dev/">개발 지식 아카이브</a><a href="idea/">아이디어 아카이브</a></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solchives</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#6ea8fe;--accent2:#f0b35e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  h1{font-size:20px;margin:0;letter-spacing:.02em}
+  h1 span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+  nav{display:flex;gap:8px;margin-left:auto}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;font-size:14px;cursor:pointer;transition:.15s}
+  nav button:hover{color:var(--text);border-color:#3a4152}
+  nav button.active[data-tab="dev"]{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:600}
+  nav button.active[data-tab="idea"]{background:var(--accent2);border-color:var(--accent2);color:#1c1206;font-weight:600}
+  nav button.active[data-tab="home"]{background:#2a2f3a;border-color:#2a2f3a;color:var(--text);font-weight:600}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;cursor:pointer;transition:.15s;text-align:left;color:inherit;width:100%;font:inherit}
+  .card:hover{transform:translateY(-2px);border-color:#3a4152}
+  .card .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+  .card.dev .tag{background:rgba(110,168,254,.15);color:var(--accent)}
+  .card.idea .tag{background:rgba(240,179,94,.15);color:var(--accent2)}
+  .card h2{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .card .go{margin-top:16px;font-size:14px;font-weight:600}
+  .card.dev .go{color:var(--accent)}
+  .card.idea .go{color:var(--accent2)}
+  iframe{width:100%;height:calc(100vh - 65px);border:0;display:none;background:#fff}
+  body.viewing main{display:none}
+  body.viewing iframe{display:block}
+  body.viewing .bar{max-width:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Solchives<span>개발 지식 · 아이디어 아카이브</span></h1>
+    <nav>
+      <button data-tab="home" class="active">홈</button>
+      <button data-tab="dev">개발 지식</button>
+      <button data-tab="idea">아이디어</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <button class="card dev" data-open="dev">
+      <span class="tag">DEV KNOWLEDGE</span>
+      <h2>개발 지식 아카이브</h2>
+      <p>게임 개발 지식 영상을 키워드로 정리한 아카이브. 무엇·원리·적용·주의 구조로 빠르게 훑어볼 수 있어요.</p>
+      <div class="go">열기 →</div>
+    </button>
+    <button class="card idea" data-open="idea">
+      <span class="tag">GAME IDEAS</span>
+      <h2>아이디어 아카이브</h2>
+      <p>게임 아이디어 영상의 핵심 메커니즘과 유사 작품, 차별화 포인트를 정리한 아카이브예요.</p>
+      <div class="go">열기 →</div>
+    </button>
+  </div>
+</main>
+<iframe id="frame" title="archive"></iframe>
+<script>
+  const frame = document.getElementById('frame');
+  const buttons = document.querySelectorAll('nav button');
+  function show(tab){
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if(tab === 'home'){
+      document.body.classList.remove('viewing');
+      frame.removeAttribute('src');
+      history.replaceState(null, '', location.pathname);
+    } else {
+      document.body.classList.add('viewing');
+      const src = tab + '/';
+      if(!frame.src.endsWith('/' + src)) frame.src = src;
+      history.replaceState(null, '', '#' + tab);
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  document.querySelectorAll('[data-open]').forEach(c =>
+    c.addEventListener('click', () => show(c.dataset.open)));
+  const initial = location.hash.replace('#','');
+  if(initial === 'dev' || initial === 'idea') show(initial);
+</script>
+</body>
+</html>
