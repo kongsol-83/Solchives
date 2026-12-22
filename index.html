@@ -106,10 +106,10 @@
   </section>
   <div class="cards">
     <button class="card brief" data-open="brief">
-      <span class="tag">MORNING BRIEF</span>
+      <span class="tag">DAILY SIGNAL</span>
       <h3>데일리 시그널</h3>
       <p>Claude·GPT·Gemini 소식과 화제가 된 모델들을 날짜별로 모아뒀어요.</p>
-      <div class="latest" id="latest-brief"><div class="label">최신 브리프</div><p>불러오는 중…</p></div>
+      <div class="latest" id="latest-brief"><div class="label">최신 시그널</div><p>불러오는 중…</p></div>
       <div class="go">전체 보기 →</div>
     </button>
     <button class="card dev" data-open="dev">
@@ -186,7 +186,7 @@
       if(briefs&&briefs.length){
         document.getElementById('stat-brief').textContent=briefs.length;
         const el=document.getElementById('latest-brief');
-        el.innerHTML='<div class="label">최신 브리프 · '+esc(latestBrief.date)+'</div>'
+        el.innerHTML='<div class="label">최신 시그널 · '+esc(latestBrief.date)+'</div>'
           +(latestBrief.image?'<img src="brief/'+esc(latestBrief.image)+'?v='+esc(latestBrief.date.replace(/-/g,''))+'" alt="" onerror="this.remove()">':'')
           +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>';
       }

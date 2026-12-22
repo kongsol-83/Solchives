@@ -93,14 +93,14 @@
   <div class="controls">
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="모델명·키워드 검색 — 예: Opus, Kling" aria-label="브리프 검색" autocomplete="off">
+      <input id="q" type="search" placeholder="모델명·키워드 검색 — 예: Opus, Kling" aria-label="시그널 검색" autocomplete="off">
       <button class="clear-search" id="clearQ" aria-label="검색어 지우기">×</button>
     </div>
     <div class="tags" id="tags" aria-label="태그 필터"></div>
   </div>
   <div class="result-line"><span id="resultCount" role="status"></span></div>
   <main class="grid" id="grid"></main>
-  <div class="empty" id="empty"><p>조건에 맞는 브리프가 없어요.</p></div>
+  <div class="empty" id="empty"><p>조건에 맞는 시그널이 없어요.</p></div>
   </div>
 <div class="backdrop" id="backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -135,13 +135,13 @@ function matches(e){
 function render(){
   renderTags();
   var list=ENTRIES.filter(matches);
-  document.getElementById('resultCount').textContent=list.length+'개 브리프';
+  document.getElementById('resultCount').textContent=list.length+'개 시그널';
   document.getElementById('empty').classList.toggle('on',list.length===0);
   grid.innerHTML=list.map(function(e){
     return '<button class="card" data-date="'+esc(e.date)+'">'
       +'<span class="date">'+esc(e.date)+'</span>'
       +'<h2>'+esc(e.card_title||e.headline)+'</h2>'
-      +(e.image?'<img src="'+esc(e.image)+'?v='+esc(e.date.replace(/-/g,''))+'" alt="'+esc(e.date)+' 브리프 시각화" loading="lazy" onerror="this.remove()">':'')
+      +(e.image?'<img src="'+esc(e.image)+'?v='+esc(e.date.replace(/-/g,''))+'" alt="'+esc(e.date)+' 시그널 시각화" loading="lazy" onerror="this.remove()">':'')
       +'<span class="card-tags">'+(e.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</span>'
       +'</button>';
   }).join('');
@@ -175,7 +175,7 @@ function openModal(date){
   document.getElementById('modalDate').textContent=e.date+' 데일리 시그널';
   document.getElementById('modalScroll').innerHTML=
     '<h2 class="modal-title" id="modalTitle">'+esc(e.headline)+'</h2>'
-    +(e.image?'<img src="'+esc(e.image)+'?v='+esc(e.date.replace(/-/g,''))+'" alt="'+esc(e.date)+' 브리프 시각화" onerror="this.remove()">':'')
+    +(e.image?'<img src="'+esc(e.image)+'?v='+esc(e.date.replace(/-/g,''))+'" alt="'+esc(e.date)+' 시그널 시각화" onerror="this.remove()">':'')
     +(e.items||[]).map(function(it){
       return '<div class="item"><h3>'+esc(it.title)+'</h3><ul>'
         +(it.points||[]).map(function(p){return '<li><span class="head">'+esc(p[0])+'</span><span>'+esc(p[1])+'</span></li>';}).join('')
@@ -197,7 +197,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!backdrop
 window.addEventListener('popstate',function(){if(!backdrop.hidden)closeModal();});
 qEl.addEventListener('input',function(){state.q=qEl.value.trim();clearBtn.classList.toggle('on',!!qEl.value);render();});
 clearBtn.addEventListener('click',function(){qEl.value='';state.q='';clearBtn.classList.remove('on');render();qEl.focus();});
-document.getElementById('stats').innerHTML='<span>브리프 <b>'+ENTRIES.length+'개</b></span>'
+document.getElementById('stats').innerHTML='<span>시그널 <b>'+ENTRIES.length+'개</b></span>'
   +(ENTRIES.length?'<span>최신 <b>'+esc(ENTRIES[0].date)+'</b></span>':'');
 render();
 </script>
