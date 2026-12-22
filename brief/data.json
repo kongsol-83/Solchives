@@ -1,5 +1,86 @@
 [
   {
+    "date": "2026-12-23",
+    "card_title": "AI 소식 2개 · Kimi Flash·GPT-5.6 은퇴",
+    "headline": "문샷 Kimi K3.2 Flash가 입력 $0.30·출력 $1.20의 저가로 지능 지수 43을 찍었고, 오픈AI는 오늘 GPT-5.6 Sol·Terra를 은퇴시켜 기존 스레드를 GPT-6 계열로 자동 전환합니다.",
+    "tags": [
+      "GPT",
+      "로컬 모델"
+    ],
+    "image": "assets/2026-12-23.png",
+    "items": [
+      {
+        "title": "Kimi K3.2 Flash (Moonshot)",
+        "points": [
+          [
+            "핵심",
+            "12/22 출시. 저가 모델이 상위 모델급 지능 지수, 대신 출력 토큰을 많이 씀"
+          ],
+          [
+            "가격",
+            "입력 $0.30 · 출력 $1.20 (1M 토큰당)"
+          ],
+          [
+            "성능",
+            "Artificial Analysis 지능 지수 43, K3.1 Pro와 동점 (독립 지표)"
+          ],
+          [
+            "약점",
+            "출력 토큰 277k로 K3.1 Pro 대비 3.4배 사용"
+          ],
+          [
+            "성능",
+            "AA-Briefcase 1747 Elo vs GPT-6.3 Astra 1750 (독립 지표)"
+          ],
+          [
+            "조건",
+            "1M 컨텍스트, 이미지·영상 입력 지원. API는 아직 미공개"
+          ]
+        ]
+      },
+      {
+        "title": "GPT-5.6 Sol·Terra 은퇴",
+        "points": [
+          [
+            "핵심",
+            "오늘 12/23부로 ChatGPT Chat에서 Sol, Work·Codex에서 Sol·Terra 제거"
+          ],
+          [
+            "전환",
+            "기존 스레드는 GPT-6.2 Sol / GPT-6.1 Terra로 자동 전환"
+          ],
+          [
+            "조건",
+            "Luna는 유지"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kimi K3.2 Flash 출시",
+        "url": "https://news.sulat.com/2026/12/22/kimi-k3-2-flash/"
+      },
+      {
+        "label": "Kimi K3.2 Flash 벤치마크·가격",
+        "url": "https://nerdleveltech.com/kimi-k3-2-flash-benchmarks-price-charts"
+      },
+      {
+        "label": "Kimi 가격 인하와 숨은 비용",
+        "url": "https://propakistani.pk/2026/12/22/kimis-88-ai-price-cut-comes-with-hidden-costs-and-privacy-concerns/"
+      },
+      {
+        "label": "GPT-5.6 Sol 은퇴와 전환 방법",
+        "url": "https://techtrenddesk.com/articles/gpt-5-6-sol-retiring-how-to-switch-chatgpt-codex"
+      },
+      {
+        "label": "GPT-5.6 Sol 12/23 은퇴 보도",
+        "url": "https://finder-ai.nl/en/news/openai-gpt-5-6-sol-retirement-23-december"
+      }
+    ],
+    "watch": []
+  },
+  {
     "date": "2026-12-22",
     "card_title": "AI 소식 3개 · Opus 5.6·GPT-Ada 동시 등장",
     "headline": "앤트로픽 Opus 5.6이 코딩 벤치마크 57.6%로 1위를 탈환한 같은 날, 오픈AI는 칩 설계 5배 성능의 GPT-Ada를 초대 파트너에게만 열었습니다.",
