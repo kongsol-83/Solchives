@@ -1,0 +1,80 @@
+[
+  {
+    "date": "2026-12-22",
+    "headline": "클로드 Opus 5.6이 코딩 벤치마크 57.6%로 GPT·제미나이를 제치고 1위를 탈환했고, 클링은 한 번에 45초짜리 영상을 뽑는 시대를 열었습니다.",
+    "tags": [
+      "Claude",
+      "영상"
+    ],
+    "image": "assets/2026-12-22.png",
+    "items": [
+      {
+        "title": "Claude Opus 5.6 · Sonnet 5.6",
+        "points": [
+          [
+            "핵심",
+            "12/21 출시. 코딩·터미널 성능으로 프론티어 선두 교체"
+          ],
+          [
+            "성능",
+            "FrontierCode 2.0 57.6% vs GPT-6.3 Astra 44.1% · Gemini 4 Neon 46.2% (제작사 발표 표)"
+          ],
+          [
+            "성능",
+            "Artificial Analysis Index 65 vs Astra 61 · Neon 59 (독립 지표)"
+          ],
+          [
+            "약점",
+            "업무 자동화 AutomationBench는 Neon 71.0% > Opus 5.6 63.0%"
+          ],
+          [
+            "가격",
+            "전작과 동일, Opus $4/$20 · Sonnet $2/$10 (1M 토큰당 입력/출력)"
+          ]
+        ]
+      },
+      {
+        "title": "Kling 4.5 Preview",
+        "points": [
+          [
+            "핵심",
+            "12/14 공개. 한 번에 45초 영상 생성, 기존 30초에서 연장"
+          ],
+          [
+            "조건",
+            "480p 드래프트로 싸게 테스트 후 1080p 렌더, 구독자 공개·API 일부"
+          ],
+          [
+            "화제성",
+            "사용자 1억 명 규모 플랫폼의 차기 모델 프리뷰, 서드파티 도구 탑재 확산"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "비교 정리",
+        "url": "https://vallettasoftware.com/blog/post/gpt-6-3-astra-vs-gemini-4-neon-vs-claude-opus-5-5"
+      },
+      {
+        "label": "벤치마크 대조",
+        "url": "https://futuram.io/en/blog/claude-opus-5-6-vs-gpt-6-3-astra"
+      },
+      {
+        "label": "Kling 기사",
+        "url": "https://www.thestreet.com/technology/kuaishous-kling-hits-45-second-ai-video-six-days-after-alibaba"
+      }
+    ],
+    "watch": [
+      {
+        "label": "Kling 공식 데모",
+        "url": "https://www.youtube.com/embed/6G0bhpXgOaE"
+      },
+      {
+        "label": "아인슈타인 vs 호킹 45초 배틀",
+        "url": "https://www.youtube.com/embed/Cwr58uzKWAY",
+        "note": "X 좋아요 1.6만"
+      }
+    ]
+  }
+]
