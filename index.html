@@ -10,14 +10,13 @@
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  h1.logo{font-size:20px;margin:0}
-  h1.logo span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+  .logo{font-size:20px;margin:0;font-weight:700;background:none;border:0;color:inherit;cursor:pointer;padding:0;font-family:inherit;text-align:left}
+  .logo span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
   nav{display:flex;gap:8px;margin-left:auto}
   nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;font-size:14px;cursor:pointer}
   nav button:hover{color:var(--text)}
   nav button.active[data-tab="dev"]{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:600}
   nav button.active[data-tab="idea"]{background:var(--accent2);border-color:var(--accent2);color:#1c1206;font-weight:600}
-  nav button.active[data-tab="home"]{background:#2a2f3a;border-color:#2a2f3a;color:var(--text);font-weight:600}
   :root{--accent3:#2fbfae}
   nav button.active[data-tab="brief"]{background:var(--accent3);border-color:var(--accent3);color:#06231f;font-weight:600}
   .brief .tag{background:rgba(47,191,174,.15);color:var(--accent3)}
@@ -74,27 +73,26 @@
 </head>
 <body>
 <header><div class="bar">
-  <h1 class="logo">Solchives<span>모닝 브리프 · 개발 지식 · 아이디어</span></h1>
+  <button class="logo" id="logo-home" type="button" aria-label="홈으로">Solchives<span>데일리 시그널 · 개발 지식 · 아이디어</span></button>
   <nav>
-    <button data-tab="home" class="active">홈</button>
-    <button data-tab="brief">모닝 브리프</button>
+    <button data-tab="brief">데일리 시그널</button>
     <button data-tab="dev">개발 지식</button>
     <button data-tab="idea">아이디어</button>
   </nav>
 </div></header>
 <main>
   <div class="hero">
-    <h2>모닝 브리프 · 개발 지식 · 아이디어</h2>
+    <h2>데일리 시그널 · 개발 지식 · 아이디어</h2>
     <p>AI 모델 주요 소식은 아침마다, 메커니즘·구조·트레이드오프는 항목 단위로 정리한 아카이브.</p>
     <div class="stats">
-      <div class="stat"><b id="stat-brief">–</b><span>모닝 브리프</span></div>
+      <div class="stat"><b id="stat-brief">–</b><span>데일리 시그널</span></div>
       <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
       <div class="stat"><b id="stat-idea">–</b><span>아이디어 항목</span></div>
       <div class="stat"><b id="stat-date">–</b><span>최근 업데이트</span></div>
     </div>
   </div>
   <section class="news">
-    <div class="news-head"><h3>모닝 브리프 · 뉴스</h3>
+    <div class="news-head"><h3>데일리 시그널 · 뉴스</h3>
       <div class="news-nav"><button id="news-prev" aria-label="이전">‹</button><button id="news-next" aria-label="다음">›</button></div>
     </div>
     <div class="news-track" id="news-track"></div>
@@ -102,7 +100,7 @@
   <div class="cards">
     <button class="card brief" data-open="brief">
       <span class="tag">MORNING BRIEF</span>
-      <h3>모닝 브리프</h3>
+      <h3>데일리 시그널</h3>
       <p>Claude·GPT·Gemini 프론티어와 바이럴 모델 소식을 일자별로.</p>
       <div class="latest" id="latest-brief"><div class="label">최신 브리프</div><p>불러오는 중…</p></div>
       <div class="go">전체 보기 →</div>
@@ -138,6 +136,7 @@
     else{document.body.classList.add('viewing');const src=tab+'/';if(!frame.src.endsWith('/'+src))frame.src=src;history.replaceState(null,'','#'+tab);}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  document.getElementById('logo-home').addEventListener('click',()=>show('home'));
   document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>show(c.dataset.open)));
   const initial=location.hash.replace('#','');
   if(initial==='brief'||initial==='dev'||initial==='idea')show(initial);
@@ -169,7 +168,7 @@
       const latestBrief=briefs&&briefs.length?briefs[0]:null;
       const briefCard=latestBrief
         ?'<button class="news-card brief-headline" id="brief-headline-card">'
-          +'<div class="meta">모닝 브리프 · '+esc(latestBrief.date)+'</div>'
+          +'<div class="meta">데일리 시그널 · '+esc(latestBrief.date)+'</div>'
           +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>'
           +'<p>'+esc((latestBrief.items||[]).map(i=>i.title).join(' · '))+'</p></button>'
         :'';
@@ -177,7 +176,7 @@
         +'<div class="meta">'+esc(n.source)+' · '+esc(n.date)+'</div><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary)+'</p></a>').join('');
       const bhc=document.getElementById('brief-headline-card');
       if(bhc)bhc.addEventListener('click',()=>show('brief'));
-      // 모닝 브리프 카드·통계도 같은 데이터로 채운다
+      // 데일리 시그널 카드·통계도 같은 데이터로 채운다
       if(briefs&&briefs.length){
         document.getElementById('stat-brief').textContent=briefs.length;
         const el=document.getElementById('latest-brief');
