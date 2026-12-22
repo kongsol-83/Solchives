@@ -170,7 +170,7 @@
       const briefCard=latestBrief
         ?'<button class="news-card brief-headline" id="brief-headline-card">'
           +'<div class="meta">모닝 브리프 · '+esc(latestBrief.date)+'</div>'
-          +'<h4>'+esc(latestBrief.headline)+'</h4>'
+          +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>'
           +'<p>'+esc((latestBrief.items||[]).map(i=>i.title).join(' · '))+'</p></button>'
         :'';
       track.innerHTML=briefCard+items.map(n=>'<a class="news-card" href="'+esc(n.url)+'" target="_blank" rel="noopener">'
@@ -183,7 +183,7 @@
         const el=document.getElementById('latest-brief');
         el.innerHTML='<div class="label">최신 브리프 · '+esc(latestBrief.date)+'</div>'
           +(latestBrief.image?'<img src="brief/'+esc(latestBrief.image)+'?v='+esc(latestBrief.date.replace(/-/g,''))+'" alt="" onerror="this.remove()">':'')
-          +'<h4>'+esc(latestBrief.headline)+'</h4>';
+          +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>';
       }
       const step=()=>track.scrollBy({left:352,behavior:'smooth'});
       document.getElementById('news-next').addEventListener('click',step);
