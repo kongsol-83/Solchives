@@ -82,7 +82,7 @@
     <div class="stats">
       <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
       <div class="stat"><b id="stat-idea">–</b><span>아이디어 항목</span></div>
-      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트 <button id="refresh-btn" title="수동 갱신 요청" style="background:none;border:1px solid var(--line);color:var(--muted);border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;vertical-align:middle;padding:0">↻</button></span></div>
+      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트</span></div>
     </div>
   </div>
   <section class="news">
@@ -144,9 +144,6 @@
   }
 
 
-  document.getElementById('refresh-btn').addEventListener('click',()=>{
-    window.open('https://github.com/kongsol-83/Solchives/issues/new?title=refresh-request&body=%EC%88%98%EB%8F%99+%EA%B0%B1%EC%8B%A0+%EC%9A%94%EC%B2%AD','_blank');
-  });
   (async()=>{
     try{
       const items=await (await fetch('news.json')).json();
