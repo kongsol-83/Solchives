@@ -7,7 +7,7 @@
 <style>
   :root{--bg:#0f1115;--panel:#171a21;--panel2:#1c2029;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#6ea8fe;--accent2:#f0b35e}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}
   header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{max-width:1100px;margin:0 auto;padding:0 20px;height:65px;box-sizing:border-box;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
   .logo{font-size:20px;margin:0;font-weight:700;background:none;border:0;color:inherit;cursor:pointer;padding:0;font-family:inherit;text-align:left}
@@ -24,9 +24,10 @@
   .news-card.brief-headline{border-color:rgba(47,191,174,.55);background:linear-gradient(160deg,rgba(47,191,174,.14),var(--panel) 60%);cursor:pointer;font:inherit;text-align:left;width:100%}
   .news-card.brief-headline .meta{color:var(--accent3);font-weight:700}
   main{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
-  .hero h2{font-size:clamp(22px,4.5vw,34px);margin:0 0 10px;line-height:1.2;white-space:nowrap}
-  .hero p{color:var(--muted);margin:0 0 20px;font-size:15px;line-height:1.65;max-width:640px}
-  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .hero h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+  .hero p{color:var(--muted);margin:12px 0 0;font-size:16px;line-height:1.55;word-break:keep-all;min-height:50px}
+  @media (max-width:640px){.hero p{min-height:100px}}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;margin-bottom:32px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
   .stat b{font-size:20px;display:block}
   .stat span{color:var(--muted);font-size:12px}
@@ -87,7 +88,7 @@
 <main>
   <div class="hero">
     <h2>데일리 시그널 · 개발 지식 · 아이디어</h2>
-    <p>AI 모델 주요 소식은 아침마다, 메커니즘·구조·트레이드오프는 항목 단위로 정리한 아카이브.</p>
+    <p>아침마다 챙겨보는 AI 소식부터 개발 지식, 게임 아이디어까지. 쓸 만한 것만 골라 쌓아둡니다.</p>
     <div class="stats">
       <div class="stat"><b id="stat-brief">–</b><span>데일리 시그널</span></div>
       <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
@@ -107,21 +108,21 @@
     <button class="card brief" data-open="brief">
       <span class="tag">MORNING BRIEF</span>
       <h3>데일리 시그널</h3>
-      <p>Claude·GPT·Gemini 프론티어와 바이럴 모델 소식을 일자별로.</p>
+      <p>Claude·GPT·Gemini 소식과 화제가 된 모델들을 날짜별로 모아뒀어요.</p>
       <div class="latest" id="latest-brief"><div class="label">최신 브리프</div><p>불러오는 중…</p></div>
       <div class="go">전체 보기 →</div>
     </button>
     <button class="card dev" data-open="dev">
       <span class="tag">DEV KNOWLEDGE</span>
       <h3>개발 지식 아카이브</h3>
-      <p>무엇·원리·적용·주의 구조로 정리한 게임 개발 지식.</p>
+      <p>영상과 글에서 건진 개발 지식을 항목별로 정리했습니다.</p>
       <div class="latest" id="latest-dev"><div class="label">최신 항목</div><p>불러오는 중…</p></div>
       <div class="go">전체 보기 →</div>
     </button>
     <button class="card idea" data-open="idea">
       <span class="tag">GAME IDEAS</span>
       <h3>아이디어 아카이브</h3>
-      <p>핵심 메커니즘·유사 작품·차별화 포인트로 정리한 게임 아이디어.</p>
+      <p>눈에 띈 게임 아이디어와 그 핵심 메커니즘을 모아뒀어요.</p>
       <div class="latest" id="latest-idea"><div class="label">최신 항목</div><p>불러오는 중…</p></div>
       <div class="go">전체 보기 →</div>
     </button>
