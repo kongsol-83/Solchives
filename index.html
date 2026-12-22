@@ -132,7 +132,7 @@
   function show(tab){
     buttons.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
     if(tab==='home'){document.body.classList.remove('viewing');frame.removeAttribute('src');history.replaceState(null,'',location.pathname);}
-    else{document.body.classList.add('viewing');const src=tab+'/';if(!frame.src.endsWith('/'+src))frame.src=src;history.replaceState(null,'','#'+tab);}
+    else{document.body.classList.add('viewing');const src=tab+'/?v='+Date.now();frame.src=src;history.replaceState(null,'','#'+tab);}
   }
   buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
   document.getElementById('logo-home').addEventListener('click',()=>show('home'));
@@ -141,7 +141,7 @@
   if(initial==='brief'||initial==='dev'||initial==='idea')show(initial);
 
   async function loadEntries(dir){
-    const res=await fetch(dir+'/index.html');
+    const res=await fetch(dir+'/index.html?v='+Date.now());
     const text=await res.text();
     const m=text.match(/ENTRIES\s*=\s*(\[[\s\S]*?\]);/);
     return m?JSON.parse(m[1]):[];
@@ -160,8 +160,8 @@
   (async()=>{
     try{
       const [items,briefs]=await Promise.all([
-        fetch('news.json').then(r=>r.json()).catch(()=>[]),
-        fetch('brief/data.json').then(r=>r.json()).catch(()=>[])
+        fetch('news.json?v='+Date.now()).then(r=>r.json()).catch(()=>[]),
+        fetch('brief/data.json?v='+Date.now()).then(r=>r.json()).catch(()=>[])
       ]);
       const track=document.getElementById('news-track');
       const latestBrief=briefs&&briefs.length?briefs[0]:null;
