@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>아이디어 아카이브</title>
+    <meta name="description" content="유튜브와 링크에서 모은 게임 아이디어를 핵심 메커니즘·유사 작품·차별화 요소까지 리서치해 정리한 아카이브. 키워드 검색과 태그 필터로 찾을 수 있습니다." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root{
+        --bg:#eceff1; --surface:#ffffff; --surface2:#f4f6f7;
+        --ink:#161b1f; --muted:#5b666f; --line:#d8dee2;
+        --accent:#96690a; --accent-ink:#ffffff; --accent-soft:#f7ecd2;
+        --warn:#9a5a08; --warn-soft:#fbf0dc;
+        --chip:#eef2f3; --shadow:0 1px 2px rgba(20,30,35,.06),0 8px 24px rgba(20,30,35,.05);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101315; --surface:#1a1f23; --surface2:#21272c;
+          --ink:#eef2f4; --muted:#9aa7b0; --line:#2e363d;
+          --accent:#f2c14e; --accent-ink:#2a1e02; --accent-soft:#3d3013;
+          --warn:#e8b25e; --warn-soft:#3a2d15;
+          --chip:#242b31; --shadow:none;
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        line-height:1.55;
+      }
+      button,input{font:inherit;color:inherit}
+      button{cursor:pointer}
+      a{color:var(--accent)}
+      /* 폭맞춤: 고정 최대 폭 없이 화면 폭을 그대로 쓰고, 좌우 여백만 폭에 따라 늘린다 */
+      .wrap{margin:0 auto;padding:28px clamp(18px,2.5vw,40px) 56px}
+
+      header{padding:10px 2px 22px}
+      /* 타이틀·소개글은 폭에 따라 자연스럽게 줄바꿈된다 (단어 단위 유지) */
+      h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:800;word-break:keep-all;overflow-wrap:break-word}
+      .lede{margin:12px 0 0;color:var(--muted);font-size:16px;word-break:keep-all;overflow-wrap:break-word}
+      .stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:var(--muted)}
+      .stats b{color:var(--ink);font-weight:700}
+      .playlist{
+        display:inline-flex;align-items:center;gap:7px;margin-top:16px;min-height:40px;
+        padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+        text-decoration:none;font-weight:700;font-size:14.5px;
+      }
+      .playlist:hover{filter:brightness(1.07)}
+
+      .controls{padding:2px 0 4px}
+      .search{
+        position:sticky;top:0;z-index:5;background:var(--bg);
+        padding:10px 0;margin:0 -2px;
+      }
+      .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+      .search input{
+        width:100%;min-height:50px;padding:12px 44px 12px 42px;border-radius:14px;
+        border:1.5px solid var(--line);background:var(--surface);font-size:16px;outline:none;
+      }
+      .search input:focus{border-color:var(--accent)}
+      .clear-search{
+        position:absolute;right:6px;top:50%;transform:translateY(-50%);
+        width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);
+        font-size:18px;display:none;align-items:center;justify-content:center;
+      }
+      .clear-search.on{display:flex}
+      .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+      .tag{
+        min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+        background:var(--surface);font-size:13.5px;font-weight:600;color:var(--muted);
+        display:inline-flex;align-items:center;gap:5px;
+      }
+      .tag .n{font-size:11.5px;font-weight:700;opacity:.65}
+      .tag:hover{border-color:var(--accent);color:var(--accent)}
+      .tag.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .tag.more{border-style:dashed}
+      .result-line{display:flex;align-items:center;gap:10px;margin:14px 2px 12px;font-size:14px;color:var(--muted)}
+      .result-line .reset{
+        min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+        background:var(--surface);font-size:13px;font-weight:700;color:var(--accent);display:none;
+      }
+      .result-line .reset.on{display:inline-flex;align-items:center}
+
+      /* 폭맞춤 그리드: 카드 폭은 지금 정도(420~560px)로 유지하고,
+         화면이 넓어질수록 한 줄에 보이는 카드 개수만 자동으로 늘어난다.
+         auto-fill이라 항목이 적어도 카드가 폭 전체로 늘어나지 않는다. */
+      .grid{
+        display:grid;gap:14px;align-items:stretch;justify-content:center;
+        grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),560px));
+      }
+      .card{
+        display:flex;flex-direction:column;height:100%;
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        padding:20px;box-shadow:var(--shadow);
+      }
+      .thumb{
+        display:block;position:relative;margin:-20px -20px 16px;width:calc(100% + 40px);
+        border:0;padding:0;border-radius:17px 17px 0 0;overflow:hidden;background:#0b0e10;
+        aspect-ratio:16/9;text-decoration:none;text-align:left;
+      }
+      .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+      .thumb .play{
+        position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+        width:58px;height:58px;border-radius:50%;
+        background:rgba(10,14,16,.72);color:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .15s ease,transform .15s ease;
+      }
+      .thumb:hover .play,.thumb:focus-visible .play{background:var(--accent);color:var(--accent-ink);transform:translate(-50%,-50%) scale(1.06)}
+      @media (prefers-reduced-motion:reduce){.thumb .play{transition:none}}
+      .thumb:focus-visible{outline:2.5px solid var(--accent);outline-offset:-2.5px}
+      /* 섬네일을 누르면 그 자리에서 유튜브 플레이어로 교체돼 바로 재생된다 */
+      .thumb.playing{cursor:default}
+      .thumb iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+      .card-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--muted)}
+      .card-top .src{font-weight:700}
+      .badge{
+        display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border-radius:999px;
+        font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+      }
+      .badge.update{background:var(--accent-soft);color:var(--accent)}
+      .badge.unverified{background:var(--chip);color:var(--muted)}
+      .badge.stale{background:var(--warn-soft);color:var(--warn)}
+      .card h2{margin:10px 0 0;font-size:20px;line-height:1.35;letter-spacing:-.015em;font-weight:800}
+      .points{list-style:none;margin:14px 0 16px;padding:0;display:grid;gap:7px}
+      .points li{
+        display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;
+        font-size:14.5px;line-height:1.5;color:var(--ink);
+      }
+      .points .head{
+        font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+        border-radius:7px;padding:3px 0;text-align:center;letter-spacing:-.01em;margin-top:1px;
+        white-space:nowrap;
+      }
+      .points li.no-head{grid-template-columns:1fr}
+      .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      .card-tags button{
+        min-height:32px;padding:4px 11px;border-radius:999px;border:0;background:var(--chip);
+        font-size:12.5px;font-weight:600;color:var(--muted);
+      }
+      .card-tags button:hover,.card-tags button.active{background:var(--accent-soft);color:var(--accent)}
+      /* 버튼 줄은 카드 맨 아래에 고정해 행 안에서 위치를 맞춘다 */
+      .card-foot{
+        display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+      }
+      /* 2열 이상에서는 제목·태그 영역 높이를 규격화해 말머리 시작 위치까지 맞춘다.
+         내용이 규격보다 길면 잘리지 않고 그만큼만 늘어나며, 행 높이는 여전히 동일하다. */
+      @media (min-width:900px){
+        .card-top{min-height:24px}
+        .card h2{min-height:54px} /* 제목 2줄 */
+        .card-tags{min-height:70px;align-content:flex-start} /* 태그 칩 2줄 */
+      }
+      .btn{
+        display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 15px;
+        border-radius:11px;font-size:14px;font-weight:700;text-decoration:none;
+      }
+      .btn.ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+      .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+      .btn.video{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent)}
+      .btn.video:hover{filter:brightness(1.07)}
+      .chev{transition:transform .18s ease;display:inline-block}
+      .btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+      @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+      .detail{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+      .detail.open{display:block}
+      .meta{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:13.5px;margin:0}
+      .meta dt{color:var(--muted);font-weight:700;white-space:nowrap}
+      .meta dd{margin:0;word-break:break-all}
+      .detail h3{margin:20px 0 8px;font-size:15.5px;font-weight:800}
+      .detail ul{margin:0;padding-left:19px}
+      .detail li{margin:8px 0;font-size:14.5px;line-height:1.68}
+      .detail li::marker{color:var(--accent)}
+      .detail .audit{
+        margin-top:14px;background:var(--surface2);border:1px solid var(--line);
+        border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.65;
+      }
+      .detail .audit b{display:block;margin-bottom:4px}
+      .detail .sources{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.7;word-break:break-all}
+      .detail .sources a{word-break:break-all}
+
+      /* 자세히 보기: 카드 펼침이 아니라 중앙 팝업. 주변은 딤드, 본문만 스크롤 */
+      body.modal-open{overflow:hidden}
+      .modal-overlay{
+        position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+        padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        background:rgba(8,12,14,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+      }
+      .modal-overlay[hidden]{display:none!important}
+      .modal-panel{
+        display:flex;flex-direction:column;width:min(780px,calc(100vw - 40px));
+        max-height:88vh;max-height:min(88dvh,920px);
+        background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        box-shadow:0 24px 64px rgba(0,0,0,.35);overflow:hidden;
+        animation:modal-in .18s ease;
+      }
+      @keyframes modal-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){.modal-panel{animation:none}}
+      .modal-head{
+        flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+        padding:12px 14px 12px 20px;border-bottom:1px solid var(--line);background:var(--surface);
+      }
+      .modal-head .modal-label{font-size:14px;font-weight:800;color:var(--muted)}
+      .modal-close{
+        display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;
+        border-radius:11px;border:1.5px solid var(--line);background:transparent;
+        font-size:14px;font-weight:700;color:var(--ink);
+      }
+      .modal-close:hover{border-color:var(--accent);color:var(--accent)}
+      .modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 22px 26px;overscroll-behavior:contain}
+      .modal-body .thumb{margin:0 0 18px;width:100%;border-radius:14px}
+      .modal-title{margin:10px 0 0;font-size:clamp(22px,3vw,28px);line-height:1.35;letter-spacing:-.015em;font-weight:800;word-break:keep-all}
+      .modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      .modal-tags span{
+        display:inline-flex;align-items:center;min-height:32px;padding:4px 11px;border-radius:999px;
+        background:var(--chip);font-size:12.5px;font-weight:600;color:var(--muted);
+      }
+      .modal-body .detail{display:block}
+      .modal-actions{
+        display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+      }
+      @media (max-width:640px){
+        .modal-overlay{padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+        .modal-panel{width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:18px}
+        .modal-body{padding:16px 16px 22px}
+        .modal-head{padding-left:16px}
+      }
+
+      .empty{
+        display:none;text-align:center;padding:52px 20px;background:var(--surface);
+        border:1px dashed var(--line);border-radius:18px;color:var(--muted);
+      }
+      .empty.on{display:block}
+      .empty p{margin:0 0 16px;font-size:15.5px}
+      .empty button{
+        min-height:42px;padding:9px 18px;border-radius:11px;border:0;
+        background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14.5px;
+      }
+
+      section.verify{
+        margin-top:34px;background:var(--surface);border:1px solid var(--line);
+        border-radius:18px;padding:22px;box-shadow:var(--shadow);
+      }
+      section.verify h2{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+      section.verify p{margin:0;color:var(--muted);font-size:14.5px}
+      section.verify ul{margin:12px 0 0;padding-left:19px}
+      section.verify li{margin:7px 0;font-size:14.5px;line-height:1.65}
+      section.verify li::marker{color:var(--accent)}
+      footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+      footer a{font-weight:700;text-decoration:none}
+      mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 1px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>아이디어 아카이브</h1>
+        <p class="lede">키워드와 말머리만 훑으면 핵심이 잡히게 정리한 게임 아이디어 모음. 자세한 리서치는 ‘자세히 보기’에 있습니다.</p>
+        <div class="stats" id="stats"></div>
+        <a class="playlist" href="https://youtube.com/playlist?list=PLfF6QsjEO-VM" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          원본 재생목록 ‘아이디어’ 보기
+        </a>
+      </header>
+
+      <div class="controls">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" placeholder="키워드 검색 — 예: 코옵, 벽, 인크리멘탈" aria-label="아카이브 검색" autocomplete="off" />
+          <button class="clear-search" id="clearQ" aria-label="검색어 지우기">×</button>
+        </div>
+        <div class="tags" id="tags" aria-label="태그 필터"></div>
+      </div>
+
+      <div class="result-line">
+        <span id="resultCount" role="status"></span>
+        <button class="reset" id="reset">필터 초기화</button>
+      </div>
+
+      <main class="grid" id="grid"></main>
+      <div class="empty" id="empty">
+        <p>조건에 맞는 항목이 없어요.<br />검색어나 태그를 바꿔 보세요.</p>
+        <button id="emptyReset">전체 항목 보기</button>
+      </div>
+
+      <section class="verify">
+        <h2>검증 기준</h2>
+        <p>유사 작품과 차별화 요소 같은 리서치 내용은 아래 기준으로 적습니다.</p>
+        <ul>
+          <li>출처 두 곳 이상에서 같은 내용이 확인될 때만 확정으로 적고, 한 곳에서만 본 내용은 <b>‘교차 확인 중’</b>으로 표시합니다. 이 표시가 붙은 항목은 매일 저녁 다시 리서치해 교차 확인하고 최신 내용으로 갱신합니다.</li>
+          <li>출시일·가격·인원수처럼 빨리 낡는 정보는 확인 날짜를 함께 적습니다. 확인한 지 6개월이 지난 항목에는 배지가 붙습니다.</li>
+          <li>유사 작품은 실제로 존재하는 게임인지 확인한 것만 적고, 무엇이 닮았는지 함께 남깁니다.</li>
+          <li>출처가 서로 다르면 어느 쪽이 최신인지, 공식 문서인지 따져 적고, 판단이 서지 않으면 양쪽을 다 남깁니다.</li>
+        </ul>
+      </section>
+
+      <footer>
+        항목은 유튜브 재생목록 <a href="https://youtube.com/playlist?list=PLfF6QsjEO-VM" target="_blank" rel="noopener">‘아이디어’</a>와 직접 준 링크에서 가져와 정리합니다.
+      </footer>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <span class="modal-label">자세히 보기</span>
+          <button class="modal-close" id="modalClose" type="button" aria-label="팝업 닫기">닫기 <span aria-hidden="true">×</span></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      var ENTRIES = [{"slug": "10-million-pixels", "title": "1000만개 픽셀 중 단 하나의 픽셀을 찾는 게임 — 10 Million Pixels", "source_url": "https://www.youtube.com/shorts/msH1FXdy_hA", "added": "2026-12-21", "last_checked": "2026-12-21", "tags": ["인크리멘탈", "픽셀", "공 물리", "황금 픽셀", "완주형"], "core": "1,000만 픽셀 속 황금 픽셀 1개 찾기 · 공으로 픽셀 부수기 · 부순 픽셀이 화폐라 공·업그레이드 구매 · 유한한 완주형 인크리멘탈", "points": [["무엇", "1,000만 픽셀 속 황금 픽셀 1개 찾기"], ["핵심 제약", "공으로 픽셀 부수기 — 부순 픽셀이 곧 화폐"], ["성장", "공 늘리기·강화, 핑크·은색 픽셀 업그레이드"], ["재미", "무작정 부수기에서 위치 탐색으로 이동"], ["훅", "남은 픽셀 수가 곧 진행도 · 2~4시간 완주형"]], "body": "# 1000만개 픽셀 중 단 하나의 픽셀을 찾는 게임 — 10 Million Pixels\n\n- 출처: 유튜브 쇼츠, 연상어 게임, 2026-10-31 업로드\n- 링크: https://www.youtube.com/shorts/msH1FXdy_hA\n- 핵심: 1,000만 픽셀 속 황금 픽셀 1개 찾기 · 공으로 픽셀 부수기 · 부순 픽셀이 화폐라 공·업그레이드 구매 · 유한한 완주형 인크리멘탈\n- 태그: 인크리멘탈, 픽셀, 공 물리, 황금 픽셀, 완주형\n- 핵심 메커니즘 (2026-12-21 리서치)\n  - 공 하나로 시작해 픽셀을 부수고, 채굴한 픽셀을 화폐로 써서 공을 늘리고 강화한다. 핑크 픽셀은 공 강화, 은색 픽셀은 공 능력 합치기 등 업그레이드가 열린다.\n  - 픽셀 위치를 대략 알 수 있는 공도 있어, 무작정 부수기에서 탐색으로 재미가 이동한다.\n  - 황금 픽셀을 찾은 뒤에도 남은 픽셀을 다 처리하면 완주다. 개발사 추정 플레이타임 2~4시간.\n- 유사 작품 (2026-12-21 리서치)\n  - Breakfront: 튕기는 공으로 타일을 깎고 포인트로 공 수·속도·크기를 업그레이드하는 물리 인크리멘탈. 구조가 가장 가깝다.\n  - Digseum: 발굴로 자원을 얻어 발굴 능력을 강화하는 짧은 인크리멘탈. 파고들며 강화하는 구조와 유한한 길이가 닮았다.\n- 차별화 요소 (2026-12-21 리서치)\n  - '1,000만 개 중 1개'라는 한 문장 목표가 진행도 자체를 스펙터클로 만든다. 남은 픽셀 수가 곧 콘텐츠 잔량 표시다.\n- 리스크 (2026-12-21 리서치)\n  - 개발·배급 BATTLE LAB, Steam Windows 2026-12-10 출시, 데모 있음. 리뷰는 2026-12-21 기준 집계 2곳에서 약 1,879~1,961개·86% 긍정(매우 긍정적)으로 확인돼 영상 소개와 대체로 일치한다. 수치는 변동 가능.\n  - 후반 공 물량이 많아지면 탐색보다 자동 파괴 구경으로 기울 수 있다.\n- 출처: https://store.steampowered.com/app/4738100 , https://www.dexerto.com/gaming/new-steam-game-challenges-players-to-find-one-golden-pixel-among-10-million-3436570/ , https://steamgame.ai/game/4738100-10-million-pixels.html", "source_label": "유튜브 쇼츠, 연상어 게임"}, {"slug": "project-nf", "title": "거절한 횟수까지 기억하는 파티원 — Project NF", "source_url": "https://www.youtube.com/shorts/P9iVirJFkgE", "added": "2026-12-21", "last_checked": "2026-12-21", "tags": ["RPG", "파티원 AI", "기억", "관계", "인디게임", "프로토타입"], "core": "파티원이 버리려는 선택 횟수까지 기억해 반응 · 자아 있는 파티원 · 함께 겪은 일을 스스로 다시 꺼내는 RPG 프로토타입", "points": [["무엇", "거절한 횟수까지 기억하는 파티원 RPG 프로토타입"], ["핵심 제약", "버리려는 선택 횟수를 세어 대사로 되돌려줌"], ["구조", "파티원끼리 친구 되고 함께 겪은 일 스스로 회상"], ["재미", "죄책감을 시스템이 직접 세어 보여줌"], ["주의", "프로토타입 단계 — 기억 메커니즘 교차 확인 중"]], "body": "# 거절한 횟수까지 기억하는 파티원 — Project NF\n\n- 출처: 유튜브 쇼츠, Ransuz Studio, 2026-12-20 업로드\n- 링크: https://www.youtube.com/shorts/P9iVirJFkgE\n- 핵심: 파티원이 버리려는 선택 횟수까지 기억해 반응 · 자아 있는 파티원 · 함께 겪은 일을 스스로 다시 꺼내는 RPG 프로토타입\n- 태그: RPG, 파티원 AI, 기억, 관계, 인디게임, 프로토타입\n- 핵심 메커니즘 (2026-12-21 리서치)\n  - 화면에 'Project NF 개발 버전' 표시. 파티원이 '주인님, 저를 버리실 생각은 아니시죠?'라고 묻고 선택지('당연하지, 버리지 않아' / '미안해, 어쩔 수 없어')가 제시된다.\n  - 거절/버리기 선택을 반복하면 '저를 버리려고 한 게 벌써 3번째예요'처럼 횟수를 기억해 반응한다. 개발사 다른 영상 설명에는 '일곱 번째 거절' 언급도 있다.\n  - 개발사 설명 기준 목표는 파티원끼리 친구가 되고 함께 겪은 일을 기억했다가 스스로 다시 꺼내는 경험이다.\n- 유사 작품 (2026-12-21 리서치)\n  - Wildermyth: 파티원이 사건을 함께 겪으며 친구·연인·라이벌 관계를 형성하고 전투 보너스로 이어진다. 관계 단계·사건 결과 중심이라 행동 횟수 카운트 대사와는 다르다.\n  - Undertale: 리셋 이후에도 캐릭터가 이전 행동을 언급하는 메타 기억 연출. 다만 파티원 간 일상 기억이 아니라 플레이어 행동 기억 쪽이다.\n- 차별화 요소 (2026-12-21 리서치)\n  - 관계 수치가 아니라 '거절한 횟수' 같은 구체 행동 카운트를 대사로 되돌려주는 점이 훅이다. 죄책감을 시스템이 직접 세어 보여준다.\n- 리스크·교차 확인 중 (2026-12-21 리서치)\n  - 정식 게임명·출시일·플랫폼 페이지는 확인 못 함. 프로토타입 단계다.\n  - 기억 메커니즘은 개발사 영상·설명 기반 주장이라 실제 플레이 독립 검증은 없어 교차 확인 중.\n- 출처: https://www.youtube.com/watch?v=o2kBd_mWFJk , https://news.xbox.com/en-us/2024/10/22/five-tips-for-new-adventurers-in-wildermyth-console-edition-out-now/", "source_label": "유튜브 쇼츠, Ransuz Studio"}, {"slug": "pure-skill", "title": "핵쟁이가 돼보는 게임 — Pure Skill", "source_url": "https://www.youtube.com/shorts/IN7YrMqzQkU", "added": "2026-12-21", "last_checked": "2026-12-21", "tags": ["인크리멘탈", "FPS", "핵", "에임봇", "월핵", "데모"], "core": "권총에서 시작해 핵을 사서 강해지는 인크리멘탈 · 헤드 판정 확대→전신 헤드·월핵 · 상대 채팅 반응 변화가 보상", "points": [["무엇", "핵쟁이가 돼보는 인크리멘탈 FPS"], ["핵심 제약", "권총에서 시작해 핵을 사서 강해짐"], ["성장", "헤드 판정 확대→전신 헤드 · 에임봇·월핵·트리거봇"], ["재미", "상대 채팅 반응 변화가 사회적 피드백"], ["훅", "금지 행위인 핵을 성장 축으로 뒤집음"]], "body": "# 핵쟁이가 돼보는 게임 — Pure Skill\n\n- 출처: 유튜브 쇼츠, 연상어 게임, 2026-12-21 업로드\n- 링크: https://www.youtube.com/shorts/IN7YrMqzQkU\n- 핵심: 권총에서 시작해 핵을 사서 강해지는 인크리멘탈 · 헤드 판정 확대→전신 헤드·월핵 · 상대 채팅 반응 변화가 보상\n- 태그: 인크리멘탈, FPS, 핵, 에임봇, 월핵, 데모\n- 핵심 메커니즘 (2026-12-21 리서치)\n  - 봇과의 경기에서 크레딧을 벌어 히트박스 확장·에임봇·월핵·트리거봇·스피드핵·무반동·무한탄약 등을 사서 강화한다.\n  - 처음엔 핵 없이 권총 한 자루, 유저 에임을 보고 핵을 사라는 꼬드김에서 시작해 점점 노골적인 핵으로 번진다.\n  - 상대 팀 채팅이 초반 감탄에서 핵 사용을 눈치챈 반응으로 바뀌는 것이 진행 피드백이다.\n- 유사 작품 (2026-12-21 리서치)\n  - Nodebuster: 조준점을 움직여 노드를 파괴하고 업그레이드 트리를 여는 짧은 인크리멘탈. 조준 실력을 업그레이드로 대체·증폭하는 구조가 닮았다.\n  - Deep Space Cache: 소행성을 쏴 자원을 얻고 화력을 강화하는 슈팅 인크리멘탈. 사격→자원→강화 루프가 유사하다.\n  - 에임봇·월핵 자체를 상점에서 단계별로 사는 직접 선행작은 이번 검색에서 확인 못 함.\n- 차별화 요소 (2026-12-21 리서치)\n  - 금지 행위인 핵을 성장 축으로 뒤집은 소재 결합 자체가 훅이다. 채팅 반응이 수치 대신 사회적 피드백으로 작동한다.\n- 리스크·교차 확인 중 (2026-12-21 리서치)\n  - 개발 metonia, 배급 Kedy Games, Steam 데모 공개·본편 미출시(Windows 싱글플레이).\n  - 출시일은 영상에서 2027년 1월 23일 언급, Steam 공식 표기는 2027-01-22, 일부 외부 목록은 2027-02-02로 엇갈려 교차 확인 중.\n- 출처: https://store.steampowered.com/app/5501560 , https://gameswithdemos.com/games/pure-skill/", "source_label": "유튜브 쇼츠, 연상어 게임"}, {"slug": "chrono-seoul", "title": "크로노 서울 (Chrono Seoul) — 시간표 덱빌딩 액션", "source_url": "https://x.com/Kor8Linda/status/2132505644322398392", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["덱빌딩", "로그라이트", "시간표 전투", "픽셀아트", "서울", "아포칼립스", "액션 RPG"], "core": "멸망한 서울 · 시간표에 카드 배치해 콤보 설계 · 미래 예지 · 패링·회피·반격 · 픽셀아트 횡스크롤 · 로그라이트 덱빌딩", "points": [["무엇", "멸망한 서울 배경 픽셀아트 로그라이트 덱빌딩 액션"], ["핵심 제약", "제한 시간 안에 카드를 시간표 칸에 배치해 콤보 설계"], ["구조", "계획(배치)과 실행(실시간 액션 연출)의 분리 · 패링·회피·반격"], ["재미", "미래 예지 설정 + 악몽 시스템 — 정신력 붕괴가 위험이자 보상"], ["훅", "지하철·한강·홍대, 간판 패러디의 서울 로컬리티"]], "body": "# 크로노 서울 (Chrono Seoul) — 시간표 덱빌딩 액션\n\n- 출처: X 게시물 (@Kor8Linda, 2026-12-15), Steam 페이지\n- 링크: https://x.com/Kor8Linda/status/2132505644322398392\n- 핵심: 멸망한 서울 · 시간표에 카드 배치해 콤보 설계 · 미래 예지 · 패링·회피·반격 · 픽셀아트 횡스크롤 · 로그라이트 덱빌딩\n- 태그: 덱빌딩, 로그라이트, 시간표 전투, 픽셀아트, 서울, 아포칼립스, 액션 RPG\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - '시간표(Time Table)' 전투: 제한 시간 안에 카드를 시간표 칸에 배치해 행동 순서를 설계하고, 그 콤보가 실시간 액션 연출로 실행된다.\n  - 주인공이 가까운 미래를 엿보는 능력자라는 설정이 시간표 시스템의 서사적 근거다. 적 행동을 미리 보고 카드를 배치하는 구조.\n  - 패링·회피·반격 같은 액션 요소와 덱빌딩이 결합돼, 빌드에 따라 회피 중심/반격 중심/하이브리드로 갈린다.\n  - 정신력 붕괴 시 '악몽(Nightmare)' 공간에 들어가며, 단순 페널티가 아니라 위험과 보상이 공존하는 핵심 시스템이라고 소개된다.\n  - 배경은 현대 서울의 재해석: 지하철, 한강, 홍대, 익숙한 간판 패러디(BELIVE YOUNG, GIGA COFFEE 등)가 개그 요소로 작동한다.\n- 유사 작품 (2026-12-17 리서치)\n  - Chrono Ark: 카드로 행동을 계획하는 덱빌딩 로그라이트. 시간표 배치와 실시간 액션 연출의 결합은 크로노 서울 쪽이 더 액션 지향.\n  - One Step From Eden: 실시간 액션에 카드 덱을 얹은 구조. 카드 사용이 즉발인 반면 크로노 서울은 사전 배치형.\n  - Slay the Spire류: 덱빌딩 로그라이트의 기본 골격(카드·유물 수집, 챕터 보스)은 공유한다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 카드 배치(계획)와 액션 연출(실행)의 분리: 머리로 짜고 눈으로 즐기는 구조.\n  - 서울 로컬리티: 익숙한 장소·간판 패러디가 해외 배경 게임에 없는 정서적 훅.\n  - 악몽 시스템: 정신력 붕괴를 페널티가 아닌 성장 기회로 뒤집은 설계.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 개발 Pixelian studio, 배급 Smilegate STOVE, 출시 예정 2027년 (Steam 페이지 기준, 변동 가능).\n  - 제한 시간 10초 등 세부 수치는 게시물·소개 기반이라 교차 확인 중.\n  - 시간표 배치의 템포가 실제 플레이에서 답답하지 않은지가 관건. 연출은 영상에서 호평.\n- 출처: https://store.steampowered.com/app/4155970/Chrono_Seoul/ , https://x.com/Kor8Linda/status/2132505644322398392\n- 재리서치 (2026-12-21): 제한 시간 10초 수치를 뒷받침하는 독립 출처를 찾지 못해 교차 확인 중 유지. 신규 보도는 시간표·동시 실행·6칸 전장까지만 확인.", "source_label": "X 게시물, @Kor8Linda"}, {"slug": "drawquarium", "title": "300만 그림쟁이들의 가슴을 울린 게임 트레일러 — Drawquarium", "source_url": "https://www.youtube.com/shorts/bTNBlnYVqoM", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["수족관", "그림 그리기", "샌드박스", "코지", "바탕화면", "트레일러 마케팅"], "core": "내가 그린 물고기가 살아 움직이는 수족관 · 그림·이미지 불러오기 · 먹이·장식·금빛 비늘 수집 · 바탕화면 모드 · 창작자의 꿈을 건드린 트레일러", "points": [["무엇", "내가 그린 물고기가 살아 움직이는 수족관"], ["핵심 제약", "그림·이미지 불러오기 — 개체가 곧 내 그림"], ["성장", "먹이·장식, 금빛 비늘 모아 도구 해금"], ["재미", "바탕화면 모드 — 게임 밖에서도 계속 보임"], ["훅", "창작자의 꿈을 건드린 트레일러 마케팅"]], "body": "# 300만 그림쟁이들의 가슴을 울린 게임 트레일러 — Drawquarium\n\n- 출처: 유튜브 쇼츠, 눙치\n- 링크: https://www.youtube.com/shorts/bTNBlnYVqoM\n- 핵심: 내가 그린 물고기가 살아 움직이는 수족관 · 그림·이미지 불러오기 · 먹이·장식·금빛 비늘 수집 · 바탕화면 모드 · 창작자의 꿈을 건드린 트레일러\n- 태그: 수족관, 그림 그리기, 샌드박스, 코지, 바탕화면, 트레일러 마케팅\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 물고기·식물·장식을 직접 그리거나 이미지를 불러오면 수족관 안에서 살아 움직인다. 아이 그림을 불러오는 것도 핵심 사용법으로 소개된다.\n  - 먹이를 주고 키우며 금빛 비늘을 모아 새 장식과 도구를 연다. 목표를 강제하지 않는 코지 샌드박스다.\n  - 수족관을 움직이는 바탕화면으로 띄워둘 수 있어, 게임 밖에서도 창작물이 계속 보인다.\n  - 개발자는 영화 업계 3D 아티스트 Kaleb Lechowski로, 아이들의 그림에 생명을 주고 싶다는 동기에서 첫 게임을 만들었다고 Steam 페이지와 보도에서 공통으로 확인된다.\n- 유사 작품 (2026-12-17 리서치)\n  - Chillquarium: 물고기를 키우고 모으는 코지 수족관. 다만 물고기는 주어진 종류를 수집하는 쪽이고, Drawquarium은 플레이어 그림 자체가 개체가 된다.\n  - Insaniquarium: 먹이 주기와 수족관 운영의 고전. 방어·자원 관리 압박이 있는 반면 Drawquarium은 압박 없는 창작 샌드박스다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 완성된 에셋 수집이 아니라 '내 그림이 살아난다'는 개인화가 핵심 보상이다. 같은 수족관이 두 개 나올 수 없다.\n  - 트레일러가 기능 나열 대신 어린 시절 창작의 즐거움과 어른의 압박을 이야기로 풀어, 게임보다 먼저 창작자 정체성을 건드렸다. 트레일러 자체가 마케팅 아이디어 사례다.\n  - 바탕화면 모드로 플레이 세션 밖에서도 결과물이 노출돼 공유·재방문 동기가 생긴다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - Steam 출시 2026-11-13, 개발 byKaleb, 배급 rokaplay로 확인된다. 영상 설명의 11월 14일 표기와 하루 차이가 있어 Steam 기준을 따른다.\n  - 트레일러 조회수 약 300만, 위시리스트 증가 수치는 보도·게시물 기반이라 교차 확인 중.\n  - 목표가 약한 샌드박스라 그리기 자체에 흥미가 없으면 동력이 빨리 식을 수 있다.\n- 출처: https://store.steampowered.com/app/4045480/Drawquarium/ , https://www.gamewatcher.com/drawquarium-trailer-goes-viral-with-a-message-about-following-creative-dreams\n- 재리서치 (2026-12-21): 조회수 약 300만·위시리스트 수치는 퍼블리셔 보도자료·개발자 공지가 원천이라 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, 눙치"}, {"slug": "dressmaker", "title": "대박난 인디 게임의 반전 사연 — Dressmaker", "source_url": "https://www.youtube.com/shorts/1VUSAgAbp4c", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["재봉", "드레스 제작", "코지", "가게 운영", "의뢰", "패턴 재단", "접근성"], "core": "옷 고르기가 아니라 직접 짓는 드레스 · 치수 재기·패턴 배치·재단·재봉·장식 · 마을 의뢰와 가게 판매 · 실제 재단사가 설계에 참여한 코지 시뮬레이션", "points": [["무엇", "옷 고르기가 아니라 직접 짓는 드레스"], ["핵심 제약", "치수·패턴 배치·재단·재봉 공정 전부"], ["구조", "마을 의뢰 + 가게 기성복 판매"], ["재미", "재봉 정확도가 품질에 반영, 결과물 공유"], ["훅", "실제 재단사의 접근성 동기 — 반전 사연"]], "body": "# 대박난 인디 게임의 반전 사연 — Dressmaker\n\n- 출처: 유튜브 쇼츠, 연상어 게임\n- 링크: https://www.youtube.com/shorts/1VUSAgAbp4c\n- 핵심: 옷 고르기가 아니라 직접 짓는 드레스 · 치수 재기·패턴 배치·재단·재봉·장식 · 마을 의뢰와 가게 판매 · 실제 재단사가 설계에 참여한 코지 시뮬레이션\n- 태그: 재봉, 드레스 제작, 코지, 가게 운영, 의뢰, 패턴 재단, 접근성\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 손님 의뢰를 받아 치수를 재고, 스케치북에서 몸통·칼라·소매·스커트를 조합해 디자인을 정한다.\n  - 원단을 골라 패턴 조각을 천 위에 배치하고 재단한 뒤 재봉틀로 꿰매고 단추·리본·레이스로 장식한다. 재봉 정확도가 완성 품질에 반영된다.\n  - 의뢰를 마치면 돈과 평판을 얻고, 의뢰 없이 만든 드레스는 가게에 진열해 기성복으로 팔 수도 있다.\n  - 반전 사연: 기획에 참여한 Sabrina Becker는 실제 드레스 제작자이나, 엘러스-단로스 증후군으로 전문 의상 디자이너의 길을 접어야 했고, 파트너 Jonathan Hau-Yoon이 그녀가 다시 재봉을 즐길 수 있도록 게임을 만들었다는 내용이 여러 보도에서 공통으로 확인된다.\n- 유사 작품 (2026-12-17 리서치)\n  - 스타일 사비(Style Savvy) 시리즈: 패션 가게 운영과 코디가 중심. Dressmaker는 완성품 코디가 아니라 제작 공정 자체가 게임이다.\n  - 패션 드리머(Fashion Dreamer): 옷 디자인과 공유 중심. 패턴 재단·재봉 같은 실제 공정 시뮬레이션은 Dressmaker 쪽이 깊다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 패션을 메뉴 선택이 아니라 손맛 있는 공정(배치·재단·재봉)으로 바꿨다. 같은 의뢰에서도 결과물이 플레이어마다 달라 공유 가치가 높다.\n  - 실제 재단 지식이 패턴 배치·천 결 같은 규칙으로 들어가, 전문 취미의 깊이를 게임 규칙으로 번역했다.\n  - 신체 조건 때문에 실제 재봉이 어려워진 사람을 위한 접근성 동기가 설계 출발점이라, 코지 게임의 서사와 메커니즘이 맞물린다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 개발 Cozy Lives, 배급 Free Lives, Steam 출시 2026-09-21로 확인된다.\n  - 출시 24시간 내 개발비 회수, 위시리스트 40만 등 수치는 개발자 보고·보도 기반이라 교차 확인 중.\n  - 공정 반복이 핵심이라 재봉 과정 자체가 취향에 안 맞으면 의뢰 서사만으로 버티기 어렵다.\n- 출처: https://en.wikipedia.org/wiki/Dressmaker_(video_game) , https://www.thebyteline.com/article/engadget-indie-pitch-dressmaker\n- 재리서치 (2026-12-21): 24시간 내 개발비 회수·위시리스트 40만은 개발자 보고가 원천이고 독립 추정과도 엇갈려 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, 연상어 게임"}, {"slug": "geode-wari", "title": "돌 하나로 대박 난 게임 — 지오드 깨기 (ジオード割り)", "source_url": "https://www.youtube.com/shorts/1W9pngB0AjM", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["브라우저 게임", "가챠", "수집", "광물", "두드리기", "무료"], "core": "원석을 두드려 소리로 속을 짐작하고 사서 쪼개는 브라우저 게임 · 광물 수집·판매 · 무료, 설치 없음", "points": [["무엇", "원석을 두드려 소리로 속을 짐작하고, 사서 쪼개는 브라우저 게임"], ["핵심 제약", "힌트는 보장 아님 — 두드리기·엿보기는 정보를 사는 추론"], ["성장", "광물 판매 → 다음 돌, 산지 단계 해금 (멕시코→미국→우루과이)"], ["재미", "열기 전 기대감 + 틀리는 재미, 표본 선반 수집"], ["훅", "실제 광물 산지·라벨, 무료·설치 없음"]], "body": "# 돌 하나로 대박 난 게임 — 지오드 깨기 (ジオード割り)\n\n- 출처: 유튜브 쇼츠, tedtv\n- 링크: https://www.youtube.com/shorts/1W9pngB0AjM\n- 핵심: 원석을 두드려 소리로 속을 짐작하고 사서 쪼개는 브라우저 게임 · 광물 수집·판매 · 무료, 설치 없음\n- 태그: 브라우저 게임, 가챠, 수집, 광물, 두드리기, 무료\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 가격·무게가 붙은 원석 3개를 두드려 소리(울림/둔탁함)로 빈 공간을 짐작하고, 돈을 내면 껍질을 갈아 색을 엿볼 수도 있다.\n  - 산 돌을 체인 커터로 쪼개면 광물이 나오고, 팔아서 다음 돌을 사거나 표본 선반에 수집한다. 산지(멕시코→미국→우루과이 등)가 단계별로 열린다.\n- 유사 작품 (2026-12-17 리서치)\n  - 가챠·캡슐 뽑기류: 열기 전까지 모르는 기대감이 핵심이라는 점이 닮았다. 다만 여기는 두드리기·엿보기로 정보를 사는 추론이 붙는다.\n- 차별화 요소 (2026-12-17 리서치)\n  - '두드려서 소리로 판단'이라는 감각 힌트가 단순 확률 뽑기와 다르다. 힌트는 보장이 아니라서 틀리는 재미도 있다.\n  - 실제 광물 산지·표본 라벨로 수집 욕구를 자극한다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 조회수·이벤트 수치는 단일 출처라 교차 확인 중.\n  - 콘텐츠 깊이가 얕아 수집 완료 후 동력이 약할 수 있다.\n- 출처: https://vibegamer.io/game/geode-wari , https://geode-wari.pages.dev\n- 재리서치 (2026-12-21): 이벤트 존재·기간은 두 곳에서 확인되나 조회수·방문자 수치는 개발자 공지가 원천이라 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, tedtv"}, {"slug": "how-they-built-pyramids", "title": "투석기로 벽돌 쏴 피라미드 짓는 8인 협동 — How They Built the Pyramids", "source_url": "https://www.youtube.com/shorts/E3nXun_03LE", "added": "2026-12-17", "last_checked": "2026-12-18", "tags": ["코옵", "건설", "자동화", "물리", "투석기", "이집트", "friendslop"], "core": "피라미드 26층 23,426개 벽돌 · 1~8인 코옵 · 점토→벽돌 생산라인 자동화 · 샤브티 일꾼 고용 · 투석기로 벽돌(과 동료) 발사", "points": [["무엇", "26층·23,426개 벽돌 피라미드를 짓는 1~8인 코옵"], ["핵심 제약", "높이 오르면 경사로 비효율 → 투석기로 벽돌 발사"], ["성장", "수작업 운반 → 벨트·수차·샤브티 일꾼 자동화"], ["재미", "벽돌과 동료를 쏘아 올리는 물리 소동"], ["훅", "‘피라미드를 어떻게 지었나’ 한 문장"]], "body": "# 투석기로 벽돌 쏴 피라미드 짓는 8인 협동 — How They Built the Pyramids\n\n- 출처: 유튜브 쇼츠, 겜두팔\n- 링크: https://www.youtube.com/shorts/E3nXun_03LE\n- 핵심: 피라미드 26층 23,426개 벽돌 · 1~8인 코옵 · 점토→벽돌 생산라인 자동화 · 샤브티 일꾼 고용 · 투석기로 벽돌(과 동료) 발사\n- 태그: 코옵, 건설, 자동화, 물리, 투석기, 이집트, friendslop\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 나일 점토를 캐 벽돌을 만들고 26층·65m 피라미드를 쌓는 게 목표다. 수작업 운반에서 벨트·수차 동력·샤브티(마법 일꾼) 자동화로 넘어가는 공장 게임 축이 있다.\n  - 높이가 오르면 경사로가 비효율적이 되어 투석기·트레뷰셋으로 벽돌을 위층에 쏘아 올리는 물리 운반이 핵심 재미가 된다.\n- 유사 작품 (2026-12-17 리서치)\n  - Satisfactory: 생산라인 자동화의 대표작. 다만 솔로/소규모 공장 최적화 중심이라 코옵 물리 소동과는 방향이 다르다.\n  - PAIN(T): 같은 friendslop 코옵 노동 게임. 벽 칠하기와 달리 여기는 완성이 있는 목표와 자동화 성장이 있다.\n- 차별화 요소 (2026-12-17 리서치)\n  - '피라미드를 어떻게 지었나'라는 한 문장 훅에 자동화와 투석기 물리를 결합했다.\n  - 노동이 자동화로 대체되는 과정 자체가 진행도라, 수작업 소동에서 공장 설계로 재미가 이동한다.\n- 리스크 (2026-12-17 리서치, 2026-12-18 재확인)\n  - 리뷰·가격 확정: Steam 데이터 기반 트래커 2곳 이상에서 96% 긍정·리뷰 약 1,980개(2026-12-17~18 기준), 한국 정가 6,700원으로 확인됐다. 수치는 변동 가능.\n  - 반복 노동 피로와 후반 자동화 밸런스가 관건이다.\n- 출처: https://howtheybuiltpyramids.com/guide/ , https://spawnzone.blog/top-5-chaotic-cozy-co-op-indies-from-november-2026/ , https://steamgame.ai/game/5458210-how-they-built-the-pyramids.html , https://ragequit.gg/steam-charts/how-they-built-the-pyramids/", "source_label": "유튜브 쇼츠, 겜두팔"}, {"slug": "paint-t-wall", "title": "단순히 거대한 벽을 노랗게 칠하는 게임 — PAIN(T)", "source_url": "https://www.youtube.com/shorts/cZXZywsOXgU", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["코옵", "벽 칠하기", "인크리멘탈", "근접 음성채팅", "디스토피아 코미디", "공유 리프트", "커버리지", "friendslop"], "core": "거대한 벽 노랗게 칠하기 · 1~8인 코옵 · 리프트 하나 공유(간섭이 코미디) · 롤러→개틀링·봇 인크리멘탈 · 근접 음성채팅 · 끝없는 벽 디스토피아 미스터리", "points": [["무엇", "끝없는 거대한 벽을 노랗게 칠하기만 하는 1~8인 코옵"], ["핵심 제약", "전원이 리프트 하나를 공유 — 한 명이 움직이면 모두의 붓질이 흔들림"], ["성장", "칠한 면적 = 크레딧 → 큰 롤러·페인트 개틀링·페인팅 봇"], ["재미", "근접 음성채팅 + 서로 방해하는 물리 코미디"], ["훅", "“위도 아래도 없는 벽” 디스토피아 미스터리, 벽에 HELP 낙서"]], "body": "# 단순히 거대한 벽을 노랗게 칠하는 게임 — PAIN(T)\n\n- 출처: 유튜브 쇼츠, 연상어 게임\n- 링크: https://www.youtube.com/shorts/cZXZywsOXgU\n- 핵심: 거대한 벽 노랗게 칠하기 · 1~8인 코옵 · 리프트 하나 공유(간섭이 코미디) · 롤러→개틀링·봇 인크리멘탈 · 근접 음성채팅 · 끝없는 벽 디스토피아 미스터리\n- 태그: 코옵, 벽 칠하기, 인크리멘탈, 근접 음성채팅, 디스토피아 코미디, 공유 리프트, 커버리지, friendslop\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 반복 행동은 롤러로 벽을 칠해 커버리지를 넓히는 것 하나다. 칠한 면적이 곧 진행도이자 크레딧 수입이라, 성과가 화면에 그대로 쌓여 보인다.\n  - 공유 리프트가 핵심 제약이다. 이동 수단이 하나뿐이라 운전하는 사람이 전원의 작업을 흔들고, 그 간섭 자체가 코미디와 갈등의 원천이 된다. 각자 자유롭게 돌아다니는 코옵과 달리 \"같이 묶여 있다\"는 물리적 강제성이 있다.\n  - 크레딧으로 큰 롤러, 페인트 개틀링, 페인팅 봇을 사는 인크리멘탈 성장 축이 있어, 느린 수작업이 점점 자동화·대량 살포로 바뀐다.\n  - 근접 음성채팅이라 멀리 떨어지면 목소리가 안 들린다. 리프트 위 좁은 공간에 몰려 있는 구조와 맞물려 사회적 재미를 만든다.\n  - 벽은 캔버스이기도 해서 그림·글자를 남길 수 있다(HELP 장면). 다만 관리자가 모든 그림을 검토한다는 설정으로 UGC를 세계관 안에 묶어 둔다.\n  - 문, 안개 속 사건 같은 미스터리 요소를 떡밥으로 던지고 설명을 거부하는 방식이 마케팅 훅으로 작동한다.\n- 유사 작품 (2026-12-17 리서치)\n  - Paint The Wall (Steam, 미출시): 소재가 거의 같은 직접 경쟁작. 산골짜기의 폭 60m·높이 400m 콘크리트 댐을 칠하고, 높이 칠할수록 돈을 더 받으며, 롤러에서 페인트 캐넌·메가 밤까지, 로봇·드론 자동화와 비계 건설, 코옵까지 갖춘다. PAIN(T)보다 인크리멘탈·자동화·건설 축이 훨씬 두껍다.\n  - PowerWash Simulator (FuturLab, 2022): 더러운 표면을 깨끗하게 만드는 커버리지 만족감의 대표작. 시간 압박 없이 칠(닦)한 만큼 화면이 변하는 쾌감과 코옵이 통한다는 걸 증명했고, 출시 두 달 만에 플레이어 300만 명을 넘겼다.\n  - Splatoon (Nintendo): 칠한 면적 비율로 승부가 갈리는 커버리지 메커니즘의 원조격. 다만 대전 슈터라, 협동 노동 코미디인 PAIN(T)와는 재미의 방향이 다르다.\n  - Lethal Company류 friendslop 코옵: 근접 음성채팅과 물리 간섭으로 웃음을 만드는 저가 코옵 장르의 흐름 위에 있다. Reddit에서는 이 게임을 두고 \"시간 낭비 장르\"인지 \"퇴근 후 친구들과 쉬는 사회적 게임\"인지 논쟁이 붙었다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 목표의 부재 자체가 컨셉이다. Paint The Wall은 댐이라는 끝이 있는 목표와 자동화 성장이 있지만, PAIN(T)은 \"위도 아래도 없는 벽\"이라 완성이 불가능하고, 그 부조리가 디스토피아 코미디의 핵심이다.\n  - 한 벽·한 색·한 리프트로 스코프를 극단적으로 줄였다. 세 명의 무자본 팀이 만들 수 있는 규모이면서, 한 문장으로 설명되는 훅이 된다.\n  - 공유 리프트라는 단일 이동 수단이 만드는 강제적 협동·방해가 다른 칠하기 게임에 없는 지점이다. PowerWash는 각자 자유롭게 움직이고, Paint The Wall은 이동 수단이 여럿이다.\n  - 회사·관리자·검토 같은 서사 프레임으로 단순 노동과 UGC 낙서를 세계관 안에 흡수했다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 출시 예정일은 2027-02-09, 가격은 7.99달러(출시 주 4.95달러)로 Steam 뉴스에 공지됐다(2026-12-17 확인, 변동 가능).\n  - 위시리스트 2만 개, 조회수 800만 회는 개발자 자체 보고라 교차 확인 중으로 둔다.\n  - Unity 6와 Photon Quantum으로 개발 중이라는 내용은 단일 출처(Reddit 글 요약)라 교차 확인 중으로 둔다.\n  - 인원수 표기가 자료마다 1~8인과 1~4인으로 엇갈린다. 현재 Steam 페이지는 1~8인 기준이다.\n  - 벽에 자유롭게 그릴 수 있어 부적절한 낙서·혐오 표현 모더레이션이 공개 로비에서 문제가 될 수 있다는 우려가 커뮤니티에서 나왔다.\n  - 반복 노동의 피로와 콘텐츠 깊이가 관건이다. 미스터리 떡밥이 실제 이벤트로 이어지지 않으면 friendslop 논쟁처럼 \"스트리머용 반짝 게임\"으로 끝날 수 있다.\n  - Paint The Wall과 소재·출시 시기가 겹쳐, 어느 쪽이 먼저·더 잘 나가느냐에 따라 \"아류\" 프레임이 붙을 위험이 있다.\n- 출처: https://store.steampowered.com/app/5576650/ , https://store.steampowered.com/news/app/5576650/view/698783859690439657 , https://store.steampowered.com/app/5598430 , https://vynixal.com/analysis/IndieDev/2026-12-16/three-devs-no-funding-giant-wall-coop-game-trailer , https://worthplaying.com/article/2022/9/7/news/133569-powerwash-simulator-sales-exceeds-3-million-copies-in-two-months/\n- 재리서치 (2026-12-17): 위시리스트 2만·조회수 800만은 Steam 뉴스 개발자 공지로 확인되나 원천은 개발자 보고라 교차 확인 중 유지. 출시일 2027-02-09, 가격 7.99달러(출시 주 4.95달러), 1~8인은 Steam 공지와 일치.\n- 재리서치 (2026-12-21): 위시리스트 2만·조회수 800만은 개발자 공지가 유일한 원천이고 Unity 6·Photon Quantum 독립 출처도 찾지 못해 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, 연상어 게임"}, {"slug": "potato-please", "title": "'표절 논란' 무색하게 대박난 인디게임 — Potato Please", "source_url": "https://www.youtube.com/shorts/cWuHdvJF2Js", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["시뮬레이터", "감자 깎기", "노동", "패러디", "표절 논란"], "core": "군 보급부에서 감자만 깎는 1인칭 노동 시뮬 · Papers, Please 패러디 · 표절 논란 속 흥행", "points": [["무엇", "군 보급부에서 감자만 깎는 1인칭 노동 시뮬"], ["핵심 제약", "단순 노동 반복 그 자체가 게임"], ["재미", "‘NO GODS OR MEN, ONLY POTATOES’ 부조리 코미디"], ["훅", "Papers, Please 패러디 프레임 + 감자 밈"], ["주의", "표절 논란 — 양측 주장 갈림, 교차 확인 중"]], "body": "# '표절 논란' 무색하게 대박난 인디게임 — Potato Please\n\n- 출처: 유튜브 쇼츠, 겜있슈\n- 링크: https://www.youtube.com/shorts/cWuHdvJF2Js\n- 핵심: 군 보급부에서 감자만 깎는 1인칭 노동 시뮬 · Papers, Please 패러디 · 표절 논란 속 흥행\n- 태그: 시뮬레이터, 감자 깎기, 노동, 패러디, 표절 논란\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 전선 부대를 위해 대량의 감자를 깎는 단순 노동이 전부인 1인칭 시뮬레이터다. 'NO GODS OR MEN, ONLY POTATOES' 같은 문구로 부조리 코미디를 얹었다.\n- 유사 작품 (2026-12-17 리서치)\n  - Papers, Please: 제목·로고·분위기의 오마주 대상. 서류 검사가 감자 깎기로 바뀐 패러디다.\n  - 1,000,000 POTATOES: 같은 소재의 게임잼 작품으로, 표절 논란의 상대측이다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 유명한 패러디 프레임(Papers, Please)에 '감자'라는 밈 소재를 결합해 한 문장으로 설명되는 훅을 만들었다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 표절 여부는 양측 주장이 갈리고 제3자가 확정하기 어렵다. 제작사는 부인했고, 상대 개발자도 우연일 수 있다고 정리한 보도가 있다. 교차 확인 중으로 둔다.\n  - 단순 노동 반복의 피로와 콘텐츠 깊이가 관건이다.\n- 출처: https://en.gamespark.jp/article/2026/11/15/2332.html , https://www.retroflex.games/2026/12/03/steams-two-potato-peeling-games-spark-a-copying-fi-38270/\n- 재리서치 (2026-12-21): 표절 여부는 양측 주장이 갈린 상태 그대로이며 제3자 확정 출처를 찾지 못해 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, 겜있슈"}, {"slug": "shroom-and-gloom", "title": "손그림 수천 장을 겹쳐 만든 그래픽 게임 — Shroom and Gloom", "source_url": "https://www.youtube.com/shorts/7vMIMlWQGt4", "added": "2026-12-17", "last_checked": "2026-12-21", "tags": ["덱빌딩", "로그라이크", "손그림", "1인칭", "이중 덱", "요리 회복"], "core": "손그림 2D를 3D 던전에 겹친 1인칭 덱빌더 · 전투 덱/탐험 덱 이중 구조 · 방어도 없음, 적을 요리해 먹어 회복", "points": [["무엇", "손그림 2D를 3D 던전에 겹친 1인칭 덱빌더"], ["핵심 제약", "방어도 없음 — 적을 요리해 먹어야 회복"], ["구조", "전투 덱 / 탐험 덱 이중 구조, 탐험도 카드로"], ["재미", "공격과 회복 준비가 같은 턴을 두고 경쟁"], ["훅", "흑백 손그림 캐릭터가 3D 던전에 서는 비주얼"]], "body": "# 손그림 수천 장을 겹쳐 만든 그래픽 게임 — Shroom and Gloom\n\n- 출처: 유튜브 쇼츠, 연상어게임\n- 링크: https://www.youtube.com/shorts/7vMIMlWQGt4\n- 핵심: 손그림 2D를 3D 던전에 겹친 1인칭 덱빌더 · 전투 덱/탐험 덱 이중 구조 · 방어도 없음, 적을 요리해 먹어 회복\n- 태그: 덱빌딩, 로그라이크, 손그림, 1인칭, 이중 덱, 요리 회복\n- 핵심 메커니즘 (2026-12-17 리서치)\n  - 전투용 덱과 탐험용 덱을 따로 굴린다. 싸움 중엔 전투 카드, 이동·탐색 중엔 지도·자물쇠·모닥불 같은 탐험 카드가 손에 온다.\n  - 방어 카드가 없고, 전투 중 적 버섯을 양념·꼬치·구이로 만들어 먹어야 체력이 찬다. 공격과 회복 준비가 같은 턴을 두고 경쟁한다.\n  - 흑백 회색 손그림 캐릭터가 3D 던전 안에 서 있는 비주얼이 훅이다.\n- 유사 작품 (2026-12-17 리서치)\n  - Slay the Spire: 덱빌딩 로그라이크의 기준작. 단일 덱·2D 지도와 달리 여기는 이중 덱·1인칭 탐험이다.\n  - Darkest Dungeon: 어두운 던전 분위기와 생존 압박이 닮았다.\n- 차별화 요소 (2026-12-17 리서치)\n  - 탐험 자체를 카드 게임으로 만든 이중 덱 구조.\n  - '적을 먹어야 회복'이라는 규칙이 전투 의사결정을 바꾼다.\n- 리스크·교차 확인 중 (2026-12-17 리서치)\n  - 얼리액세스(2026-09-10, $14.99)라 콘텐츠·밸런스 변동 가능. 위시리스트 수치 등은 단일 출처라 교차 확인 중.\n  - 손그림 제작 비용이 커서 콘텐츠 확장 속도가 리스크다.\n- 출처: https://www.techtimes.com/articles/327319/20260911/shroom-gloom-hits-steam-early-access-dual-decks-reshape-roguelike-deckbuilder-genre.htm , https://hotgame.wiki/shroom-and-gloom/\n- 재리서치 (2026-12-21): 위시리스트 수치는 단일 추정 모델뿐이라 교차 확인 중 유지.", "source_label": "유튜브 쇼츠, 연상어게임"}, {"slug": "sns-addiction-game", "title": "'커뮤 고인물'이 만든 SNS 중독 게임 — 관심중독 쉬었음처녀", "source_url": "https://www.youtube.com/shorts/ZWhwcrbfmLI", "added": "2026-12-17", "last_checked": "2026-12-17", "tags": ["SNS", "관심 중독", "비주얼 노벨", "심리 호러", "멀티 엔딩", "인터넷 밈", "한국어 음성"], "core": "은둔형 주인공 미유 · 인플루언서 동생 유메 · 용돈 끊겨 시작한 SNS · 관심에 중독되는 심리 호러 비주얼 노벨 · 멀티 엔딩 · 인터넷 밈·전파계 감성", "points": [["무엇", "관심에 중독되는 심리 호러 비주얼 노벨"], ["구조", "은둔형 미유 · 인플루언서 동생 유메 · 용돈 끊겨 SNS 시작"], ["재미", "게시·댓글·채팅 화면이 무대, 멀티 엔딩"], ["훅", "한국 커뮤니티 밈·전파계 감성, 한국어 음성"]], "body": "# '커뮤 고인물'이 만든 SNS 중독 게임 — 관심중독 쉬었음처녀\n\n- 출처: 유튜브 쇼츠, 겜있슈\n- 링크: https://www.youtube.com/shorts/ZWhwcrbfmLI\n- 핵심: 은둔형 주인공 미유 · 인플루언서 동생 유메 · 용돈 끊겨 시작한 SNS · 관심에 중독되는 심리 호러 비주얼 노벨 · 멀티 엔딩 · 인터넷 밈·전파계 감성\n- 태그: SNS, 관심 중독, 비주얼 노벨, 심리 호러, 멀티 엔딩, 인터넷 밈, 한국어 음성\n- 핵심 메커니즘 (2026-12-17 재리서치)\n  - 게임명은 '관심중독 쉬었음처녀(Attention Addicted NEET)'로 확정됐다. 영상 화면의 로고·내레이션과 루리웹·인벤·게임메카 보도가 같은 제목·주인공 미유를 가리킨다.\n  - 취업도 외출도 피하던 미유가 인플루언서 동생 유메에게 용돈을 끊긴 뒤 먹고살 방법으로 SNS를 시작하고, 쏟아지는 관심에 점점 중독되는 멀티 엔딩 비주얼 노벨이다.\n  - 컴퓨터 앞에서 시간을 때우는 일상 행동과 SNS 게시·댓글·채팅 화면이 이야기 진행의 무대가 된다. 영상에서는 도파민 수치 같은 UI도 확인된다.\n  - 인터넷 밈·전파계·드림코어 감성을 전면에 내세우고, 한국어 음성을 포함해 5개 언어를 지원한다고 보도됐다.\n- 유사 작품 (2026-12-17 재리서치)\n  - NEEDY GIRL OVERDOSE: SNS·스트리밍 관심과 정신 상태가 맞물리는 심리 묘사가 닮았다. 다만 그쪽은 매니저 시점 육성이고, 이쪽은 당사자 미유의 1인칭 몰입에 가깝다.\n- 차별화 요소 (2026-12-17 재리서치)\n  - 한국 커뮤니티·SNS 밈 언어를 그대로 소재로 삼아, 번역된 해외 감성이 아닌 로컬 인터넷 문화의 질감이 핵심 훅이다.\n  - 인플루언서 동생과의 자매 관계가 동기 장치라, 성공 욕망보다 생활비 압박에서 중독이 시작되는 현실적인 출발점을 갖는다.\n- 리스크 (2026-12-17 재리서치)\n  - 개발 드리머리(Dreamery), 퍼블리싱 크니브 스튜디오(Kniv Studio), Steam 상점 페이지는 2026-11-17 공개됐고 출시일·가격은 추후 공개로 보도됐다. 변동 가능.\n  - 밈 의존도가 높아 출시 시점에 유행이 지나면 소재의 신선도가 떨어질 수 있다.\n- 출처: https://m.ruliweb.com/amp/news/read/232038 , https://m.gamemeca.com/amp/view.php?gid=1783665", "source_label": "유튜브 쇼츠, 겜있슈"}];
+
+      var state = { q: "", tag: null, showAllTags: false };
+      var TAG_PREVIEW = 12;
+
+      function esc(s){
+        return String(s == null ? "" : s)
+          .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+          .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      }
+      function linkify(s){
+        return esc(s).replace(/(https?:\/\/[^\s,)]+)/g, function(u){
+          return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+        });
+      }
+      function highlight(s){
+        var out = esc(s), q = state.q.trim();
+        if(!q) return out;
+        var i = out.toLowerCase().indexOf(esc(q).toLowerCase());
+        if(i < 0) return out;
+        return out.slice(0,i) + "<mark>" + out.slice(i, i + esc(q).length) + "</mark>" + out.slice(i + esc(q).length);
+      }
+      function fmtDate(d){
+        var p = String(d||"").split("-");
+        return p.length === 3 ? p[0] + "." + p[1] + "." + p[2] : d;
+      }
+      function isStale(d){
+        var t = Date.parse(d + "T00:00:00");
+        return !isNaN(t) && (Date.now() - t) > 182 * 24 * 3600 * 1000;
+      }
+      function badges(e){
+        var b = "";
+        if(/유사 작품/.test(e.body)) b += '<span class="badge update">유사작·차별화 리서치</span>';
+        if(/추가 확인|미확인|교차 확인 중/.test(e.body)) b += '<span class="badge unverified">교차 확인 중</span>';
+        if(isStale(e.last_checked)) b += '<span class="badge stale">확인한 지 6개월 지남</span>';
+        return b;
+      }
+
+      /* 유튜브 주소에서 영상 ID를 뽑는다 (쇼츠·일반·짧은 주소 모두) */
+      function youtubeId(url){
+        var m = String(url || "").match(/(?:youtube\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#]*&)?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        return m ? m[1] : null;
+      }
+
+      /* 섬네일: 유튜브 영상이면 버튼이라 눌렀을 때 그 자리에서 재생되고,
+         영상이 아니면 기존처럼 원본 링크로 연다 */
+      function thumbHtml(e){
+        var id = youtubeId(e.source_url);
+        var img = '<img src="assets/thumb-' + esc(e.slug) + '.jpg" alt="' + esc(e.title) + ' 썸네일" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" />';
+        if(!id){
+          return '<a class="thumb" href="' + esc(e.source_url) + '" target="_blank" rel="noopener" aria-label="원본 글 보기: ' + esc(e.title) + '">' + img + '</a>';
+        }
+        return '<button type="button" class="thumb" data-play-thumb data-slug="' + esc(e.slug) + '" data-video-id="' + esc(id) + '" data-title="' + esc(e.title) + '" aria-label="여기서 재생: ' + esc(e.title) + '">'
+          + img
+          + '<span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
+          + '</button>';
+      }
+
+      /* 재생 중인 플레이어를 다시 섬네일 버튼으로 되돌린다 (한 번에 하나만 재생) */
+      function restoreThumb(wrap){
+        var e = ENTRIES.filter(function(x){ return x.slug === wrap.getAttribute("data-slug"); })[0];
+        if(!e){ wrap.remove(); return; }
+        var tmp = document.createElement("div");
+        tmp.innerHTML = thumbHtml(e);
+        var btn = tmp.firstChild;
+        wrap.parentNode.replaceChild(btn, wrap);
+        bindThumbImg(btn.querySelector("img"));
+      }
+      function bindThumbImg(img){
+        if(!img) return;
+        img.addEventListener("error", function(){ img.parentNode.style.display = "none"; });
+        if(img.complete && img.naturalWidth === 0) img.parentNode.style.display = "none";
+      }
+
+      /* 섬네일 클릭 → 같은 자리에 유튜브 플레이어를 넣고 바로 재생 */
+      document.addEventListener("click", function(ev){
+        var btn = ev.target.closest ? ev.target.closest("[data-play-thumb]") : null;
+        if(!btn) return;
+        Array.prototype.forEach.call(document.querySelectorAll(".thumb.playing"), restoreThumb);
+        var wrap = document.createElement("div");
+        wrap.className = "thumb playing";
+        wrap.setAttribute("data-slug", btn.getAttribute("data-slug"));
+        var frame = document.createElement("iframe");
+        frame.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-video-id")
+          + "?autoplay=1&rel=0&playsinline=1";
+        frame.title = btn.getAttribute("data-title") || "유튜브 영상";
+        frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        frame.setAttribute("allowfullscreen", "");
+        frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        wrap.appendChild(frame);
+        btn.parentNode.replaceChild(wrap, btn);
+        frame.focus();
+      });
+
+      /* 본문에서 핵심·태그 뒤에 붙은 최신화/감사 기록만 뽑아 렌더링 */
+      function detailHtml(e){
+        var lines = String(e.body || "").split("\n");
+        var idx = -1;
+        for(var i=0;i<lines.length;i++){ if(/^- 태그:/.test(lines[i])) idx = i; }
+        var extra = idx >= 0 ? lines.slice(idx+1) : [];
+        var html = '<dl class="meta">'
+          + '<dt>출처</dt><dd>' + esc(e.source_label || "유튜브") + '</dd>'
+          + '<dt>추가</dt><dd>' + fmtDate(e.added) + '</dd>'
+          + '<dt>마지막 확인</dt><dd>' + fmtDate(e.last_checked) + (isStale(e.last_checked) ? ' (6개월 지남 — 재확인 필요)' : '') + '</dd>'
+          + '<dt>원본</dt><dd><a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">' + esc(e.source_url) + '</a></dd>'
+          + '</dl>';
+        var inList = false;
+        function closeList(){ if(inList){ html += "</ul>"; inList = false; } }
+        extra.forEach(function(raw){
+          var line = raw.replace(/\s+$/,"");
+          if(!line.trim()) return;
+          var sub = line.match(/^\s+-\s+(.*)$/);
+          var top = line.match(/^-\s+(.*)$/);
+          if(top && !sub){
+            closeList();
+            var re = top[1].match(/^(재리서치\s*\([^)]*\)):\s*(.*)$/);
+            if(/^출처:\s*https?:/.test(top[1])){
+              html += '<p class="sources">' + linkify(top[1]) + "</p>";
+            } else if(re){
+              html += '<div class="audit"><b>' + esc(re[1]) + "</b>" + linkify(re[2]) + "</div>";
+            } else {
+              html += "<h3>" + linkify(top[1]) + "</h3>";
+            }
+          } else if(sub){
+            var text = sub[1];
+            if(/^검증 감사/.test(text)){
+              closeList();
+              var parts = text.split(/:\s*/, 2);
+              html += '<div class="audit"><b>' + esc(parts[0]) + '</b>' + linkify(text.slice(parts[0].length).replace(/^:\s*/,"")) + "</div>";
+            } else if(/^출처:/.test(text)){
+              closeList();
+              html += '<p class="sources">' + linkify(text) + "</p>";
+            } else {
+              if(!inList){ html += "<ul>"; inList = true; }
+              html += "<li>" + linkify(text) + "</li>";
+            }
+          } else {
+            closeList();
+            html += '<p class="sources">' + linkify(line.trim()) + "</p>";
+          }
+        });
+        closeList();
+        return html;
+      }
+
+      function tagCounts(){
+        var map = {};
+        ENTRIES.forEach(function(e){ (e.tags||[]).forEach(function(t){ map[t] = (map[t]||0)+1; }); });
+        return Object.keys(map).map(function(t){ return { tag:t, n:map[t] }; })
+          .sort(function(a,b){ return b.n - a.n || a.tag.localeCompare(b.tag, "ko"); });
+      }
+
+      function renderStats(){
+        var last = ENTRIES.reduce(function(m,e){ return e.last_checked > m ? e.last_checked : m; }, "");
+        document.getElementById("stats").innerHTML =
+          "<span>항목 <b>" + ENTRIES.length + "개</b></span>"
+          + "<span>태그 <b>" + tagCounts().length + "개</b></span>"
+          + "<span>마지막 확인 <b>" + fmtDate(last) + "</b></span>";
+      }
+
+      function renderTags(){
+        var all = tagCounts();
+        var shown = state.showAllTags ? all : all.slice(0, TAG_PREVIEW);
+        if(state.tag && !shown.some(function(x){ return x.tag === state.tag; })){
+          var sel = all.filter(function(x){ return x.tag === state.tag; })[0];
+          if(sel) shown = shown.concat([sel]);
+        }
+        var html = '<button class="tag' + (!state.tag ? " active" : "") + '" data-tag="">전체</button>';
+        shown.forEach(function(x){
+          html += '<button class="tag' + (state.tag === x.tag ? " active" : "") + '" data-tag="' + esc(x.tag) + '">'
+            + esc(x.tag) + (x.n > 1 ? ' <span class="n">' + x.n + "</span>" : "") + "</button>";
+        });
+        if(all.length > TAG_PREVIEW){
+          html += '<button class="tag more" id="moreTags">' + (state.showAllTags ? "태그 접기" : "태그 " + (all.length - TAG_PREVIEW) + "개 더 보기") + "</button>";
+        }
+        var box = document.getElementById("tags");
+        box.innerHTML = html;
+        Array.prototype.forEach.call(box.querySelectorAll("[data-tag]"), function(btn){
+          btn.addEventListener("click", function(){
+            var t = btn.getAttribute("data-tag");
+            state.tag = t ? (state.tag === t ? null : t) : null;
+            render();
+          });
+        });
+        var more = document.getElementById("moreTags");
+        if(more) more.addEventListener("click", function(){ state.showAllTags = !state.showAllTags; renderTags(); });
+      }
+
+      /* 카드 요약: 말머리 + 한 줄 핵심만. points가 없는 항목은 핵심 문장을 쪼개 말머리 없이 표시 */
+      function pointsHtml(e){
+        var pts = (e.points && e.points.length) ? e.points
+          : String(e.core || "").split(/\.\s+/).filter(Boolean).slice(0, 4)
+              .map(function(s){ return ["", s]; });
+        return '<ul class="points">' + pts.map(function(p){
+          return p[0]
+            ? '<li><span class="head">' + esc(p[0]) + "</span><span>" + highlight(p[1]) + "</span></li>"
+            : '<li class="no-head"><span>' + highlight(p[1]) + "</span></li>";
+        }).join("") + "</ul>";
+      }
+
+      function filtered(){
+        var q = state.q.trim().toLowerCase();
+        return ENTRIES.filter(function(e){
+          if(state.tag && (e.tags||[]).indexOf(state.tag) < 0) return false;
+          if(!q) return true;
+          var hay = (e.title + " " + e.core + " " + (e.points||[]).join(" ") + " " + (e.tags||[]).join(" ") + " " + e.body).toLowerCase();
+          return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+        }).sort(function(a,b){
+          return String(b.added).localeCompare(String(a.added)) || a.title.localeCompare(b.title, "ko");
+        });
+      }
+
+      function render(){
+        renderTags();
+        var list = filtered();
+        var grid = document.getElementById("grid");
+        document.getElementById("resultCount").textContent =
+          list.length === ENTRIES.length && !state.q && !state.tag
+            ? "전체 " + list.length + "개 항목"
+            : list.length + "개 항목이 보여요" + (state.tag ? " · 태그 ‘" + state.tag + "’" : "");
+        document.getElementById("reset").classList.toggle("on", !!(state.q || state.tag));
+        document.getElementById("clearQ").classList.toggle("on", !!state.q);
+        document.getElementById("empty").classList.toggle("on", list.length === 0);
+        grid.innerHTML = list.map(function(e){
+          var isVideo = /youtube\.com|youtu\.be/.test(e.source_url || "");
+          var srcNoun = isVideo ? "영상" : "글";
+          return '<article class="card">'
+            + thumbHtml(e)
+            + '<div class="card-top"><span class="src">' + esc(e.source_label || "유튜브") + "</span>"
+            + "<span>" + fmtDate(e.added) + " 추가</span>" + badges(e) + "</div>"
+            + "<h2>" + highlight(e.title) + "</h2>"
+            + '<div class="card-tags">' + (e.tags||[]).map(function(t){
+                return '<button data-card-tag="' + esc(t) + '"' + (state.tag === t ? ' class="active"' : "") + ">#" + esc(t) + "</button>";
+              }).join("") + "</div>"
+            + pointsHtml(e)
+            + '<div class="card-foot">'
+            + '<button class="btn ghost" data-detail="' + esc(e.slug) + '" aria-haspopup="dialog">자세히 보기</button>'
+            + '<a class="btn video" href="' + esc(e.source_url) + '" target="_blank" rel="noopener">'
+            + '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>원본 ' + srcNoun + '</a>'
+            + "</div>"
+            + "</article>";
+        }).join("");
+        Array.prototype.forEach.call(grid.querySelectorAll(".thumb img"), function(img){
+          img.addEventListener("error", function(){ img.parentNode.style.display = "none"; });
+          if(img.complete && img.naturalWidth === 0) img.parentNode.style.display = "none";
+        });
+        Array.prototype.forEach.call(grid.querySelectorAll("[data-detail]"), function(btn){
+          btn.addEventListener("click", function(){
+            openModal(btn.getAttribute("data-detail"), btn);
+          });
+        });
+        Array.prototype.forEach.call(grid.querySelectorAll("[data-card-tag]"), function(btn){
+          btn.addEventListener("click", function(){
+            var t = btn.getAttribute("data-card-tag");
+            state.tag = state.tag === t ? null : t;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      /* ---- 자세히 보기 팝업 ---- */
+      var modalOverlay = document.getElementById("modalOverlay");
+      var modalBody = document.getElementById("modalBody");
+      var modalCloseBtn = document.getElementById("modalClose");
+      var modalSlug = null, modalPushed = false, ignoreNextPop = false, lastFocus = null;
+
+      function modalHtml(e){
+        var isVideo = /youtube\.com|youtu\.be/.test(e.source_url || "");
+        var srcNoun = isVideo ? "영상" : "글";
+        return thumbHtml(e)
+          + '<div class="card-top"><span class="src">' + esc(e.source_label || "유튜브") + "</span>"
+          + "<span>" + fmtDate(e.added) + " 추가</span>" + badges(e) + "</div>"
+          + '<h2 class="modal-title" id="modalTitle">' + esc(e.title) + "</h2>"
+          + '<div class="modal-tags">' + (e.tags||[]).map(function(t){ return "<span>#" + esc(t) + "</span>"; }).join("") + "</div>"
+          + pointsHtml(e)
+          + '<div class="detail open">' + detailHtml(e) + "</div>"
+          + '<div class="modal-actions">'
+          + '<a class="btn video" href="' + esc(e.source_url) + '" target="_blank" rel="noopener">'
+          + '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>원본 ' + srcNoun + '</a>'
+          + '<button class="btn ghost" type="button" data-modal-close>닫기</button>'
+          + "</div>";
+      }
+
+      function openModal(slug, trigger){
+        var e = ENTRIES.filter(function(x){ return x.slug === slug; })[0];
+        if(!e) return;
+        modalSlug = slug;
+        lastFocus = trigger || document.activeElement;
+        modalBody.innerHTML = modalHtml(e);
+        var img = modalBody.querySelector(".thumb img");
+        if(img){
+          img.addEventListener("error", function(){ img.parentNode.style.display = "none"; });
+          if(img.complete && img.naturalWidth === 0) img.parentNode.style.display = "none";
+        }
+        modalOverlay.hidden = false;
+        document.body.classList.add("modal-open");
+        modalBody.scrollTop = 0;
+        /* 뒤로가기로 닫을 수 있게 히스토리 한 칸을 쌓는다 */
+        try { history.pushState({ archiveModal: slug }, ""); modalPushed = true; }
+        catch(err){ modalPushed = false; }
+        modalCloseBtn.focus();
+      }
+
+      function closeModal(fromPop){
+        if(!modalSlug) return;
+        modalSlug = null;
+        modalOverlay.hidden = true;
+        modalBody.innerHTML = "";
+        document.body.classList.remove("modal-open");
+        if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+        lastFocus = null;
+        if(!fromPop && modalPushed){
+          /* 쌓아 둔 히스토리를 되돌려 뒤로가기 위치를 맞춘다 */
+          modalPushed = false;
+          ignoreNextPop = true;
+          history.back();
+        } else {
+          modalPushed = false;
+        }
+      }
+
+      /* 딤드 영역 클릭 / 본문 아래 닫기 버튼 */
+      modalOverlay.addEventListener("click", function(ev){
+        if(ev.target === modalOverlay) closeModal(false);
+        else if(ev.target.closest && ev.target.closest("[data-modal-close]")) closeModal(false);
+      });
+      modalCloseBtn.addEventListener("click", function(){ closeModal(false); });
+      /* 뒤로가기 */
+      window.addEventListener("popstate", function(){
+        if(ignoreNextPop){ ignoreNextPop = false; return; }
+        if(modalSlug) closeModal(true);
+      });
+      /* Esc 닫기 + Tab 포커스를 팝업 안에 가두기 */
+      document.addEventListener("keydown", function(ev){
+        if(!modalSlug) return;
+        if(ev.key === "Escape"){ closeModal(false); return; }
+        if(ev.key !== "Tab") return;
+        var focusables = modalOverlay.querySelectorAll('a[href], button:not([disabled]), iframe');
+        if(!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+        else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      });
+
+      function resetAll(){
+        state.q = ""; state.tag = null;
+        document.getElementById("q").value = "";
+        render();
+      }
+      document.getElementById("q").addEventListener("input", function(ev){ state.q = ev.target.value; render(); });
+      document.getElementById("clearQ").addEventListener("click", function(){
+        state.q = ""; document.getElementById("q").value = ""; render();
+        document.getElementById("q").focus();
+      });
+      document.getElementById("reset").addEventListener("click", resetAll);
+      document.getElementById("emptyReset").addEventListener("click", resetAll);
+
+      renderStats();
+      render();
+    </script>
+  </body>
+</html>
