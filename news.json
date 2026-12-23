@@ -1,5 +1,12 @@
 [
  {
+  "title": "2주 만에 게임 두 편...오픈AI, 게임 만드는 AI 공개",
+  "summary": "게임와이가 OpenAI 공식 글과 12월 23일 공식 X 게시를 확인해 전한 기사. CRITTERZ 약 1.8GB 연구 프리뷰와 Bite Size Town 사례, 수치는 OpenAI 자체 보고 기준이다.",
+  "source": "게임와이",
+  "date": "2026-12-23",
+  "url": "https://m.newspic.kr/view.html?nid=2026122316570260058&pn=550"
+ },
+ {
   "title": "힉스필드, GPT-Ada로 GTA풍 오픈월드 플레이 영상 공개",
   "summary": "힉스필드는 단 한 번의 지시로 제작했다고 주장하며 400억 개 이상 토큰을 쓴 테스트라고 밝혔다. 제작자 주장으로, 독립 검증은 아직 없다.",
   "source": "게임동아",
@@ -26,12 +33,5 @@
   "source": "Make AI Games",
   "date": "2026-12-18",
   "url": "https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"
- },
- {
-  "title": "AAA월드 벤치마크: 최고 모델도 원작 완성도 50% 미만",
-  "summary": "사람이 직접 플레이해 평가하는 AI 게임 개발 벤치마크. 자동화 평가와 실제 플레이 평가가 갈리는 지점이 드러났다.",
-  "source": "조선일보",
-  "date": "2026-12-03",
-  "url": "https://www.chosun.com/economy/tech_it/2026/12/03/DNAKJKEZXNF5PM4FBSKPM253LA/"
  }
 ]
