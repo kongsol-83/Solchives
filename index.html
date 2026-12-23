@@ -93,7 +93,7 @@
       <div class="stat"><b id="stat-brief">–</b><span>데일리 시그널</span></div>
       <div class="stat"><b id="stat-dev">–</b><span>개발 지식 항목</span></div>
       <div class="stat"><b id="stat-idea">–</b><span>아이디어 항목</span></div>
-      <div class="stat"><b id="stat-date">–</b><span>최근 업데이트</span></div>
+      <div class="stat"><b id="stat-date" style="font-size:18px;white-space:nowrap">–</b><span>최근 업데이트</span></div>
     </div>
   </div>
   <section class="news">
@@ -202,7 +202,14 @@
       document.getElementById('stat-idea').textContent=idea.length;
       const all=[...dev.map(e=>({...e,dir:'dev',kind:'개발 지식'})),...idea.map(e=>({...e,dir:'idea',kind:'아이디어'}))]
         .sort((a,b)=>(b.added||'').localeCompare(a.added||''));
-      if(all.length)document.getElementById('stat-date').textContent=all[0].added;
+      // 최근 업데이트: 푸시 시점에 기록되는 updated.json의 섹션별 변경 시각 중 가장 최근 것
+      try{
+        const upd=await fetch('updated.json?v='+Date.now()).then(r=>r.json());
+        const latest=Object.values(upd).sort().pop();
+        if(latest)document.getElementById('stat-date').textContent=latest;
+      }catch(e){
+        if(all.length)document.getElementById('stat-date').textContent=all[0].added;
+      }
       renderLatest('latest-dev','dev',latestOf(dev));
       renderLatest('latest-idea','idea',latestOf(idea));
       document.getElementById('recent-list').innerHTML=all.slice(0,6).map(e=>
