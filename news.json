@@ -1,24 +1,31 @@
 [
  {
-  "title": "맞춤형 AI 칩 출하량 내년 GPU 추월...구글 HBM 수요 엔비디아 육박",
-  "summary": "디지타임스 리서치 전망: 내년 ASIC 출하 1,526만개로 GPU 추월, 구글 TPU 801만개로 엔비디아 910만개에 근접. HBM 수요 비중 격차도 5.3%p로 축소 전망.",
+  "title": "클로드 코드팀, 장기 로드맵 포기...\"무엇을 만들지가 중요\"",
+  "summary": "6개월 로드맵이 한 달 만에 끝나자 장기 계획 중단. 사내 코드의 90% 이상을 클로드가 작성하고, 핵심 업무는 무엇을 만들지 정하고 검증하는 일로 이동했다는 설명.",
   "source": "AI타임스",
-  "date": "2026-12-23",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218789"
+  "date": "2026-12-24",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218841"
  },
  {
-  "title": "앤트로픽 \"클로드 오퍼스 5.6에는 작업 방법 대신 목표를 제시하라\"",
-  "summary": "앤트로픽 공식 활용 가이드: 절차 대신 목표·평가 기준 제시. 체스 엔진 실험에서 오퍼스 5.6 엔진이 5.5 대비 98승, 페이블 5.2 대비 93승(100경기).",
+  "title": "오픈AI, 금융용 챗GPT에 'GPT-6.3 아스트라' 적용...MS 오피스 연동 강화",
+  "summary": "투자은행 업무 56개 자체 평가에서 아스트라 50.9%로 페이블 5.2의 46.8%를 앞섰고 작업당 비용은 약 70% 낮았다는 오픈AI 자체 평가. 엑셀·워드·PPT 확장 연동 강화.",
   "source": "AI타임스",
-  "date": "2026-12-23",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218794"
+  "date": "2026-12-24",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218843"
  },
  {
-  "title": "문샷, 플래그십급 지능에 출력 가격 8분의 1 '키미 플래시' 출시",
-  "summary": "Kimi K3.2 Flash, AA 지능 지수 43으로 K3.1 Pro 동점, 출력 $1.20/1M. 단 출력 토큰 3.4배라 실제 절감폭은 축소, API는 수주 내 공개 예정.",
+  "title": "클로드 오퍼스 5.6, 수학 평가 문제 절반 거부...수학자들도 반발",
+  "summary": "암호 해독 방지 안전장치가 군론·그래프 이론 등 일반 수학까지 차단. 매스아레나 아카이브매스 정답률 55.10%로 오퍼스 5.5의 76.53%에 못 미쳤다.",
   "source": "AI타임스",
-  "date": "2026-12-23",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218816"
+  "date": "2026-12-24",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218838"
+ },
+ {
+  "title": "AI 게임 제작, 시제품 넘어 출시·수익화는 별도 절차",
+  "summary": "같은 요구사항을 Pillowfort·Astrocade·Rosebud 등 제작 도구에 넣어 비교한 분석. 플레이 가능한 시제품은 나오지만 조작감·플랫폼 심사·유입·보상 기준은 별도 과제라는 지적.",
+  "source": "토큰포스트",
+  "date": "2026-12-24",
+  "url": "https://www.tokenpost.kr/news/ai/460010"
  },
  {
   "title": "2주 만에 게임 두 편...오픈AI, 게임 만드는 AI 공개",
