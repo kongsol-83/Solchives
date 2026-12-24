@@ -21,8 +21,10 @@
   nav button.active[data-tab="brief"]{background:var(--accent3);border-color:var(--accent3);color:#06231f;font-weight:600}
   .brief .tag{background:rgba(47,191,174,.15);color:var(--accent3)}
   .brief .go{color:var(--accent3)}
-  .news-card.brief-headline{border-color:rgba(47,191,174,.55);background:linear-gradient(160deg,rgba(47,191,174,.14),var(--panel) 60%);cursor:pointer;font:inherit;text-align:left;width:100%}
-  .news-card.brief-headline .meta{color:var(--accent3);font-weight:700}
+  .news-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .news-filter{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit}
+  .news-filter:hover{color:var(--text)}
+  .news-filter.active{background:var(--accent);border-color:var(--accent);color:#0b1220;font-weight:600}
   main{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
   .hero h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
   .hero p{color:var(--muted);margin:12px 0 0;font-size:16px;line-height:1.55;word-break:keep-all;min-height:50px}
@@ -97,7 +99,8 @@
     </div>
   </div>
   <section class="news">
-    <div class="news-head"><h3>데일리 시그널 · 뉴스</h3></div>
+    <div class="news-head"><h3>뉴스</h3></div>
+    <div class="news-filters" id="news-filters"></div>
     <div class="news-wrap">
       <button class="news-arrow prev" id="news-prev" aria-label="이전">‹</button>
       <div class="news-track" id="news-track"></div>
@@ -172,16 +175,20 @@
       ]);
       const track=document.getElementById('news-track');
       const latestBrief=briefs&&briefs.length?briefs[0]:null;
-      const briefCard=latestBrief
-        ?'<button class="news-card brief-headline" id="brief-headline-card">'
-          +'<div class="meta">데일리 시그널 · '+esc(latestBrief.date)+'</div>'
-          +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>'
-          +'<p>'+esc((latestBrief.items||[]).map(i=>i.title).join(' · '))+'</p></button>'
-        :'';
-      track.innerHTML=briefCard+items.map(n=>'<a class="news-card" href="'+esc(n.url)+'" target="_blank" rel="noopener">'
-        +'<div class="meta">'+esc(n.source)+' · '+esc(n.date)+'</div><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary)+'</p></a>').join('');
-      const bhc=document.getElementById('brief-headline-card');
-      if(bhc)bhc.addEventListener('click',()=>show('brief'));
+      const sources=['전체',...new Set(items.map(n=>n.source).filter(Boolean))];
+      const filtersEl=document.getElementById('news-filters');
+      function renderNews(src){
+        const list=src==='전체'?items:items.filter(n=>n.source===src);
+        track.innerHTML=list.map(n=>'<a class="news-card" href="'+esc(n.url)+'" target="_blank" rel="noopener">'
+          +'<div class="meta">'+esc(n.source)+' · '+esc(n.date)+'</div><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary)+'</p></a>').join('');
+        track.scrollLeft=0;
+      }
+      filtersEl.innerHTML=sources.map((src,i)=>'<button class="news-filter'+(i===0?' active':'')+'" data-source="'+esc(src)+'">'+esc(src)+'</button>').join('');
+      filtersEl.querySelectorAll('.news-filter').forEach(btn=>btn.addEventListener('click',()=>{
+        filtersEl.querySelectorAll('.news-filter').forEach(b=>b.classList.toggle('active',b===btn));
+        renderNews(btn.dataset.source);
+      }));
+      renderNews('전체');
       // 데일리 시그널 카드·통계도 같은 데이터로 채운다
       if(briefs&&briefs.length){
         document.getElementById('stat-brief').textContent=briefs.length;

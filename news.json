@@ -1,5 +1,26 @@
 [
  {
+  "title": "맞춤형 AI 칩 출하량 내년 GPU 추월...구글 HBM 수요 엔비디아 육박",
+  "summary": "디지타임스 리서치 전망: 내년 ASIC 출하 1,526만개로 GPU 추월, 구글 TPU 801만개로 엔비디아 910만개에 근접. HBM 수요 비중 격차도 5.3%p로 축소 전망.",
+  "source": "AI타임스",
+  "date": "2026-12-23",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218789"
+ },
+ {
+  "title": "앤트로픽 \"클로드 오퍼스 5.6에는 작업 방법 대신 목표를 제시하라\"",
+  "summary": "앤트로픽 공식 활용 가이드: 절차 대신 목표·평가 기준 제시. 체스 엔진 실험에서 오퍼스 5.6 엔진이 5.5 대비 98승, 페이블 5.2 대비 93승(100경기).",
+  "source": "AI타임스",
+  "date": "2026-12-23",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218794"
+ },
+ {
+  "title": "문샷, 플래그십급 지능에 출력 가격 8분의 1 '키미 플래시' 출시",
+  "summary": "Kimi K3.2 Flash, AA 지능 지수 43으로 K3.1 Pro 동점, 출력 $1.20/1M. 단 출력 토큰 3.4배라 실제 절감폭은 축소, API는 수주 내 공개 예정.",
+  "source": "AI타임스",
+  "date": "2026-12-23",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218816"
+ },
+ {
   "title": "2주 만에 게임 두 편...오픈AI, 게임 만드는 AI 공개",
   "summary": "게임와이가 OpenAI 공식 글과 12월 23일 공식 X 게시를 확인해 전한 기사. CRITTERZ 약 1.8GB 연구 프리뷰와 Bite Size Town 사례, 수치는 OpenAI 자체 보고 기준이다.",
   "source": "게임와이",
