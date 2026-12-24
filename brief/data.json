@@ -1,5 +1,116 @@
 [
   {
+    "date": "2026-12-25",
+    "card_title": "AI 소식 3개 · Kling 영상 1위·OpenAI 사운드 생성",
+    "headline": "클링 4.5 프리뷰가 독립 영상 평가 텍스트·이미지 양쪽 1위(1,269·1,246 Elo)에 올랐고, 오픈AI는 ChatGPT와 Codex에서 최대 3분짜리 스테레오 효과음·음악·대사를 텍스트로 뽑는 사운드 생성 모델을 열었습니다.",
+    "tags": [
+      "GPT",
+      "영상"
+    ],
+    "image": "assets/2026-12-25.png",
+    "items": [
+      {
+        "title": "Kling 4.5 Preview — Artificial Analysis 영상 양쪽 1위",
+        "points": [
+          [
+            "핵심",
+            "12/23 AA 블라인드 투표에서 텍스트→영상·이미지→영상(오디오 포함) 동시 1위. 12/14 프리뷰 공개 이후 첫 독립 판정"
+          ],
+          [
+            "성능",
+            "텍스트→영상 1,269 Elo vs Muse Video 2 1,262 — 7점 차로 신뢰구간 겹침, 사실상 접전 (독립 지표)"
+          ],
+          [
+            "성능",
+            "이미지→영상 1,246 Elo로 1위. 2위 격차는 출처마다 다름(PixVerse V7 1,186 기준 60점 / Seedance 2.6 1,217 기준 29점)"
+          ],
+          [
+            "조건",
+            "한 번에 최대 45초·프롬프트 16,000토큰. AA 표기 단가 $14.76/분으로 Muse Video 2($4.80)의 약 3배"
+          ],
+          [
+            "화제성",
+            "애니메이션 작품 '새우의 중국미술사 탈출' 누적 1,000만 뷰 돌파, 신화통신·CCTV 재게시"
+          ]
+        ]
+      },
+      {
+        "title": "Gemini Helium for cyber — Fairwind 승인 계정에 개방",
+        "points": [
+          [
+            "핵심",
+            "12/23 Google이 보안 특화 변형을 승인된 Fairwind 계정에 개방. 대량 보안 작업·병렬 서브에이전트용"
+          ],
+          [
+            "성능",
+            "패치 생성 CWE-bench v2 Pass@1 70.5% vs Neon 70.7% · Hydrogen 68.1% · Carbon 67.3% (Google 발표, 독립 재현 없음)"
+          ],
+          [
+            "조건",
+            "Neon 대비 절반 비용이라고 Google 발표. 사이버 변형 가격은 미공개, 일반 공개 없음"
+          ]
+        ]
+      },
+      {
+        "title": "OpenAI Sound — ChatGPT·Codex 사운드 생성",
+        "points": [
+          [
+            "핵심",
+            "12/24 전용 사운드 생성 모델 추가. 텍스트로 효과음·앰비언스·연주 음악·대사를 스테레오로 생성해 레이어링"
+          ],
+          [
+            "조건",
+            "최대 3분/회, 유료 플랜 웹·데스크톱(Work 고추론 필요, Instant 불가). API 없음, 노래·음성 복제·업로드 오디오 편집 불가"
+          ],
+          [
+            "조건",
+            "GPT-6.3 Astra와 함께 쓰면 화면을 보고 타이밍을 맞추는 용도를 OpenAI가 권장"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Kling 4.5 Preview AA 양쪽 1위·Elo·단가",
+        "url": "https://sjolt.ai/blog/kling-4-5-preview-artificial-analysis-video-leaderboard"
+      },
+      {
+        "label": "Kling 4.5 Preview 1위·새우 작품 1,000만 뷰",
+        "url": "https://gmteight.com/content/detail/467550"
+      },
+      {
+        "label": "Kling 이미지→영상 2위 Seedance 2.6 1,217 병기",
+        "url": "https://ai.zhiliao168.com/en/article/2026/12/kling-4-5-preview-tops-artificial-analysis-t2v-i2v/"
+      },
+      {
+        "label": "Gemini Helium for cyber 공식 발표(12/23 업데이트)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      {
+        "label": "Helium for cyber 개방·가격 미공개 정리",
+        "url": "https://geroundtable.com/gemini-helium-cyber-fairwind-approved-accounts/"
+      },
+      {
+        "label": "ChatGPT·Codex 사운드 생성 실측",
+        "url": "https://news.sulat.com/2026/12/24/chatgpt-codex-sound-generation/"
+      },
+      {
+        "label": "OpenAI Sound 조건·제한 정리",
+        "url": "https://latent.tokyo/en/articles/2026-12-24-openai-sound"
+      }
+    ],
+    "watch": [
+      {
+        "label": "Kling 4.5 Preview 공식 애니메이션 릴",
+        "url": "https://www.youtube.com/embed/PsKCdnXH3zY"
+      },
+      {
+        "label": "Kling 공식 데모(45초)",
+        "url": "https://www.youtube.com/embed/6G0bhpXgOaE"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "card_title": "AI 소식 2개 · 독립 벤치마크 혼전·GPT-6.2 Cyber 가격 확정",
     "headline": "독립 지표 Epoch 지수에서 Opus 5.6과 GPT-6.3 Astra가 174.7로 동점이 됐고 코딩 실측 CursorBench에선 Astra가 67.7%로 앞섰으며, 오픈AI는 보안 특화 GPT-6.2 Cyber의 가격을 입력 $40·출력 $200으로 확정했습니다.",
