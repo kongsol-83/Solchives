@@ -1,24 +1,31 @@
 [
  {
+  "title": "MS, AI에 윈도우 사진 앱 개발 맡겨...사람은 검증·승인",
+  "summary": "클로드 코드·깃허브 코파일럿 등 AI 코딩 에이전트로 윈도우 11 사진 앱 갤러리를 재개발. 5주 만에 커밋 1,021건, 병목은 코드 작성이 아니라 품질 검증으로 이동했고 스킬 30개·검토 에이전트 6개 병렬 검사 체계를 구축.",
+  "source": "AI타임스",
+  "date": "2026-12-26",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218877"
+ },
+ {
+  "title": "구글, '안티그래비티' 기능 대폭 강화...한국어 등 30개 언어 지원",
+  "summary": "데스크톱 앱 30개 언어 현지화, 제미나이 헬륨 제공·모바일 앱·무료 클라우드 에이전트 개방이 잇따랐다. 주간 활성 사용자는 500만 명으로 구글 발표.",
+  "source": "AI타임스",
+  "date": "2026-12-26",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218876"
+ },
+ {
+  "title": "AI가 3D를 만들기 시작한 지금, 제작자는 무엇을 공부해야 할까?",
+  "summary": "Astra·GPT-Ada CRITTERZ·Opus 5.6 Blender 시연을 놓고, 기술 작업은 AI로 넘어가도 기획·판단·경험 설계가 제작자 몫으로 남는다는 12월 26일 분석. GTA 6급 3~4개월 전망은 조건부 전망임을 분리해 짚음.",
+  "source": "비행선 스튜디오",
+  "date": "2026-12-26",
+  "url": "https://www.airshipstudio.net/blog/ai-3d-worlds-what-creators-should-learn.html"
+ },
+ {
   "title": "애플, 맥북서 3초 만에 3D 객체 생성...AI와 가상 공간 제작까지",
   "summary": "사진 한 장으로 3D 가우시안 객체를 만드는 플리토(FLiTo) 공개. M5 맥스 맥북 프로에서 3.2초, 클로드와 연동해 사물 단위로 조작 가능한 가상 공간 제작 사례. 가중치는 비상업 연구용.",
   "source": "AI타임스",
   "date": "2026-12-25",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218868"
- },
- {
-  "title": "클로드 코드, 실행 시간 95%는 대기...메모리 최대 84% 절감 가능",
-  "summary": "개발자 12명 15일 추적 연구에서 실제 작업은 전체의 4.7%. 대기 세션을 종료·복구하는 최대 절전 방식으로 메모리 74.8~83.6% 해제 추산, 복구 중앙값 4.1초.",
-  "source": "AI타임스",
-  "date": "2026-12-25",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218860"
- },
- {
-  "title": "구글, 3D 디지털 휴먼 기술 오픈소스로 공개...깃허브 인기 1위",
-  "summary": "사진·영상으로 3D 얼굴·전신을 재현하고 표정·움직임을 제어하는 GNM 공개. 아파치 2.0이라 상업 활용 가능, 깃허브 스타 약 9,400개.",
-  "source": "AI타임스",
-  "date": "2026-12-25",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218865"
  },
  {
   "title": "WASD Engine, AI 에이전트용 Godot·Blender 작업 공간 v1.3.1",
@@ -58,13 +65,6 @@
  {
   "title": "프롬프트→게임 도구, 구글·유니티·로블록스 같은 주에 개방",
   "summary": "12월 초 Google Pillowfort, Unity Spark(클로즈드 베타), Roblox Build(미국 출시)가 잇따라 열렸다.",
-  "source": "Make AI Games",
-  "date": "2026-12-18",
-  "url": "https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"
- },
- {
-  "title": "2026년 스팀 신작 약 41%가 AI 사용 공시",
-  "summary": "SteamDB 집계 기준 30,244개 중 12,276개. 개발자 40%가 업무에 생성형 AI를 쓰지만 55%는 업계에 부정적이라고 답했다(GDC 설문).",
   "source": "Make AI Games",
   "date": "2026-12-18",
   "url": "https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"
