@@ -1,24 +1,31 @@
 [
  {
+  "title": "경기콘텐츠진흥원, 게임 개발 현장의 AI 활용 노하우 가이드북 4종 무료 공개 중",
+  "summary": "경기 게임 제작 지원 AI융합 4개사의 사례를 담은 가이드북 4종이 12월 28일 무료 공개됐다. 개발 환경 구축·실제 프롬프트·검증 기준까지 수록했고, 3D 모델 439종 중 364종에 VARCO 결과물을 적용해 제작 시간을 약 64% 절감했다는 추정 등 수치는 각 사 자체 비교 기준이다.",
+  "source": "루리웹",
+  "date": "2026-12-28",
+  "url": "https://m.ruliweb.com/news/read/233877"
+ },
+ {
+  "title": "노트북서 구동하는 AI, 최첨단 모델과 코딩·추론 격차 5~7개월",
+  "summary": "에포크 AI 분석에서 400억 매개변수 미만 오픈 모델이 최첨단 모델 수준에 닿는 데 평균 11.2개월, 코딩·과학 추론은 5~7개월 격차로 좁혀졌다. 다만 지식 성능 격차는 약 28개월로 여전히 크다.",
+  "source": "AI타임스",
+  "date": "2026-12-28",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218937"
+ },
+ {
+  "title": "최고난도 AI 추론 평가도 9개월 만에 정복...벤치마크 수명 급격히 단축",
+  "summary": "ARC-AGI-3에서 최고 점수가 공개 당시 0.5%에서 9개월 만에 개발사 최적화 환경 기준 100%에 도달했고, 표준 환경에서도 83%를 기록했다. ARC 프라이즈 재단은 내년 1분기 ARC-AGI-4를 준비 중이며, 고득점이 곧 AGI는 아니라고 선을 그었다.",
+  "source": "AI타임스",
+  "date": "2026-12-28",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218917"
+ },
+ {
   "title": "엔비디아, 코딩 AI로 'GPT-에이다' 영상 재현...3D 제작 도구 공개",
   "summary": "공개 모델 GPT-6.3 Astra와 nano-code2video 하네스로 GPT-Ada 랠리 영상을 블렌더에서 재현했다는 엔비디아 연구진 발표. 에이전트 515회 가동·33시간·약 4,500달러, 동등성 판단은 제작팀 주장이며 도구는 아파치 2.0으로 공개.",
   "source": "AI타임스",
   "date": "2026-12-27",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218894"
- },
- {
-  "title": "클로드, 하네스 스스로 고쳐 성능 향상...AI 7종 모두 자기개선 성공",
-  "summary": "RSIBench 연구에서 모델 재학습 없이 하네스 18개 요소를 스스로 수정해 7종 모두 성능 상승, 클로드 오퍼스 5가 36.42→44.75점으로 최대 개선. 단 분야별 1회 실험이고 지속 향상은 미입증, 비용도 과제.",
-  "source": "AI타임스",
-  "date": "2026-12-27",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
- },
- {
-  "title": "[AI 모델 신작] 텐센트의 업무용 오픈 모델·이미지 레이어 분리 AI 등 6종",
-  "summary": "텐센트 Hy4.1 플래시 가중치 공개, 이디오그램 4.6 레이어라이즈(이미지를 편집 가능한 레이어로 분리), 젠모 모치 2 월드 모델 등 6종 정리. 수치는 각 사 자체 평가 기준.",
-  "source": "AI타임스",
-  "date": "2026-12-27",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218901"
  },
  {
   "title": "AI가 3D를 만들기 시작한 지금, 제작자는 무엇을 공부해야 할까?",
@@ -61,12 +68,5 @@
   "source": "OpenAI",
   "date": "2026-12-22",
   "url": "https://openai.com/ko-KR/index/next-generation-game-development/"
- },
- {
-  "title": "프롬프트→게임 도구, 구글·유니티·로블록스 같은 주에 개방",
-  "summary": "12월 초 Google Pillowfort, Unity Spark(클로즈드 베타), Roblox Build(미국 출시)가 잇따라 열렸다.",
-  "source": "Make AI Games",
-  "date": "2026-12-18",
-  "url": "https://makeaigames.com/articles/ai-game-development-2026-year-in-numbers"
  }
 ]
