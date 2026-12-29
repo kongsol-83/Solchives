@@ -24,12 +24,20 @@
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218917"
  },
  {
-  "title": "엔비디아, 코딩 AI로 'GPT-에이다' 영상 재현...3D 제작 도구 공개",
-  "summary": "공개 모델 GPT-6.3 Astra와 nano-code2video 하네스로 GPT-Ada 랠리 영상을 블렌더에서 재현했다는 엔비디아 연구진 발표. 에이전트 515회 가동·33시간·약 4,500달러, 동등성 판단은 제작팀 주장이며 도구는 아파치 2.0으로 공개.",
+  "title": "'클로드'로 미출시 게임 20분 만에 모방...인디 개발자 반발",
+  "summary": "방송인 xQc가 인디 게임 '베이스먼트 투 더 스카이' 체험판을 보고 클로드로 약 20분 만에 유사 게임 초기 버전을 만들자 원작 개발자가 반발했다. 출시 전 체험판 공개가 AI 모방에 악용될 수 있다는 지적이 나온다.",
   "source": "AI타임스",
   "category": "언론사",
-  "date": "2026-12-27",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218894"
+  "date": "2026-12-28",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218932"
+ },
+ {
+  "title": "EVEngine, MCP로 디버그 인터페이스를 여는 AI용 게임 엔진",
+  "summary": "C++20·Vulkan 기반 오픈소스 엔진으로, EveScript 스크립트와 MCP 도구로 에이전트가 실행 중인 게임을 관찰·디버깅하게 설계됐다는 제작자 설명. GitHub 저장소 실존과 12월 27일 갱신은 확인되나 기능·성숙도는 제작자 주장 중심이라 교차 확인 중.",
+  "source": "HaiAi123",
+  "category": "엔진",
+  "date": "2026-12-28",
+  "url": "https://www.haiai123.com/en/hot/16665"
  },
  {
   "title": "AI가 3D를 만들기 시작한 지금, 제작자는 무엇을 공부해야 할까?",
@@ -86,6 +94,14 @@
   "category": "공식",
   "date": "2026-12-22",
   "url": "https://openai.com/ko-KR/index/next-generation-game-development/"
+ },
+ {
+  "title": "Unity 7 Beta(Preview) 공개 — CoreCLR 에디터·.NET 10·C# 14",
+  "summary": "12월 14일 공개 베타 7000.0.0b1 시작, 주간 빌드 목표(보장 아님). 에디터가 Mono에서 CoreCLR로 넘어가고 스크립트는 .NET 10·C# 14, 정식 출시는 2027년 초 예정이라 호환성 테스트용으로 보는 게 맞다.",
+  "source": "Unity",
+  "category": "엔진",
+  "date": "2026-12-14",
+  "url": "https://discussions.unity.com/t/unity-7-beta-preview-is-now-available/1743981"
  },
  {
   "title": "Unreal Engine 5.9 출시 — Unreal Assistant·MCP 확장, 웹(WebGPU) 타깃",
