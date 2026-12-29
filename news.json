@@ -1,5 +1,12 @@
 [
  {
+  "title": "Unity 6.7 LTS 출시 — Unity 7로 가는 가교, 에이전트 연동 CLI 포함",
+  "summary": "Unity 6 제품군을 완성하는 LTS(2년 지원). Mono 의존 영역을 표시하는 Project Auditor, 베이킹 없는 Surface Cache GI, 신경망 텍스처 압축(NTC), 코딩 에이전트가 프로젝트에서 직접 작동하는 Unity CLI가 핵심. 2027년 초 Unity 7(CoreCLR) 전환 준비 버전이다.",
+  "source": "Unity",
+  "date": "2026-12-09",
+  "url": "https://unity.com/kr/blog/unity-6.7-lts-is-now-available"
+ },
+ {
   "title": "경기콘텐츠진흥원, 게임 개발 현장의 AI 활용 노하우 가이드북 4종 무료 공개 중",
   "summary": "경기 게임 제작 지원 AI융합 4개사의 사례를 담은 가이드북 4종이 12월 28일 무료 공개됐다. 개발 환경 구축·실제 프롬프트·검증 기준까지 수록했고, 3D 모델 439종 중 364종에 VARCO 결과물을 적용해 제작 시간을 약 64% 절감했다는 추정 등 수치는 각 사 자체 비교 기준이다.",
   "source": "루리웹",
