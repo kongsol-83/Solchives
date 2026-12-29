@@ -1,5 +1,37 @@
 [
  {
+  "title": "구글, 크리스마스에 제미나이 4 코드 2종 도난 공식 공시·FBI 수사",
+  "summary": "12/24~25 공격자가 직원 인증 취약점으로 테스트 환경에 침입해 하이드로젠·카본 코드 복사본을 빼갔다고 12/29 공시. 고객·학습 데이터 접근 정황은 없다고 했으나 가중치 유출 여부는 공시에 없다.",
+  "source": "Google",
+  "category": "공식",
+  "date": "2026-12-29",
+  "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+ },
+ {
+  "title": "Grok 4.8 루머 조회 164만·폴리마켓 81%, 머스크는 비공개 베타",
+  "summary": "유출 계정의 AA 60 주장 게시물이 조회 약 164만을 찍고 출시 확률을 5%에서 81%로 올렸으나, 머스크는 SpaceX·테슬라·파트너 베타 중이라며 공개 출시일을 부인했다. 60은 교차 확인 중.",
+  "source": "X",
+  "category": "커뮤니티",
+  "date": "2026-12-29",
+  "url": "https://www.atcyrus.com/stories/grok-4-8-artificial-analysis-benchmarks"
+ },
+ {
+  "title": "MAGI-2, 482B 영상·오디오 모델 가중치 공개",
+  "summary": "샌드AI가 최대 30초 영상과 스테레오 오디오를 동시 생성하는 482B MoE 가중치를 공개했다. API판은 AA 이미지→영상 7위지만 로컬 실행은 GPU 8장, 상업 사용은 별도 라이선스.",
+  "source": "SandAI",
+  "category": "공식",
+  "date": "2026-12-29",
+  "url": "https://emergent.sh/news/sand-ai-open-sources-magi-2-video-model"
+ },
+ {
+  "title": "중국 개발자들, 앤트로픽에 집단 반격...'클로드 금지' 라이선스 채택 잇따라",
+  "summary": "사전학습 연구 제한에 반발한 MITNC-1.0 라이선스 채택 저장소가 12/28 기준 1만 7,455개로 늘었고 앤트그룹 인클루전AI까지 동참했다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-28",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=218909"
+ },
+ {
   "title": "경기콘텐츠진흥원, 게임 개발 현장의 AI 활용 노하우 가이드북 4종 무료 공개 중",
   "summary": "경기 게임 제작 지원 AI융합 4개사의 사례를 담은 가이드북 4종이 12월 28일 무료 공개됐다. 개발 환경 구축·실제 프롬프트·검증 기준까지 수록했고, 3D 모델 439종 중 364종에 VARCO 결과물을 적용해 제작 시간을 약 64% 절감했다는 추정 등 수치는 각 사 자체 비교 기준이다.",
   "source": "루리웹",
@@ -22,14 +54,6 @@
   "category": "언론사",
   "date": "2026-12-28",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218917"
- },
- {
-  "title": "'클로드'로 미출시 게임 20분 만에 모방...인디 개발자 반발",
-  "summary": "방송인 xQc가 인디 게임 '베이스먼트 투 더 스카이' 체험판을 보고 클로드로 약 20분 만에 유사 게임 초기 버전을 만들자 원작 개발자가 반발했다. 출시 전 체험판 공개가 AI 모방에 악용될 수 있다는 지적이 나온다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-28",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218932"
  },
  {
   "title": "EVEngine, MCP로 디버그 인터페이스를 여는 AI용 게임 엔진",

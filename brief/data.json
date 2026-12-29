@@ -1,5 +1,173 @@
 [
   {
+    "date": "2026-12-30",
+    "card_title": "제미나이 코드 도난 · Grok 4.8 루머 164만 조회",
+    "headline": "구글이 크리스마스 이틀간 해커가 직원 인증 취약점으로 테스트 환경에 침입해 제미나이 4 하이드로젠·카본 코드 복사본을 빼갔다고 12/29 공식 공시했고 FBI 수사가 붙었으며, Grok 4.8 출시 루머 게시물은 조회 164만을 찍고 폴리마켓 확률을 5%에서 81%까지 끌어올렸지만 머스크는 비공개 베타라고 선을 그었고, 샌드AI는 482B 영상 모델 MAGI-2 가중치를 열었습니다.",
+    "tags": [
+      "Gemini",
+      "Grok",
+      "영상"
+    ],
+    "image": "assets/2026-12-30.png",
+    "items": [
+      {
+        "title": "Gemini 4 — 크리스마스 코드 도난, 구글 공식 공시·FBI 수사",
+        "points": [
+          [
+            "핵심",
+            "구글은 12/29(현지시간) 블로그와 알파벳 SEC Form 8-K(중대한 사이버 보안 사고 항목)로, 12/24~25 공격자가 직원 인증 정보 취약점을 악용해 독립 클라우드 테스트 환경에 침입, 제미나이 4 하이드로젠과 카본 버전 코드 복사본을 빼갔다고 공시. 보안팀이 접근을 차단했고 FBI 등 수사기관과 협력 중"
+          ],
+          [
+            "수치·범위",
+            "고객·사용자·학습 데이터 무단 접근, 모델 변조, 내부자 개입, 미출시 차기 모델 접근 정황은 없다고 구글 발표. 다만 공시 문구는 '코드'만 언급하고 가중치(weights) 유출 여부는 말하지 않아, 사건 규모를 가르는 핵심 질문이 미답 상태"
+          ],
+          [
+            "맥락",
+            "주요 AI 기업의 모델 코드 도난이 공개 공시된 첫 사례라는 평가(Semgrep 창업자). 구글은 자사와 타 AI 기업의 모델 코드를 노리는 시도가 여럿 있었다고 밝혔고, 이틀 전인 12/27 미스트랄도 테스트 환경 보안 사고를 인정한 바 있음. 공시 후 알파벳 주가 약 2% 하락 보도"
+          ]
+        ]
+      },
+      {
+        "title": "Grok 4.8 — 출시 루머 조회 164만, 머스크는 비공개 베타로 진화 (교차 확인 중)",
+        "points": [
+          [
+            "핵심",
+            "익명 유출 계정 PM(@icedritual, 게시물 10개·팔로워 6.4만)이 12/28 \"새 Grok 모델이 내일 나오고 AA 점수 60\"이라 게시해 조회 약 164만·좋아요 약 1.1만을 찍었고, 폴리마켓 12/29 출시 확률이 5%에서 81%까지 올랐다가 79%로 조정됨. 이 계정은 클로드 Fable 5.2, GPT-6.2, GPT-6.3 출시일을 맞힌 이력이 있어 시장이 반응"
+          ],
+          [
+            "반전",
+            "머스크는 12/29 X에서 Grok 4.8은 SpaceX·테슬라·신뢰 파트너 대상 베타 테스트 중일 뿐 공개 출시일이 없다고 밝혔고, 확률은 5% 아래로 급락. xAI 릴리스 노트에도 Grok 4.8은 없음. 머스크는 또 Grok 4.8이 코딩 벤치마크 Codebench v4를 \"너무 쉽다\"고 해 v5를 새로 만들었다고 게시"
+          ],
+          [
+            "수치",
+            "AA 인텔리전스 지수 60은 유출 주장으로 독립 확인 전(교차 확인 중). 머스크가 12/26 공개한 내부 차트에서는 1.8T 루프 구조 Grok 4.8이 56.8(6위)로 Grok 4.7의 34.4에서 22.4점 상승. 60이 사실이면 제미나이 4 네온 59.4와 클로드 소네트 5.6 59.3을 넘어 4위, 오퍼스 5.6 65.2·Fable 5.2 61.9·GPT-6.3 아스트라 61.5 아래"
+          ]
+        ]
+      },
+      {
+        "title": "MAGI-2 — 482B 영상 모델 가중치 공개, 로컬 실행은 GPU 8장",
+        "points": [
+          [
+            "핵심",
+            "샌드AI가 12/29 영상·오디오 동시 생성 모델 MAGI-2의 베이스 가중치와 추론 코드를 허깅페이스·깃허브에 공개. 482B MoE(토큰당 활성 약 27B), 텍스트·이미지·레퍼런스 입력으로 최대 30초, 540p/720p 25·12.5fps에 스테레오 오디오 동시 생성"
+          ],
+          [
+            "수치",
+            "API판은 Artificial Analysis 이미지→영상 46종 중 7위(오픈 모델 중 1위), 텍스트→영상 45종 중 14위. 단 순위는 API판 기준이고 공개 가중치는 아직 독립 평가 전. API 가격은 1080p 분당 4.80달러(배치 3달러)"
+          ],
+          [
+            "조건",
+            "공식 로컬 구성은 약 240GB급 GPU 8장(bf16 가중치 965GB), 80·141GB GPU로는 못 올린다고 명시. 라이선스는 비상업 무료, 상업 사용은 별도 서면 라이선스. 비공식 4비트 ComfyUI 빌드는 SSD 스트리밍으로 단일 GPU 구동을 주장"
+          ]
+        ]
+      },
+      {
+        "title": "MiniCPM-o 5.5 — 풀듀플렉스 옴니모달 가중치 공개",
+        "points": [
+          [
+            "핵심",
+            "OpenBMB·ModelBest가 12/29 듣고 보고 말하며 도구를 호출하는 풀듀플렉스 옴니모달 에이전트 MiniCPM-o 5.5(35B-A3B MoE) 가중치를 허깅페이스에 공개(BF16·GGUF, Apache 2.0), vLLM·vLLM-Omni 데이0 지원 동시 발표"
+          ],
+          [
+            "수치",
+            "제작사 발표 기준 LES 2.0으로 메모리 42.4GiB에서 7.58GiB로 82% 절감, P95 프레임 결정 지연 2.28초에서 0.88초로 단축 (제작사 발표)"
+          ]
+        ]
+      },
+      {
+        "title": "Codex Cloud — 아이폰에서 iOS 앱 만들고 바로 미리보기",
+        "points": [
+          [
+            "핵심",
+            "오픈AI가 12/28 @OpenAIDevs X 게시물로 Codex Cloud에 아이폰·아이패드 앱 라이브 미리보기를 추가. 데스크톱·모바일에서 원하는 앱을 설명하면 채팅 옆에 작동하는 미리보기가 뜨고, 눌러보며 수정 요청을 반복할 수 있음. 데모는 스노보드 게임에 백플립 추가"
+          ],
+          [
+            "조건",
+            "미리보기는 브라우저에서 돌고 SwiftUI 일부만 지원하며, 실제 빌드·서명·설치는 여전히 맥과 Xcode 필요. Plus·Pro·Business 중 Codex Cloud 접근 계정 대상, 안드로이드·애플워치 미리보기는 미지원"
+          ]
+        ]
+      },
+      {
+        "title": "'클로드 금지' 라이선스 — 깃허브 저장소 1만 7,455개로 확산",
+        "points": [
+          [
+            "핵심",
+            "앤트로픽의 사전학습 연구 제한(12/18 발표, 오퍼스 5.6부터 적용)에 반발해 앤트로픽만 제외하는 MITNC-1.0(MIT + No Claude) 라이선스가 확산. 12/28 기준 채택 저장소 1만 7,455개·소유자 4,310명, 라이선스 저장소 자체도 스타 2.5만 이상"
+          ],
+          [
+            "수치·사례",
+            "앤트그룹 인클루전AI가 12/22 표 데이터 모델 RefineICL-2에 적용해 코드·가중치·기술 보고서의 앤트로픽 수집·학습·증류·평가를 금지, 상하이 StartLux도 추론 엔진에 유사 조항 적용. 특정 기업 배제라 엄밀히는 오픈소스가 아닌 소스 어베일러블이며 법원 검증은 아직 없음"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "제미나이 코드 도난 구글 공시·SEC 8-K·FBI",
+        "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+      },
+      {
+        "label": "제미나이 코드 도난 가중치 미언급·첫 공개 사례 평가",
+        "url": "https://www.wionews.com/world/google-faces-cyberattack-hacker-steals-software-code-from-two-gemini-ai-models-1798566135084"
+      },
+      {
+        "label": "제미나이 코드 도난 국내 보도",
+        "url": "https://m.yonhapnewstv.co.kr/news/AKR20261230061831HoD"
+      },
+      {
+        "label": "Grok 4.8 루머 조회 164만·폴리마켓 확률",
+        "url": "https://www.atcyrus.com/stories/grok-4-8-artificial-analysis-benchmarks"
+      },
+      {
+        "label": "Grok 4.8 비공개 베타 머스크 발언·Codebench v4",
+        "url": "http://vsdigital.gr/en/blog/grok-4-8-tomorrow-score-60-leak/"
+      },
+      {
+        "label": "Grok 4.8 AA 60 순위 환산·내부 차트 56.8",
+        "url": "https://ainewscove.com/news/21977/"
+      },
+      {
+        "label": "MAGI-2 가중치 공개·482B·GPU 8장·라이선스",
+        "url": "https://emergent.sh/news/sand-ai-open-sources-magi-2-video-model"
+      },
+      {
+        "label": "MAGI-2 AA 순위·가격·한계",
+        "url": "https://haveainews.com/en/news/magi-2-an-open-video-model-with-482-billion-parameters-and-its-limitations"
+      },
+      {
+        "label": "MiniCPM-o 5.5 가중치·Apache 2.0",
+        "url": "https://maxassistant.app/en/news/releases/ai-radar-2026-12-29/"
+      },
+      {
+        "label": "MiniCPM-o 5.5 메모리·지연 수치 (제작사 발표)",
+        "url": "https://e-acc.ai/daily/2026-12-30?at=2026-11-30"
+      },
+      {
+        "label": "Codex Cloud iOS 미리보기·조건",
+        "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+      },
+      {
+        "label": "클로드 금지 라이선스 1만 7,455개",
+        "url": "https://www.aitimes.com/news/articleView.html?idxno=218909"
+      },
+      {
+        "label": "클로드 금지 라이선스 조항 상세",
+        "url": "https://myaifeeds.com/stories/chinese-developers-no-claude-license-lock-out-anthropic/"
+      }
+    ],
+    "watch": [
+      {
+        "label": "@icedritual Grok 루머 원본 게시물 관련 보도 — 조회 약 164만·폴리마켓 5%→81%",
+        "url": "https://www.atcyrus.com/stories/grok-4-8-artificial-analysis-benchmarks"
+      },
+      {
+        "label": "@OpenAIDevs Codex Cloud iOS 미리보기 데모 (스노보드 게임 백플립)",
+        "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+      }
+    ],
+    "count": 6
+  },
+  {
     "date": "2026-12-29",
     "card_title": "클로드 점검 128개 바이럴 · 엔진 릴리즈 3종",
     "headline": "개발자 WildVariable01이 12/27 X에 클로드 데스크톱 숨은 기기 점검 모듈 Umber Finch의 수집 항목 128개 목록을 올려 조회 313만으로 터졌고, 앤트로픽은 계정 농장 적발 테스트였다며 12/28 새 버전에서 모듈을 제거했으며, 오픈AI는 밀레니엄 난제 BSD 추측의 강한 형태까지 증명했다는 원고 8편을 공개했지만 독립 검증은 아직 끝나지 않았고, 코덱스 사용량은 사흘 연속 세 번째로 리셋됐으며, 유니티 6.7 LTS에 이어 언리얼 5.9와 고도 4.8까지 12월 엔진 릴리즈가 줄줄이 나왔습니다.",
