@@ -1,15 +1,9 @@
 [
  {
-  "title": "Unity 6.7 LTS 출시 — Unity 7로 가는 가교, 에이전트 연동 CLI 포함",
-  "summary": "Unity 6 제품군을 완성하는 LTS(2년 지원). Mono 의존 영역을 표시하는 Project Auditor, 베이킹 없는 Surface Cache GI, 신경망 텍스처 압축(NTC), 코딩 에이전트가 프로젝트에서 직접 작동하는 Unity CLI가 핵심. 2027년 초 Unity 7(CoreCLR) 전환 준비 버전이다.",
-  "source": "Unity",
-  "date": "2026-12-09",
-  "url": "https://unity.com/kr/blog/unity-6.7-lts-is-now-available"
- },
- {
   "title": "경기콘텐츠진흥원, 게임 개발 현장의 AI 활용 노하우 가이드북 4종 무료 공개 중",
   "summary": "경기 게임 제작 지원 AI융합 4개사의 사례를 담은 가이드북 4종이 12월 28일 무료 공개됐다. 개발 환경 구축·실제 프롬프트·검증 기준까지 수록했고, 3D 모델 439종 중 364종에 VARCO 결과물을 적용해 제작 시간을 약 64% 절감했다는 추정 등 수치는 각 사 자체 비교 기준이다.",
   "source": "루리웹",
+  "category": "언론사",
   "date": "2026-12-28",
   "url": "https://m.ruliweb.com/news/read/233877"
  },
@@ -17,6 +11,7 @@
   "title": "노트북서 구동하는 AI, 최첨단 모델과 코딩·추론 격차 5~7개월",
   "summary": "에포크 AI 분석에서 400억 매개변수 미만 오픈 모델이 최첨단 모델 수준에 닿는 데 평균 11.2개월, 코딩·과학 추론은 5~7개월 격차로 좁혀졌다. 다만 지식 성능 격차는 약 28개월로 여전히 크다.",
   "source": "AI타임스",
+  "category": "언론사",
   "date": "2026-12-28",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218937"
  },
@@ -24,6 +19,7 @@
   "title": "최고난도 AI 추론 평가도 9개월 만에 정복...벤치마크 수명 급격히 단축",
   "summary": "ARC-AGI-3에서 최고 점수가 공개 당시 0.5%에서 9개월 만에 개발사 최적화 환경 기준 100%에 도달했고, 표준 환경에서도 83%를 기록했다. ARC 프라이즈 재단은 내년 1분기 ARC-AGI-4를 준비 중이며, 고득점이 곧 AGI는 아니라고 선을 그었다.",
   "source": "AI타임스",
+  "category": "언론사",
   "date": "2026-12-28",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218917"
  },
@@ -31,6 +27,7 @@
   "title": "엔비디아, 코딩 AI로 'GPT-에이다' 영상 재현...3D 제작 도구 공개",
   "summary": "공개 모델 GPT-6.3 Astra와 nano-code2video 하네스로 GPT-Ada 랠리 영상을 블렌더에서 재현했다는 엔비디아 연구진 발표. 에이전트 515회 가동·33시간·약 4,500달러, 동등성 판단은 제작팀 주장이며 도구는 아파치 2.0으로 공개.",
   "source": "AI타임스",
+  "category": "언론사",
   "date": "2026-12-27",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=218894"
  },
@@ -38,6 +35,7 @@
   "title": "AI가 3D를 만들기 시작한 지금, 제작자는 무엇을 공부해야 할까?",
   "summary": "Astra·GPT-Ada CRITTERZ·Opus 5.6 Blender 시연을 놓고, 기술 작업은 AI로 넘어가도 기획·판단·경험 설계가 제작자 몫으로 남는다는 12월 26일 분석. GTA 6급 3~4개월 전망은 조건부 전망임을 분리해 짚음.",
   "source": "비행선 스튜디오",
+  "category": "커뮤니티",
   "date": "2026-12-26",
   "url": "https://www.airshipstudio.net/blog/ai-3d-worlds-what-creators-should-learn.html"
  },
@@ -45,6 +43,7 @@
   "title": "WASD Engine, AI 에이전트용 Godot·Blender 작업 공간 v1.3.1",
   "summary": "에이전트가 계획·제작·플레이테스트·출시를 맡는 GPL-3.0 오픈소스 작업 공간. 자기 Claude Code·Codex는 MCP로 무료 연결, 내장 AI는 유료·대기자 명단, Windows 빌드 미서명.",
   "source": "Gogashare",
+  "category": "엔진",
   "date": "2026-12-25",
   "url": "https://gogashare.com/ko/news/wasd-engine-godot-blender-harness-20261225/"
  },
@@ -52,13 +51,23 @@
   "title": "AI 게임 제작, 시제품 넘어 출시·수익화는 별도 절차",
   "summary": "같은 요구사항을 Pillowfort·Astrocade·Rosebud 등 제작 도구에 넣어 비교한 분석. 플레이 가능한 시제품은 나오지만 조작감·플랫폼 심사·유입·보상 기준은 별도 과제라는 지적.",
   "source": "토큰포스트",
+  "category": "언론사",
   "date": "2026-12-24",
   "url": "https://www.tokenpost.kr/news/ai/460010"
+ },
+ {
+  "title": "Sculta, AI 에이전트용 1.7MB Rust 3D 모델링 엔진 — 스타 3.6만 돌파",
+  "summary": "12/2 공개된 헤드리스 3D 엔진. 선언형 파이프 언어로 솔리드 지오메트리를 만들고 MCP 도구 4개로 Claude Code·Codex가 직접 호출, GLB·STEP 내보내기. 속도·토큰 수치는 제작자 자체 측정이라 교차 확인 중, GPL-3.0 주의.",
+  "source": "Gogashare",
+  "category": "엔진",
+  "date": "2026-12-23",
+  "url": "https://gogashare.com/en/news/sculta-3d-mcp-20261223/"
  },
  {
   "title": "2주 만에 게임 두 편...오픈AI, 게임 만드는 AI 공개",
   "summary": "게임와이가 OpenAI 공식 글과 12월 23일 공식 X 게시를 확인해 전한 기사. CRITTERZ 약 1.8GB 연구 프리뷰와 Bite Size Town 사례, 수치는 OpenAI 자체 보고 기준이다.",
   "source": "게임와이",
+  "category": "언론사",
   "date": "2026-12-23",
   "url": "https://m.newspic.kr/view.html?nid=2026122316570260058&pn=550"
  },
@@ -66,6 +75,7 @@
   "title": "힉스필드, GPT-Ada로 GTA풍 오픈월드 플레이 영상 공개",
   "summary": "힉스필드는 단 한 번의 지시로 제작했다고 주장하며 400억 개 이상 토큰을 쓴 테스트라고 밝혔다. 제작자 주장으로, 독립 검증은 아직 없다.",
   "source": "게임동아",
+  "category": "언론사",
   "date": "2026-12-22",
   "url": "https://game.donga.com/125714/"
  },
@@ -73,7 +83,32 @@
   "title": "GPT-Ada, 편집 가능한 3D 세계 생성 — CRITTERZ·Bite Size Town 사례",
   "summary": "OpenAI가 Voyager 프로그램으로 선공개한 모델. 영화 클립에서 플레이어블 캐릭터를 만들고, 파괴 가능한 물체 약 600개를 생성한 사례를 공개했다.",
   "source": "OpenAI",
+  "category": "공식",
   "date": "2026-12-22",
   "url": "https://openai.com/ko-KR/index/next-generation-game-development/"
+ },
+ {
+  "title": "Unreal Engine 5.9 출시 — Unreal Assistant·MCP 확장, 웹(WebGPU) 타깃",
+  "summary": "5.8이 마지막 UE5 메이저라던 로드맵을 깨고 12/10 출시. 확장된 Python API, 에디터 자동 실행 Unreal MCP, Claude Code·Codex 연결 Unreal Assistant, Unreal Canvas, Gaussian Splats, WebAssembly+WebGPU 웹 빌드(Experimental), 새 EULA·소스 저장소 이전.",
+  "source": "Unreal Engine",
+  "category": "엔진",
+  "date": "2026-12-10",
+  "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available"
+ },
+ {
+  "title": "Godot 4.8 출시 — Trail3D·visionOS XR·Android SDK Manager",
+  "summary": "12/10 안정 릴리즈. 검 궤적용 Trail3D 노드, 비주얼 셰이더 노드 그룹, 퍼지 검색, 네이티브 visionOS XR 앱과 XREAL Aura 지원, Android SDK 자동 설치. 기여자 400명·커밋 2,000개 이상, .NET 빌드는 .NET 10 필요.",
+  "source": "Godot",
+  "category": "엔진",
+  "date": "2026-12-10",
+  "url": "https://godotengine.org/releases/"
+ },
+ {
+  "title": "Unity 6.7 LTS 출시 — Unity 7로 가는 가교, 에이전트 연동 CLI 포함",
+  "summary": "Unity 6 제품군을 완성하는 LTS(2년 지원). Mono 의존 영역을 표시하는 Project Auditor, 베이킹 없는 Surface Cache GI, 신경망 텍스처 압축(NTC), 코딩 에이전트가 프로젝트에서 직접 작동하는 Unity CLI가 핵심. 2027년 초 Unity 7(CoreCLR) 전환 준비 버전이다.",
+  "source": "Unity",
+  "category": "엔진",
+  "date": "2026-12-09",
+  "url": "https://unity.com/kr/blog/unity-6.7-lts-is-now-available"
  }
 ]

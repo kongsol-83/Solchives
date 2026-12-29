@@ -1,8 +1,8 @@
 [
   {
     "date": "2026-12-29",
-    "card_title": "클로드 숨은 점검 128개 바이럴 · Unity 6.7 LTS",
-    "headline": "개발자 WildVariable01이 12/27 X에 클로드 데스크톱 숨은 기기 점검 모듈 Umber Finch의 수집 항목 128개 목록을 올려 조회 313만으로 터졌고, 앤트로픽은 계정 농장 적발 테스트였다며 12/28 새 버전에서 모듈을 제거했으며, 오픈AI는 밀레니엄 난제 BSD 추측의 강한 형태까지 증명했다는 원고 8편을 공개했지만 독립 검증은 아직 끝나지 않았고, 코덱스 사용량은 사흘 연속 세 번째로 리셋됐으며, 유니티는 2027년 초 Unity 7로 가는 가교인 Unity 6.7 LTS를 출시했습니다.",
+    "card_title": "클로드 점검 128개 바이럴 · 엔진 릴리즈 3종",
+    "headline": "개발자 WildVariable01이 12/27 X에 클로드 데스크톱 숨은 기기 점검 모듈 Umber Finch의 수집 항목 128개 목록을 올려 조회 313만으로 터졌고, 앤트로픽은 계정 농장 적발 테스트였다며 12/28 새 버전에서 모듈을 제거했으며, 오픈AI는 밀레니엄 난제 BSD 추측의 강한 형태까지 증명했다는 원고 8편을 공개했지만 독립 검증은 아직 끝나지 않았고, 코덱스 사용량은 사흘 연속 세 번째로 리셋됐으며, 유니티 6.7 LTS에 이어 언리얼 5.9와 고도 4.8까지 12월 엔진 릴리즈가 줄줄이 나왔습니다.",
     "tags": [
       "Claude",
       "GPT",
@@ -89,6 +89,53 @@
             "수치는 공식 발표에 구체 비교값이 없어 성능 체감은 미검증. Unity 6 사용자는 업데이트 권장, 업그레이드 가이드 제공"
           ]
         ]
+      },
+      {
+        "title": "Unreal Engine 5.9 — 로드맵에 없던 추가 메이저, 에이전트 워크플로 전면",
+        "points": [
+          [
+            "핵심",
+            "Epic이 5.8을 마지막 UE5 메이저라 했으나 11/9 MegaJam Preview를 거쳐 12/10 정식 출시. 확장 Python API(오디오·Niagara·PCG·애니메이션 등), 에디터 자동 실행 Unreal MCP(Experimental, 재시작해도 세션 유지), Claude Code·Codex·Cursor 연결 Unreal Assistant, 에셋 생성 Unreal Canvas"
+          ],
+          [
+            "플랫폼·렌더링",
+            "WebAssembly+WebGPU 웹 빌드(Experimental, 소스 빌드·C++ 프로젝트 필요, Chrome 최적), Gaussian Splats 임포트, Nanite 컬링 고속화, MetaHuman 5.9"
+          ],
+          [
+            "조건",
+            "새 EULA(12/10)와 새 소스 저장소(UnrealEngine/UnrealEngine)로 이전, 수정본 배포 가능해짐. 대부분 신규 기능 Experimental이라 프로덕션은 5.9.1 이후 권장 보도"
+          ]
+        ]
+      },
+      {
+        "title": "Godot 4.8 — Trail3D·visionOS, 4.9 dev 1도 시작",
+        "points": [
+          [
+            "핵심",
+            "12/10 안정 릴리즈(기여자 400명·커밋 2,000개 이상). 검·발사체 궤적용 Trail3D 노드(수명·빌보드·월드 UV 고정), 비주얼 셰이더 노드 그룹, 퍼지 검색, 메인 화면 도크화, 심볼 이름 변경(Experimental)"
+          ],
+          [
+            "플랫폼",
+            "네이티브 visionOS XR 앱, XREAL Aura 지원, Android SDK Manager로 SDK 자동 설치, 모바일 스크린리더. .NET 빌드는 .NET 10 필요, macOS Apple Silicon/Intel 분리 다운로드"
+          ],
+          [
+            "후속",
+            "12/23 Godot 4.9 dev 1 스냅샷 공개, 4.5는 지원 종료"
+          ]
+        ]
+      },
+      {
+        "title": "Sculta — 에이전트 전용 1.7MB 3D 엔진, 스타 3.6만",
+        "points": [
+          [
+            "핵심",
+            "12/2 공개 Rust 헤드리스 3D 모델링 엔진. 선언형 Sculta-Pipe로 솔리드·워터타이트 지오메트리 생성, MCP 도구 4개(eval·inspect·tx·export)로 Claude Code·Codex 직접 호출, GLB·STEP·STL 내보내기. 12/23 기준 GitHub 스타 36,612"
+          ],
+          [
+            "조건",
+            "속도 77~89배·토큰 3.49배 절감·성공률 95.5%는 제작자 자체 측정이라 교차 확인 중. GPL-3.0이라 엔진 임베딩·재배포 주의, 스컬프팅·리깅은 범위 밖"
+          ]
+        ]
       }
     ],
     "sources": [
@@ -131,6 +178,18 @@
       {
         "label": "Unity 6.7 LTS 출시·Project Auditor·Surface Cache GI·NTC·Unity CLI (Unity 공식 블로그 12/09)",
         "url": "https://unity.com/kr/blog/unity-6.7-lts-is-now-available"
+      },
+      {
+        "label": "Unreal Engine 5.9 출시·Assistant·MCP·웹 타깃 (Epic 공식 12/10)",
+        "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available"
+      },
+      {
+        "label": "Godot 4.8 출시·Trail3D·visionOS (Godot 공식 12/10)",
+        "url": "https://godotengine.org/releases/"
+      },
+      {
+        "label": "Sculta 스타 36,612·벤치마크 제작자 측정 (Gogashare 12/23)",
+        "url": "https://gogashare.com/en/news/sculta-3d-mcp-20261223/"
       }
     ],
     "watch": [
@@ -143,7 +202,7 @@
         "url": "https://x.com/addyosmani/status/2137276318526148657"
       }
     ],
-    "count": 4
+    "count": 7
   },
   {
     "date": "2026-12-28",

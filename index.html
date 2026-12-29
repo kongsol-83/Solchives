@@ -175,18 +175,29 @@
       ]);
       const track=document.getElementById('news-track');
       const latestBrief=briefs&&briefs.length?briefs[0]:null;
-      const sources=['전체',...new Set(items.map(n=>n.source).filter(Boolean))];
+      // 뉴스 칩은 source별이 아니라 카테고리 4종 고정 그룹핑 (2026-12-29 사용자 지시)
+      const CATEGORIES=['엔진','공식','언론사','커뮤니티'];
+      function newsCategory(n){
+        if(CATEGORIES.includes(n.category))return n.category;
+        const s=(n.source||'').toLowerCase(), t=(n.title||'').toLowerCase();
+        if(/unity|unreal|godot|유니티|언리얼|고도/.test(s)||/wasd engine|에이전틱 엔진/.test(t))return '엔진';
+        if(/openai|anthropic|google|nvidia|meta|microsoft|오픈ai|앤트로픽|구글|엔비디아/.test(s))return '공식';
+        if(/ai타임스|루리웹|토큰포스트|게임와이|게임동아|게임메카|인벤|디스이즈게임|aitimes/.test(s))return '언론사';
+        return '커뮤니티';
+      }
+      items.forEach(n=>n.category=newsCategory(n));
+      const cats=['전체',...CATEGORIES.filter(c=>items.some(n=>n.category===c))];
       const filtersEl=document.getElementById('news-filters');
-      function renderNews(src){
-        const list=src==='전체'?items:items.filter(n=>n.source===src);
+      function renderNews(cat){
+        const list=cat==='전체'?items:items.filter(n=>n.category===cat);
         track.innerHTML=list.map(n=>'<a class="news-card" href="'+esc(n.url)+'" target="_blank" rel="noopener">'
-          +'<div class="meta">'+esc(n.source)+' · '+esc(n.date)+'</div><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary)+'</p></a>').join('');
+          +'<div class="meta">'+esc(n.category)+' · '+esc(n.source)+' · '+esc(n.date)+'</div><h4>'+esc(n.title)+'</h4><p>'+esc(n.summary)+'</p></a>').join('');
         track.scrollLeft=0;
       }
-      filtersEl.innerHTML=sources.map((src,i)=>'<button class="news-filter'+(i===0?' active':'')+'" data-source="'+esc(src)+'">'+esc(src)+'</button>').join('');
+      filtersEl.innerHTML=cats.map((cat,i)=>'<button class="news-filter'+(i===0?' active':'')+'" data-category="'+esc(cat)+'">'+esc(cat)+'</button>').join('');
       filtersEl.querySelectorAll('.news-filter').forEach(btn=>btn.addEventListener('click',()=>{
         filtersEl.querySelectorAll('.news-filter').forEach(b=>b.classList.toggle('active',b===btn));
-        renderNews(btn.dataset.source);
+        renderNews(btn.dataset.category);
       }));
       renderNews('전체');
       // 데일리 시그널 카드·통계도 같은 데이터로 채운다
