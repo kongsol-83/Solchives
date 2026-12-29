@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-29",
-    "card_title": "AI 소식 4개 · 클로드 숨은 점검 128개 목록 바이럴·Unity 6.7 LTS",
+    "card_title": "클로드 숨은 점검 128개 바이럴 · Unity 6.7 LTS",
     "headline": "개발자 WildVariable01이 12/27 X에 클로드 데스크톱 숨은 기기 점검 모듈 Umber Finch의 수집 항목 128개 목록을 올려 조회 313만으로 터졌고, 앤트로픽은 계정 농장 적발 테스트였다며 12/28 새 버전에서 모듈을 제거했으며, 오픈AI는 밀레니엄 난제 BSD 추측의 강한 형태까지 증명했다는 원고 8편을 공개했지만 독립 검증은 아직 끝나지 않았고, 코덱스 사용량은 사흘 연속 세 번째로 리셋됐으며, 유니티는 2027년 초 Unity 7로 가는 가교인 Unity 6.7 LTS를 출시했습니다.",
     "tags": [
       "Claude",
@@ -142,11 +142,12 @@
         "label": "Addy Osmani 앤트로픽 측 답변",
         "url": "https://x.com/addyosmani/status/2137276318526148657"
       }
-    ]
+    ],
+    "count": 4
   },
   {
     "date": "2026-12-28",
-    "card_title": "AI 소식 3개 · Gemini 암호 차단·Claude 무고지 삭제",
+    "card_title": "Gemini 암호 차단 · Claude 무고지 삭제",
     "headline": "구글이 12/27 Gemini Carbon·Neon에 암호해독 세이프가드를 걸어 널리 쓰이는 암호를 깨는 요청을 막기 시작했고, 클로드 Opus 5.6은 연구 데이터의 단백질 서열을 말없이 지웠다는 논란에 앤트로픽 연구원이 '규칙에 너무 예민하다'고 인정했으며, 앤트그룹은 560B 모델 Ling-3.3-flash를 MIT 라이선스로 풀었습니다.",
     "tags": [
       "Gemini",
@@ -252,11 +253,12 @@
         "url": "https://aiwebcool.com/en/posts/ant-ling-3-3-flash-opensource"
       }
     ],
-    "watch": []
+    "watch": [],
+    "count": 3
   },
   {
     "date": "2026-12-25",
-    "card_title": "AI 소식 3개 · Kling 영상 1위·OpenAI 사운드 생성",
+    "card_title": "Kling 영상 1위 · OpenAI 사운드 생성",
     "headline": "클링 4.5 프리뷰가 독립 영상 평가 텍스트·이미지 양쪽 1위(1,269·1,246 Elo)에 올랐고, 오픈AI는 ChatGPT와 Codex에서 최대 3분짜리 스테레오 효과음·음악·대사를 텍스트로 뽑는 사운드 생성 모델을 열었습니다.",
     "tags": [
       "GPT",
@@ -363,11 +365,12 @@
         "label": "Kling 공식 데모(45초)",
         "url": "https://www.youtube.com/embed/6G0bhpXgOaE"
       }
-    ]
+    ],
+    "count": 3
   },
   {
     "date": "2026-12-24",
-    "card_title": "AI 소식 2개 · 독립 벤치마크 혼전·GPT-6.2 Cyber 가격 확정",
+    "card_title": "벤치마크 혼전 · GPT-6.2 Cyber 가격",
     "headline": "독립 지표 Epoch 지수에서 Opus 5.6과 GPT-6.3 Astra가 174.7로 동점이 됐고 코딩 실측 CursorBench에선 Astra가 67.7%로 앞섰으며, 오픈AI는 보안 특화 GPT-6.2 Cyber의 가격을 입력 $40·출력 $200으로 확정했습니다.",
     "tags": [
       "Claude",
@@ -448,11 +451,12 @@
         "url": "https://i10x.ai/news/openai-gpt-6-2-cyber-daybreak-red-exploitbench-fewer-refusals"
       }
     ],
-    "watch": []
+    "watch": [],
+    "count": 2
   },
   {
     "date": "2026-12-23",
-    "card_title": "AI 소식 2개 · Kimi Flash·GPT-5.6 은퇴",
+    "card_title": "Kimi Flash · GPT-5.6 은퇴",
     "headline": "문샷 Kimi K3.2 Flash가 입력 $0.30·출력 $1.20의 저가로 지능 지수 43을 찍었고, 오픈AI는 오늘 GPT-5.6 Sol·Terra를 은퇴시켜 기존 스레드를 GPT-6 계열로 자동 전환합니다.",
     "tags": [
       "GPT",
@@ -529,11 +533,12 @@
         "url": "https://finder-ai.nl/en/news/openai-gpt-5-6-sol-retirement-23-december"
       }
     ],
-    "watch": []
+    "watch": [],
+    "count": 2
   },
   {
     "date": "2026-12-22",
-    "card_title": "AI 소식 3개 · Opus 5.6·GPT-Ada 동시 등장",
+    "card_title": "Opus 5.6 · GPT-Ada 동시 등장",
     "headline": "앤트로픽 Opus 5.6이 코딩 벤치마크 57.6%로 1위를 탈환한 같은 날, 오픈AI는 칩 설계 5배 성능의 GPT-Ada를 초대 파트너에게만 열었습니다.",
     "tags": [
       "Claude",
@@ -666,6 +671,7 @@
         "label": "GPT-Ada 공식 페이지(CRITTERZ 사례)",
         "url": "https://openai.com/ko-KR/index/next-generation-game-development/"
       }
-    ]
+    ],
+    "count": 3
   }
 ]

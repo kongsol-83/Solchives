@@ -44,7 +44,7 @@
   .latest{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
   .latest .label{font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
   .latest img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px;background:var(--panel2)}
-  .latest h4{margin:0 0 6px;font-size:16px;line-height:1.4}
+  .latest h4{margin:0 0 6px;font-size:17px;line-height:1.4;font-weight:800;word-break:keep-all}
   .latest p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .go{margin-top:16px;font-size:14px;font-weight:600}
   .dev .go{color:var(--accent)} .idea .go{color:var(--accent2)}
@@ -193,7 +193,7 @@
       if(briefs&&briefs.length){
         document.getElementById('stat-brief').textContent=briefs.length;
         const el=document.getElementById('latest-brief');
-        el.innerHTML='<div class="label">최신 시그널 · '+esc(latestBrief.date)+'</div>'
+        el.innerHTML='<div class="label">최신 시그널 · '+esc(latestBrief.date)+' · AI 소식 '+(latestBrief.count||(latestBrief.items||[]).length)+'개</div>'
           +(latestBrief.image?'<img src="brief/'+esc(latestBrief.image)+'?v='+esc(latestBrief.date.replace(/-/g,''))+'" alt="" onerror="this.remove()">':'')
           +'<h4>'+esc(latestBrief.card_title||latestBrief.headline)+'</h4>';
       }
