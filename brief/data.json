@@ -1,5 +1,173 @@
 [
   {
+    "date": "2026-12-31",
+    "card_title": "SpaceX Claude 증류 논란 · 한국 프론티어 AI 4.6조",
+    "headline": "NYT가 SpaceX 엔지니어들이 1년 넘게 Claude 출력을 Grok 학습에 증류했고 코딩 과제 100만 건 목표 중 10만 건에서 Anthropic 항의로 차단됐다고 보도하자 머스크는 조회 약 26.7만짜리 X 게시물로 \"내가 먼저 끊었다\"고 반박했고, 한국 정부는 4조6,450억 원을 출자하는 프론티어 AI 기업을 2027년 7월 출범시키기로 했으며, 알리바바 Qwen-Audio-4는 Artificial Analysis 음성 영어 부문 1위에 올랐습니다.",
+    "tags": [
+      "Claude",
+      "Grok"
+    ],
+    "image": "assets/2026-12-31.png",
+    "items": [
+      {
+        "title": "SpaceX — Claude로 Grok 학습했다는 NYT 보도, 머스크 반박 (교차 확인 중)",
+        "points": [
+          [
+            "핵심",
+            "NYT는 12/30 SpaceX 엔지니어들이 Anthropic 약관을 어기고 Claude 출력을 Grok 학습에 쓰는 증류(distillation)를 1년 이상 했고, Anthropic 항의 후 11월 접근이 차단됐다고 보도. 코딩 과제 100만 건 수집 목표 중 10만 건에서 중단했다는 구체 수치 포함"
+          ],
+          [
+            "반박",
+            "머스크는 X에서 \"내가 먼저 끊었다, Grok은 약 130조 토큰으로 학습해 Anthropic 코딩 예시는 미미하다, Tesla는 지난주 Anthropic과 장기 사용 계약을 맺었다\"고 반박. 반박 게시물 조회 약 26.7만(유럽 저녁 기준). SpaceX 주가 3% 이상 하락 보도"
+          ],
+          [
+            "검증",
+            "NYT 단일 원보도를 Reuters 등 다수가 인용. Anthropic·SpaceX 공식 확인은 없어 사실 확정 아님 — 교차 확인 중"
+          ]
+        ]
+      },
+      {
+        "title": "한국 프론티어 AI 기업 — 정부 4조6,450억 출자, 2027년 7월 출범",
+        "points": [
+          [
+            "핵심",
+            "과기정통부가 12/30 과학기술관계장관회의에서 계획 의결. 공공 30% 미만·민간 70% 초과 구조로, 민간은 2030년까지 6조9,680억 원 이상(일반 컨소시엄 기준) 출자"
+          ],
+          [
+            "조건",
+            "공모 12/31~2027-03-30, GPU B200 환산 3만3,000장 배분 계획도 확정"
+          ]
+        ]
+      },
+      {
+        "title": "Qwen-Image-3.5 + Qwen-Audio-4 — 알리바바 동시 출시, 음성은 AA 영어 1위",
+        "points": [
+          [
+            "핵심",
+            "Qwen-Image-3.5는 100회 이상 편집에도 미수정 영역 유지 주장(제작사 발표), 투명 RGBA, 참조 이미지 최대 10장, 1K 장당 0.012달러(기존 대비 70% 인하), 가중치 없는 호스팅 전용. Qwen-Audio-4는 Live(전이중, 분당 0.18위안)·TTS(138개 언어)·ASR(153개 언어) 3종"
+          ],
+          [
+            "수치",
+            "Artificial Analysis Speech Arena 영어 Provider Voice 1,370 Elo 1위, Controlled Voice 1,274 Elo 1위(독립 벤치마크). 이미지 편집은 AA 5위 Elo 1,197(6,016표), Arena 이미지 편집 1,481 공동 3위"
+          ]
+        ]
+      },
+      {
+        "title": "공공기관 AI 에이전트 전화 가이드라인 — 주간 이용자 두 달 새 50배",
+        "points": [
+          [
+            "핵심",
+            "정부가 12/30 관계부처 합동 가이드라인 발표. AI임을 밝히지 않거나 같은 민원 3회 이상 반복·장시간·폭언 시 상담사가 전화를 끊을 수 있음"
+          ],
+          [
+            "수치",
+            "주요 개인 AI 에이전트 주간 이용자가 10월 약 2.3만 명에서 12월 약 117만 명으로 약 50배 증가한 게 배경"
+          ]
+        ]
+      },
+      {
+        "title": "Anthropic도 같은 시기 해킹 시도 막았다는 Reuters 보도 (교차 확인 중)",
+        "points": [
+          [
+            "핵심",
+            "익명 소식통 인용으로, 구글 제미나이 4 코드 도난과 같은 시기에 Anthropic도 해킹 시도를 받았으나 코드·고객 데이터·모델 가중치 피해 징후는 없었다고 보도. 동일 공격자 여부는 미확인 — 단일 익명 출처라 교차 확인 중"
+          ]
+        ]
+      },
+      {
+        "title": "Xiaomi-Robotics-2 — 미학습 환경 200개 이상 과제 주장 (제작사 발표)",
+        "points": [
+          [
+            "핵심",
+            "단일 가중치·추가 파인튜닝 없이 자연어 지시로 200개 이상 과제 수행 주장. 정량 평가 48개 과제×2회에서는 평균 진행률 78.1%, 완전 성공률 54.2%. EV 공장 로봇 2대가 20시간 연속 상자 3,294개 접기 시연"
+          ],
+          [
+            "조건",
+            "가중치·논문·API는 아직 미공개(README만), 오픈소스 예정. 수치는 전부 제작사 발표로 독립 검증 없음"
+          ]
+        ]
+      },
+      {
+        "title": "SeedWorld 1.0 Preview — 바이트댄스 프로그래밍 가능한 4D 월드 모델 (제작사 발표)",
+        "points": [
+          [
+            "핵심",
+            "물리·음성·장기 메모리를 갖춘 탐험 가능 3D 월드로 레이아웃·카메라·이벤트 트리거를 직접 제어. 초대 기업 전용, 가격·가중치 없음. 로봇 정책 시뮬레이션 학습 시 실기 성공률 41.6%→70.7% 주장"
+          ],
+          [
+            "수치",
+            "WBench 87.64 등 5개 벤치마크 1위 주장은 제작사 발표(12/15 기준)이며 최신 경쟁작은 미포함"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "SpaceX Claude 증류 NYT 보도·Reuters 인용",
+        "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
+      },
+      {
+        "label": "SpaceX Claude 증류 상세·머스크 반박",
+        "url": "https://gizmodo.com/elon-musks-spacex-secretly-used-claude-to-train-grok-report-2000859014"
+      },
+      {
+        "label": "한국 프론티어 AI 기업 4조6,450억 출자",
+        "url": "https://www.yna.co.kr/view/AKR20261230120400017"
+      },
+      {
+        "label": "한국 프론티어 AI 기업 공모·GPU 배분",
+        "url": "https://www.joongang.co.kr/article/25492106"
+      },
+      {
+        "label": "Qwen-Image-3.5·Qwen-Audio-4 출시·가격",
+        "url": "https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026"
+      },
+      {
+        "label": "Qwen-Audio-4 AA Elo 1,370·1,274",
+        "url": "https://www.orcarouter.ai/blog/daily-ai-brief-dec-30-qwen-audio-4"
+      },
+      {
+        "label": "공공기관 AI 에이전트 가이드라인 행안부",
+        "url": "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132214"
+      },
+      {
+        "label": "AI 에이전트 주간 이용자 117만·50배",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979038"
+      },
+      {
+        "label": "Anthropic 해킹 시도 Reuters (교차 확인 중)",
+        "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+      },
+      {
+        "label": "Xiaomi-Robotics-2 200개 과제·성공률 54.2% (제작사 발표)",
+        "url": "https://therobotdaily.com/xiaomi-robotics-2-one-model-200-tasks-20-hour-factory-run"
+      },
+      {
+        "label": "Xiaomi-Robotics-2 공장 20시간 시연",
+        "url": "https://aifrontierpost.com/articles/xiaomi-robotics-2-200-tasks-20-hour-factory-dec30/"
+      },
+      {
+        "label": "SeedWorld 1.0 Preview WBench 87.64 (제작사 발표)",
+        "url": "https://chipdispatch.com/articles/87-64-bytedance-opens-seedworld-preview-with-programmable-3d-worlds"
+      },
+      {
+        "label": "SeedWorld 프로그래밍 가능 월드 상세",
+        "url": "https://kivorent.news/stories/bytedance-seedworld-programmable-world-model"
+      }
+    ],
+    "watch": [
+      {
+        "label": "머스크 반박 정리 — X 게시물 조회 약 26.7만",
+        "url": "https://teslanorth.com/2026/12/30/musk-cut-off-claude-spacex-tesla-new-york-times/"
+      },
+      {
+        "label": "@Alibaba_Qwen Qwen-Image-3.5·Qwen-Audio-4 출시 원본 게시물",
+        "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281"
+      }
+    ],
+    "count": 7
+  },
+  {
     "date": "2026-12-30",
     "card_title": "제미나이 코드 도난 · Grok 4.8 루머 164만 조회",
     "headline": "구글이 크리스마스 이틀간 해커가 직원 인증 취약점으로 테스트 환경에 침입해 제미나이 4 하이드로젠·카본 코드 복사본을 빼갔다고 12/29 공식 공시했고 FBI 수사가 붙었으며, Grok 4.8 출시 루머 게시물은 조회 164만을 찍고 폴리마켓 확률을 5%에서 81%까지 끌어올렸지만 머스크는 비공개 베타라고 선을 그었고, 샌드AI는 482B 영상 모델 MAGI-2 가중치를 열었습니다.",

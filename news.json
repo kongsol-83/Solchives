@@ -1,5 +1,29 @@
 [
  {
+  "title": "SpaceX, Claude로 Grok 학습했다는 NYT 보도에 머스크 반박",
+  "summary": "NYT는 SpaceX가 1년 넘게 Claude 출력을 Grok 학습에 증류했고 코딩 과제 100만 건 목표 중 10만 건에서 차단됐다고 보도. 머스크는 조회 약 26.7만 X 게시물로 '내가 먼저 끊었다'고 반박. 공식 확인 없어 교차 확인 중.",
+  "source": "Reuters",
+  "category": "언론사",
+  "date": "2026-12-30",
+  "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
+ },
+ {
+  "title": "한국 정부, 4조6,450억 출자 프론티어 AI 기업 2027년 7월 출범",
+  "summary": "12/30 과기정통부 의결. 공공 30% 미만·민간 70% 초과, 민간은 2030년까지 6조9,680억 이상 출자. 공모 12/31~2027-03-30, GPU B200 환산 3만3,000장 배분 확정.",
+  "source": "연합뉴스",
+  "category": "언론사",
+  "date": "2026-12-30",
+  "url": "https://www.yna.co.kr/view/AKR20261230120400017"
+ },
+ {
+  "title": "알리바바 Qwen-Audio-4, AA 음성 영어 1위·Qwen-Image-3.5 동시 출시",
+  "summary": "Qwen-Audio-4가 Artificial Analysis 영어 Provider Voice 1,370 Elo·Controlled Voice 1,274 Elo로 1위. Qwen-Image-3.5는 1K 장당 $0.012로 70% 인하, 호스팅 전용.",
+  "source": "Alibaba Qwen",
+  "category": "공식",
+  "date": "2026-12-30",
+  "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281"
+ },
+ {
   "title": "앵커노드·업스테이지, 게임 그래픽 에셋 검수 AI 공동 개발 협약",
   "summary": "12/30 MOU 체결. 12/17 오픈소스 공개한 'AI 게임 에셋 벤치마크'를 공동 운영·확대하고, 앵커노드 제작 솔루션과 에셋 품질 검수에 업스테이지 언어 모델 솔라 적용을 실증한다. 코딩 다음 병목인 그래픽 검수를 겨냥한 협력.",
   "source": "벤처스퀘어",
