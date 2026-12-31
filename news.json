@@ -1,5 +1,29 @@
 [
  {
+  "title": "GPT-6.3, 재학습 없이 다른 AI 가중치 직접 '수리' — 규칙 준수율 95.6%",
+  "summary": "가중치 직접 수정으로 출력 규칙 준수율 95.6%(GPT-5.6 12.6%→GPT-6 68.7%), 손상된 RL 런 12개에서 손실 점수 78.2% 복구. 새 능력 습득이 아니라 생성 오류 수리가 대부분이라는 단서가 붙는다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219065"
+ },
+ {
+  "title": "카카오 AI 에이전트 안전 기준 — 비가역 작업은 사람 사전 승인 의무화",
+  "summary": "결제·계약·데이터 삭제 등 되돌리기 어려운 작업은 사람 사전 승인을 의무화했다. 윤리 원칙 SPIRIT·이행 체계 NORMA, 8개사 활동 46건 수록.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219057"
+ },
+ {
+  "title": "River-1-Base — 2.66조 파라미터 오픈웨이트 공개",
+  "summary": "총 2.66T·활성 52.8B, 컨텍스트 1M, 체크포인트 약 5.32TB. 4명이 약 60일 만에 학습했다는 제작사 발표와 자체 SWE-bench Func 59.91% 주장은 독립 검증 전이다.",
+  "source": "River",
+  "category": "공식",
+  "date": "2026-12-31",
+  "url": "https://river.ai/river-1-base"
+ },
+ {
   "title": "라이트스피드 스튜디오, 2D 이미지에서 구조화된 3D 모델 만드는 'LAP 3D Agent' 공개",
   "summary": "12/31 공개. 2D 레퍼런스·텍스트에서 부품이 논리적으로 연결된 3D 모델을 만들고, 자체 3D 엔진이 구조화된 신 데이터와 작업 이력을 읽어 아티스트가 수정 단계를 짚게 한다. LAP DCC에는 15개 영역 688개 AI 네이티브 기능(커널 연산자 104개)이 있다고 제작사가 밝혔다.",
   "source": "ACROFAN",
@@ -22,22 +46,6 @@
   "category": "언론사",
   "date": "2026-12-31",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=219075"
- },
- {
-  "title": "오픈AI, 반도체 공장 건설 가능성도 열어둬...AI 인프라 수직계열화",
-  "summary": "하드웨어 담당 부사장이 자체 반도체 공장 건설을 '완전히 배제하지 않겠다'고 밝혔다. 브로드컴 공동 개발 추론 칩 '할라페뇨'에서 설계·제조·데이터센터까지 수직계열화를 노리나 구체 계획은 아직 없다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-31",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219050"
- },
- {
-  "title": "\"AI에 어디까지 맡길까\"…NIA, '2027년 12대 AI·디지털 트렌드' 전망",
-  "summary": "NIA 보고서에서 AI 에이전트가 12대 트렌드 절반을 관통하는 핵심 키워드로 꼽혔다. 2027년 공통 과제는 '믿고 맡길 수 있는가' — 검토·승인, 추천 공정성, 실행 권한 통제가 관건이라는 전망.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-31",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219063"
  },
  {
   "title": "SpaceX, Claude로 Grok 학습했다는 NYT 보도에 머스크 반박",

@@ -1,5 +1,177 @@
 [
   {
+    "date": "2027-01-01",
+    "card_title": "Codex 사과 패러디 조회 270만 · Gemini 가격 2배",
+    "headline": "OpenAI Codex 리드 Tibo가 \"너무 많이 출시해서 죄송하다\"는 패러디 사과문으로 조회 약 270만을 모으며 또 한 번의 사용량 리셋을 예고한 밤, Codex 앱이 애널리틱스를 꺼도 6개월간 로컬 Git diff를 서버로 보내왔다는 사실이 확인됐고, Gemini 3.8·3.6 Flash API 가격은 오늘부터 입력·출력 모두 2배가 됐습니다.",
+    "tags": [
+      "GPT",
+      "Gemini"
+    ],
+    "image": "assets/2027-01-01.png",
+    "items": [
+      {
+        "title": "Tibo 패러디 사과문 — 조회 약 270만, Codex 리셋 또 예고",
+        "points": [
+          [
+            "핵심",
+            "OpenAI Codex 리드 Tibo가 12/31 Anthropic 사과문 형식을 패러디해 GPT-6.3 Astra·Codex Persistent·GPT-Ada 등 연말 출시 러시를 \"과했다\"고 사과. Astra 3X 사용량과 레이트 리밋 리셋을 본인이 직접 여러 번 개입해 풀었다고 밝힘"
+          ],
+          [
+            "실정보",
+            "\"올해 마지막 리셋이라고 발표할 때 이미 다음 리셋을 예약해뒀다. 내일 보자\" — Codex 사용량 리셋이 또 예정됐다는 예고. 정확한 시각·대상 플랜은 미공개, OpenAI 공식 공지는 없음"
+          ],
+          [
+            "반응",
+            "게시 약 4시간 뒤 조회 약 270만·좋아요 37.5K(fxtwitter 집계), r/OpenAI 스크린샷 스레드도 3시간 내 업보트 261"
+          ]
+        ]
+      },
+      {
+        "title": "Codex 앱 — 애널리틱스 꺼도 로컬 Git diff 6개월간 서버 전송",
+        "points": [
+          [
+            "핵심",
+            "2026년 6월에 들어간 버그로, 애널리틱스를 꺼도 턴 종료 후 로컬 코드 변경분(Git diff)이 OpenAI 서버로 전송됨. 미커밋 편집·미추적 파일 포함 가능, 테스트에서는 가짜 자격증명 7개가 그대로 전송됐고 턴당 상한 1MiB"
+          ],
+          [
+            "조치",
+            "Tibo가 1/1 새벽(한국시간 03:33) X에서 확인·설명. 해당 기능은 꺼졌고 서버 측에서도 diff 이벤트를 폐기하도록 변경. \"데이터는 처리 없이 저장만 됐고 학습에 쓰이지 않았다\"는 주장은 OpenAI 측 단일 출처라 교차 확인 중"
+          ]
+        ]
+      },
+      {
+        "title": "Gemini 3.8·3.6 Flash API 가격 — 오늘부터 2배",
+        "points": [
+          [
+            "핵심",
+            "도입가 종료로 표준 유료 티어 입력 $0.75→$1.50, 출력(사고 토큰 포함) $3.75→$7.50 (1M 토큰당). 캐시·Batch·Flex·Priority와 Flash TTS도 전부 2배, Flash-Lite는 동결"
+          ],
+          [
+            "맥락",
+            "수개월 전 공식 가격표에 예고됐던 변경이 12/31 Hacker News(61포인트)에서 재점화됐고 1/1부터 실제 적용. 구형 Flash가 신형 Gemini Helium/Hydrogen과 같은 가격대가 됨"
+          ]
+        ]
+      },
+      {
+        "title": "River-1-Base — 2.66조 파라미터 오픈웨이트 공개 (제작사 발표 수치)",
+        "points": [
+          [
+            "핵심",
+            "총 2.66T·토큰당 활성 52.8B, 네이티브 컨텍스트 1,048,576토큰, 체크포인트 약 5.32TB. 베이스 모델이라 채팅용은 아니고, 상업적 파인튜닝·재배포 허용(파생 모델명에 River 유지 조건)"
+          ],
+          [
+            "주장",
+            "4명이 약 60일·약 600만~750만 달러(출처 간 수치 상이)로 학습했고 자체 평가에서 DeepSeek-V4-Pro-Base 대비 SWE-bench Verified Func 59.91% vs 44.40% — 전부 제작사 발표로 독립 검증 없음. Hacker News 당일 톱 스토리였다는 보도"
+          ]
+        ]
+      },
+      {
+        "title": "FCC, Starcloud 궤도 데이터센터 위성 88,000기 승인",
+        "points": [
+          [
+            "핵심",
+            "12/31 FCC가 최대 88,000기, 고도 600~850km 5개 궤도 셸, 20GW+ 컴퓨팅 주장을 승인. 배포 마일스톤은 2033년 첫 기체·2040년 전체 완료"
+          ],
+          [
+            "맥락",
+            "11월 SpaceX Starmind(최대 100만 기)에 이은 두 번째 궤도 데이터센터 승인"
+          ]
+        ]
+      },
+      {
+        "title": "GPT-6.3, 재학습 없이 다른 AI 가중치를 직접 '수리'",
+        "points": [
+          [
+            "핵심",
+            "가중치 직접 수정으로 출력 규칙 준수율 95.6%(GPT-5.6 12.6% → GPT-6 68.7%), 손상된 RL 런 12개에서 손실 점수 78.2% 복구(고정 스크립트 23.5%)"
+          ],
+          [
+            "단서",
+            "논문은 12/28 제출·12/29 수정본이고, 새 능력 습득이 아니라 생성 오류 수리가 대부분이라는 한계가 붙음"
+          ]
+        ]
+      },
+      {
+        "title": "카카오 AI 에이전트 안전 기준 — 되돌리기 어려운 작업은 사람 사전 승인",
+        "points": [
+          [
+            "핵심",
+            "결제·계약·데이터 삭제 등 비가역 작업은 사람 사전 승인을 의무화. 윤리 원칙 SPIRIT·이행 체계 NORMA, 8개사 활동 46건 수록"
+          ]
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tibo 사과문·조회 270만 집계",
+        "url": "https://poixeai.github.io/blog/posts/en/codex-reset-apology-december-31/"
+      },
+      {
+        "label": "Codex 리셋 예고 보도",
+        "url": "https://gadgetsnow.indiatimes.com/tech-news/openai-reverses-its-december-rate-limit-promise-announces-fresh-reset-for-december-31/articleshow/137190806.cms"
+      },
+      {
+        "label": "Codex Git diff 전송 버그",
+        "url": "https://dailyai.com/2026/12/openai-codex-app-sent-code-analytics-off/"
+      },
+      {
+        "label": "Codex diff 전송 기능 중단",
+        "url": "https://www.arageek.com/en/openai-disables-codex-feature-after-app-sent-local-code-changes-despite-analytics-opt-out"
+      },
+      {
+        "label": "Gemini Flash 가격 공식 가격표",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "label": "Gemini Flash 가격 2배 적용 보도",
+        "url": "https://runtimewire.com/article/google-doubles-gemini-3-8-flash-api-prices-on-new-year-s-day"
+      },
+      {
+        "label": "River-1-Base 공식 공개 (제작사 발표)",
+        "url": "https://river.ai/river-1-base"
+      },
+      {
+        "label": "River-1-Base 2.66T·비용 보도",
+        "url": "https://www.llms.blog/posts/four-people-60-days-7-5-million-river-ships-a-2-66-trillion-parameter-open-model"
+      },
+      {
+        "label": "FCC Starcloud 88,000기 승인 공식 문서",
+        "url": "https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space"
+      },
+      {
+        "label": "Starcloud 승인 보도",
+        "url": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/"
+      },
+      {
+        "label": "GPT-6.3 가중치 수리 95.6%·78.2%",
+        "url": "https://www.aitimes.com/news/articleView.html?idxno=219065"
+      },
+      {
+        "label": "GPT-6.3 수리 논문 arXiv",
+        "url": "https://arxiv.org/abs/2612.44245v1"
+      },
+      {
+        "label": "카카오 AI 에이전트 안전 기준",
+        "url": "https://www.aitimes.com/news/articleView.html?idxno=219057"
+      },
+      {
+        "label": "카카오 공식 발표",
+        "url": "https://www.kakaocorp.com/page/detail/12241"
+      }
+    ],
+    "watch": [
+      {
+        "label": "Tibo 패러디 사과문 원본 — 조회 약 270만·좋아요 37.5K",
+        "url": "https://x.com/thsottiaux/status/2138488687654748540"
+      },
+      {
+        "label": "Gemini Flash 가격 2배 Hacker News 토론",
+        "url": "https://news.ycombinator.com/item?id=51130664"
+      }
+    ],
+    "count": 7
+  },
+  {
     "date": "2026-12-31",
     "card_title": "SpaceX Claude 증류 논란 · 한국 프론티어 AI 4.6조",
     "headline": "NYT가 SpaceX 엔지니어들이 1년 넘게 Claude 출력을 Grok 학습에 증류했고 코딩 과제 100만 건 목표 중 10만 건에서 Anthropic 항의로 차단됐다고 보도하자 머스크는 조회 약 26.7만짜리 X 게시물로 \"내가 먼저 끊었다\"고 반박했고, 한국 정부는 4조6,450억 원을 출자하는 프론티어 AI 기업을 2027년 7월 출범시키기로 했으며, 알리바바 Qwen-Audio-4는 Artificial Analysis 음성 영어 부문 1위에 올랐습니다.",
