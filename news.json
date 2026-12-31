@@ -1,5 +1,45 @@
 [
  {
+  "title": "라이트스피드 스튜디오, 2D 이미지에서 구조화된 3D 모델 만드는 'LAP 3D Agent' 공개",
+  "summary": "12/31 공개. 2D 레퍼런스·텍스트에서 부품이 논리적으로 연결된 3D 모델을 만들고, 자체 3D 엔진이 구조화된 신 데이터와 작업 이력을 읽어 아티스트가 수정 단계를 짚게 한다. LAP DCC에는 15개 영역 688개 AI 네이티브 기능(커널 연산자 104개)이 있다고 제작사가 밝혔다.",
+  "source": "ACROFAN",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://kr.acrofan.com/detail.php?number=469996"
+ },
+ {
+  "title": "인벤 올해의 인물은 슬롯바운드 김민 — 'AI가 만든 게임이 아닌, AI로 만든 게임'",
+  "summary": "개발 경험 없이 약 1년간 혼자 만든 첫 게임이 3일 10만 장·일주일 20만 장을 넘겼다. 코드 거의 전부와 배경·이펙트·사운드는 AI, 아이콘·유닛은 기존 에셋과 손도트. 인벤은 재미·밸런스·가독성 판단이 사람 몫으로 남았다고 짚었다.",
+  "source": "인벤",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.inven.co.kr/webzine/news/?news=323500"
+ },
+ {
+  "title": "중국 생성 AI 이용자 7억1100만명...전체 인구 절반 넘어",
+  "summary": "CNNIC 9월 기준 생성 AI 이용자 7억1100만명, 보급률 50.6%. 지난해 12월보다 1억900만명 늘었고 40세 이상 비중은 35.7%로 상승했다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219075"
+ },
+ {
+  "title": "오픈AI, 반도체 공장 건설 가능성도 열어둬...AI 인프라 수직계열화",
+  "summary": "하드웨어 담당 부사장이 자체 반도체 공장 건설을 '완전히 배제하지 않겠다'고 밝혔다. 브로드컴 공동 개발 추론 칩 '할라페뇨'에서 설계·제조·데이터센터까지 수직계열화를 노리나 구체 계획은 아직 없다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219050"
+ },
+ {
+  "title": "\"AI에 어디까지 맡길까\"…NIA, '2027년 12대 AI·디지털 트렌드' 전망",
+  "summary": "NIA 보고서에서 AI 에이전트가 12대 트렌드 절반을 관통하는 핵심 키워드로 꼽혔다. 2027년 공통 과제는 '믿고 맡길 수 있는가' — 검토·승인, 추천 공정성, 실행 권한 통제가 관건이라는 전망.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2026-12-31",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219063"
+ },
+ {
   "title": "SpaceX, Claude로 Grok 학습했다는 NYT 보도에 머스크 반박",
   "summary": "NYT는 SpaceX가 1년 넘게 Claude 출력을 Grok 학습에 증류했고 코딩 과제 100만 건 목표 중 10만 건에서 차단됐다고 보도. 머스크는 조회 약 26.7만 X 게시물로 '내가 먼저 끊었다'고 반박. 공식 확인 없어 교차 확인 중.",
   "source": "Reuters",
@@ -38,30 +78,6 @@
   "category": "엔진",
   "date": "2026-12-30",
   "url": "https://news.onside.fyi/e/rhn6"
- },
- {
-  "title": "미 의회, 알트먼·머스크 등 AI CEO 5명 청문회...규제 입법 시동",
-  "summary": "미 하원 에너지상무위원회가 2027년 2월 9일 알트먼·아모데이·머스크·피차이·저커버그 5명을 한자리에 부르는 청문회를 공지했다. 주요 AI CEO 동반 증언은 처음이다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-30",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218992"
- },
- {
-  "title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개",
-  "summary": "12/24~25 테스트 환경 침입으로 제미나이 4 카본·하이드로젠 코드 복사본이 탈취됐다고 구글이 12/29 밝혔다. 가중치 유출 여부는 밝히지 않아 사건 규모는 교차 확인 중.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-30",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218989"
- },
- {
-  "title": "[12월29일] 2026년 AI 결산 : 예상을 앞지른 기술, 시험대에 오른 산업",
-  "summary": "오픈클로·클로드 미소스·앤트로픽 매출 역전 등 2026년을 돌아본 AI타임스 결산. 2027년 관건은 성과를 실제 결과와 인간 통제 아래 두는 것으로 짚었다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-30",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=218957"
  },
  {
   "title": "구글, 크리스마스에 제미나이 4 코드 2종 도난 공식 공시·FBI 수사",
