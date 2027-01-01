@@ -1,19 +1,35 @@
 [
  {
+  "title": "AI로 모니터 펌웨어 개조 — 제조사가 제공하지 않은 기능까지 구현",
+  "summary": "코딩 에이전트로 MSI QD-OLED 모니터 펌웨어를 역설계해 깜빡임 방지·밝기·색상 보정을 추가한 사례. 비공식 펌웨어라 보증·패널 수명 영향은 검증되지 않았다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2027-01-01",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219104"
+ },
+ {
+  "title": "클로드 이용자들, '비공개 기기 검사'로 앤트로픽 집단소송 제기",
+  "summary": "12월 15~27일 데스크톱 앱에서 동의 없이 기기 정보를 수집한 '엄버 핀치' 시험으로 집단소송 2건 접수. 앤트로픽은 기능 제거·정보 삭제를 밝혔고 법원 판단은 아직 없다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2027-01-01",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219086"
+ },
+ {
+  "title": "Godot 4.8 AI Game Factory — Gemini 기획·Antigravity 구현 템플릿 공개",
+  "summary": "MIT 라이선스 저장소 템플릿. 한 페이지 아이디어에서 에이전트 지침·번호 매긴 작업 계획·Python 도구·Godot 테스트 씬·Steam 출시 체크리스트까지 묶었다는 제작자 설명으로, 실사용 검증은 아직 없다.",
+  "source": "everydev.ai",
+  "category": "엔진",
+  "date": "2027-01-01",
+  "url": "https://www.everydev.ai/tools/godot-gemini-antigravity"
+ },
+ {
   "title": "GPT-6.3, 재학습 없이 다른 AI 가중치 직접 '수리' — 규칙 준수율 95.6%",
   "summary": "가중치 직접 수정으로 출력 규칙 준수율 95.6%(GPT-5.6 12.6%→GPT-6 68.7%), 손상된 RL 런 12개에서 손실 점수 78.2% 복구. 새 능력 습득이 아니라 생성 오류 수리가 대부분이라는 단서가 붙는다.",
   "source": "AI타임스",
   "category": "언론사",
   "date": "2026-12-31",
   "url": "https://www.aitimes.com/news/articleView.html?idxno=219065"
- },
- {
-  "title": "카카오 AI 에이전트 안전 기준 — 비가역 작업은 사람 사전 승인 의무화",
-  "summary": "결제·계약·데이터 삭제 등 되돌리기 어려운 작업은 사람 사전 승인을 의무화했다. 윤리 원칙 SPIRIT·이행 체계 NORMA, 8개사 활동 46건 수록.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-31",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219057"
  },
  {
   "title": "River-1-Base — 2.66조 파라미터 오픈웨이트 공개",
@@ -38,14 +54,6 @@
   "category": "언론사",
   "date": "2026-12-31",
   "url": "https://www.inven.co.kr/webzine/news/?news=323500"
- },
- {
-  "title": "중국 생성 AI 이용자 7억1100만명...전체 인구 절반 넘어",
-  "summary": "CNNIC 9월 기준 생성 AI 이용자 7억1100만명, 보급률 50.6%. 지난해 12월보다 1억900만명 늘었고 40세 이상 비중은 35.7%로 상승했다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-31",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219075"
  },
  {
   "title": "SpaceX, Claude로 Grok 학습했다는 NYT 보도에 머스크 반박",
