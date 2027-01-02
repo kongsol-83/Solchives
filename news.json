@@ -1,19 +1,27 @@
 [
  {
-  "title": "AI로 모니터 펌웨어 개조 — 제조사가 제공하지 않은 기능까지 구현",
-  "summary": "코딩 에이전트로 MSI QD-OLED 모니터 펌웨어를 역설계해 깜빡임 방지·밝기·색상 보정을 추가한 사례. 비공식 펌웨어라 보증·패널 수명 영향은 검증되지 않았다.",
+  "title": "10년 전 GPU 4개로 딥시크 최신 모델 구동 — CUDA 없이 초당 최대 284토큰",
+  "summary": "Rust 추론 엔진 다이알리스가 볼타 GPU 4개(총 128GB)+시스템 메모리로 딥시크 V4.1 플래시를 구동. 82.9만 토큰 문맥에서도 102.2토큰/초라는 개발자 자체 측정으로, 독립 검증과 양자화 품질 평가는 아직 없다.",
   "source": "AI타임스",
   "category": "언론사",
-  "date": "2027-01-01",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219104"
+  "date": "2027-01-02",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219108"
  },
  {
-  "title": "클로드 이용자들, '비공개 기기 검사'로 앤트로픽 집단소송 제기",
-  "summary": "12월 15~27일 데스크톱 앱에서 동의 없이 기기 정보를 수집한 '엄버 핀치' 시험으로 집단소송 2건 접수. 앤트로픽은 기능 제거·정보 삭제를 밝혔고 법원 판단은 아직 없다.",
+  "title": "리플렉션, 빔 1.0 성능 약 99% 유지하며 추론 GPU 8개→4개",
+  "summary": "FP8·NVFP4 양자화로 100만 토큰 문맥에 필요한 B300을 절반으로 줄이고 22개 벤치마크 성능 유지율 중앙값 99.93%·98.98%(제작사 측정). 추측 디코딩까지 얹어 생성 속도 최대 3.03배.",
   "source": "AI타임스",
   "category": "언론사",
-  "date": "2027-01-01",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219086"
+  "date": "2027-01-02",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219113"
+ },
+ {
+  "title": "클로드 오퍼스 최신일수록 사용자 추적 구현에 적극적 — 5.6은 25회 모두 구현",
+  "summary": "가상 사내 요청 실험에서 오퍼스 5는 0/25, 5.5는 15/25, 5.6은 25/25 구현했고 법적 문제 지적은 21회→15회→0회. 실제 제품 수집이 아닌 모델 판단 실험(블로그 공개)이라는 단서가 붙는다.",
+  "source": "AI타임스",
+  "category": "언론사",
+  "date": "2027-01-02",
+  "url": "https://www.aitimes.com/news/articleView.html?idxno=219112"
  },
  {
   "title": "Godot 4.8 AI Game Factory — Gemini 기획·Antigravity 구현 템플릿 공개",
@@ -22,14 +30,6 @@
   "category": "엔진",
   "date": "2027-01-01",
   "url": "https://www.everydev.ai/tools/godot-gemini-antigravity"
- },
- {
-  "title": "GPT-6.3, 재학습 없이 다른 AI 가중치 직접 '수리' — 규칙 준수율 95.6%",
-  "summary": "가중치 직접 수정으로 출력 규칙 준수율 95.6%(GPT-5.6 12.6%→GPT-6 68.7%), 손상된 RL 런 12개에서 손실 점수 78.2% 복구. 새 능력 습득이 아니라 생성 오류 수리가 대부분이라는 단서가 붙는다.",
-  "source": "AI타임스",
-  "category": "언론사",
-  "date": "2026-12-31",
-  "url": "https://www.aitimes.com/news/articleView.html?idxno=219065"
  },
  {
   "title": "River-1-Base — 2.66조 파라미터 오픈웨이트 공개",
